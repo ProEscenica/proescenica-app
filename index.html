@@ -73,7 +73,7 @@ header.borde{border-bottom-color:var(--borde)}
 .credito{position:absolute;right:12px;top:10px;z-index:1;font-size:10px;color:rgba(243,239,231,.75);letter-spacing:.05em}
 
 .pantalla{display:flex;flex-direction:column;height:calc(100vh - 134px - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100svh - 134px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:380px}
-.pantalla .accesos{padding-bottom:14px}
+.pantalla .accesos{padding-bottom:10px}
 /* Accesos */
 .accesos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 4px}
 .acceso{background:var(--superficie);border:1px solid var(--borde);border-radius:14px;min-height:calc(94px*var(--escala));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:calc(13.5px*var(--escala));font-weight:500;text-align:center;line-height:1.2;padding:10px 4px;transition:transform .12s,background .12s}
@@ -180,25 +180,6 @@ textarea{min-height:110px;resize:vertical}
 .leyenda span{color:var(--suave);font-size:calc(13px*var(--escala))}
 .vacio{color:var(--suave);font-size:calc(14px*var(--escala));padding:26px 0;text-align:center;line-height:1.6}
 
-/* Cajitas estilo vidrio (tipo Apple) */
-.pantalla{position:relative;background:#151716 url(hero-2027.jpg) center 22%/cover no-repeat}
-.pantalla .portada{background:none}
-.pantalla .portada::after{background:linear-gradient(180deg,rgba(21,23,22,.25) 0,transparent 25%,transparent 45%,rgba(21,23,22,.75) 78%,#151716 100%)}
-.pantalla .accesos{background:radial-gradient(70% 90% at 25% 0%,rgba(140,41,55,.45),transparent 70%),radial-gradient(60% 80% at 85% 100%,rgba(173,141,105,.22),transparent 70%),#151716;position:relative;z-index:1}
-.accesos .acceso{position:relative;overflow:hidden;color:#fff;border-radius:22px;font-weight:500;letter-spacing:-.01em;
- background:linear-gradient(160deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.07) 55%,rgba(255,255,255,.03) 100%);
- border:1px solid rgba(255,255,255,.2);
- -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.35);
- transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s}
-.accesos .acceso:active{transform:scale(.95);background:rgba(255,255,255,.22)}
-.acceso .ico3d{display:flex}
-.acceso .ico3d svg{width:28px!important;height:28px!important;color:#fff!important;stroke-width:1.5}
-html.contraste .pantalla .accesos{background:#000}
-html.contraste .accesos .acceso{background:#000!important;color:#fff!important;border:2px solid #fff!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-nav.barra{background:rgba(21,23,22,.8)!important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-top:1px solid rgba(255,255,255,.1)}
-html.contraste nav.barra{background:#000!important}
-.accesos{row-gap:10px}
 /* Pantalla de bienvenida */
 #bienvenida{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 70% at 50% 35%,#2A2423 0%,#151716 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .6s ease,visibility .6s}
 #bienvenida.fuera{opacity:0;visibility:hidden}
@@ -423,7 +404,7 @@ const V={
    <p>${esc(CONFIG.bajada)}</p></div>
   </section>
   <nav class="accesos" aria-label="Secciones">${[['agenda','calendar','Agenda cultural'],['noticias','news','Editorial'],['red','red','Red cultural'],['convocatorias','mega','Convocatorias'],['servicios','briefcase','Servicios'],['favoritos','heart','Favoritos']]
-   .map(([r,i,t])=>`<a class="acceso" href="#${r}"><span class="ico3d">${ico(i)}</span><span>${t}</span></a>`).join('')}</nav></div>
+   .map(([r,i,t])=>`<a class="acceso" href="#${r}">${ico(i)}<span>${t}</span></a>`).join('')}</nav></div>
   <section class="bloque"><div class="bloque-cab"><h2>Próximamente</h2><a class="ver-todo" href="#agenda">Ver agenda</a></div>
    ${prox.length?prox.map(evento).join(''):'<p class="vacio">Pronto publicaremos nuevas funciones.</p>'}</section>
   <section class="bloque"><div class="bloque-cab"><h2>Editorial</h2><a class="ver-todo" href="#noticias">Ver todo</a></div>
@@ -522,10 +503,7 @@ $('cajon').innerHTML=`<button class="icono-btn cerrar" id="cerrarMenu" aria-labe
 function ajustarPantalla(){const el=document.querySelector('.pantalla');if(!el)return;
  const y=scrollY;el.style.height='';
  const arriba=el.getBoundingClientRect().top+y, limite=$('barra').getBoundingClientRect().top+y;
- el.style.height=Math.max(limite-arriba-4,360)+'px';encuadrarFoto(el)}
-function encuadrarFoto(pa){const po=pa.querySelector('.portada');if(!po)return;
- const W=po.clientWidth,H=po.clientHeight,iw=900,ih=1124,k=Math.max(W/iw,H/ih),w=iw*k,h=ih*k;
- pa.style.backgroundSize=w+'px '+h+'px';pa.style.backgroundPosition=((W-w)/2)+'px '+((H-h)*0.22)+'px'}
+ el.style.height=Math.max(limite-arriba-4,360)+'px'}
 const reajustar=()=>{ajustarPantalla();setTimeout(ajustarPantalla,250);setTimeout(ajustarPantalla,900)};
 addEventListener('load',reajustar);if(document.fonts)document.fonts.ready.then(ajustarPantalla);
 let anchoPrev=innerWidth;addEventListener('resize',()=>{if(innerWidth!==anchoPrev){anchoPrev=innerWidth;ajustarPantalla()}});
