@@ -46,7 +46,7 @@ header.borde{border-bottom-color:var(--borde)}
 .volver.ver{display:flex}
 .volver svg{width:24px;height:24px}
 .logo{display:block;margin-right:auto;text-decoration:none}
-.logo img{height:calc(22px*var(--escala));width:auto;display:block}
+.logo img{height:calc(30px*var(--escala));width:auto;display:block}
 .logo span{font-family:var(--serif);font-size:24px}
 .icono-btn{background:none;border:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}
 .icono-btn:active{background:var(--superficie)}
@@ -73,7 +73,7 @@ header.borde{border-bottom-color:var(--borde)}
 .credito{position:absolute;right:12px;top:10px;z-index:1;font-size:10px;color:rgba(243,239,231,.75);letter-spacing:.05em}
 
 .pantalla{display:flex;flex-direction:column;height:calc(100vh - 134px - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100svh - 134px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:380px}
-.pantalla .accesos{padding-bottom:14px}
+.pantalla .accesos{padding-bottom:10px}
 /* Accesos */
 .accesos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 4px}
 .acceso{background:var(--superficie);border:1px solid var(--borde);border-radius:14px;min-height:calc(94px*var(--escala));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:calc(13.5px*var(--escala));font-weight:500;text-align:center;line-height:1.2;padding:10px 4px;transition:transform .12s,background .12s}
@@ -473,9 +473,13 @@ $('cajon').innerHTML=`<button class="icono-btn cerrar" id="cerrarMenu" aria-labe
  <a href="mailto:${CONFIG.correo}">${ico('mail')}Contacto</a>`;
 
 function ajustarPantalla(){const el=document.querySelector('.pantalla');if(!el)return;
- const h=innerHeight-$('cab').offsetHeight-$('barra').offsetHeight;el.style.height=Math.max(h,360)+'px'}
+ const y=scrollY;el.style.height='';
+ const arriba=el.getBoundingClientRect().top+y, limite=$('barra').getBoundingClientRect().top+y;
+ el.style.height=Math.max(limite-arriba-4,360)+'px'}
+const reajustar=()=>{ajustarPantalla();setTimeout(ajustarPantalla,250);setTimeout(ajustarPantalla,900)};
+addEventListener('load',reajustar);if(document.fonts)document.fonts.ready.then(ajustarPantalla);
 let anchoPrev=innerWidth;addEventListener('resize',()=>{if(innerWidth!==anchoPrev){anchoPrev=innerWidth;ajustarPantalla()}});
-addEventListener('orientationchange',()=>setTimeout(ajustarPantalla,300));
+addEventListener('orientationchange',()=>setTimeout(reajustar,300));
 let primera=true;
 function ir(){
  const [r0,param]=location.hash.slice(1).split('/'),r=V[r0]?r0:'inicio';
@@ -484,7 +488,7 @@ function ir(){
  const raiz=TABS.some(t=>t[0]===r);
  $('volver').classList.toggle('ver',!raiz);
  document.querySelectorAll('#barra a').forEach(a=>a.dataset.r===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- menu(false);ajustarPantalla();window.scrollTo(0,0);
+ menu(false);window.scrollTo(0,0);reajustar();
  if(!primera)$('vista').focus({preventScroll:true});primera=false;
 }
 function menu(abrir){$('cajon').classList.toggle('abierto',abrir);$('velo').classList.toggle('abierto',abrir);$('cajon').setAttribute('aria-hidden',!abrir);$('btnMenu').setAttribute('aria-expanded',abrir);if(abrir)$('cerrarMenu').focus()}
