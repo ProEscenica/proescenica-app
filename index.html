@@ -180,14 +180,25 @@ textarea{min-height:110px;resize:vertical}
 .leyenda span{color:var(--suave);font-size:calc(13px*var(--escala))}
 .vacio{color:var(--suave);font-size:calc(14px*var(--escala));padding:26px 0;text-align:center;line-height:1.6}
 
-/* Cajitas 3D (propuesta D) */
-.acceso{border-radius:18px;font-weight:600;transition:transform .1s ease,box-shadow .1s ease}
-.acceso .ico3d{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.28),rgba(255,255,255,.04) 70%);box-shadow:inset 0 -2px 4px rgba(0,0,0,.3),0 4px 8px rgba(0,0,0,.35)}
-.acceso .ico3d svg{color:inherit!important;width:26px;height:26px}
-.accesos .acceso{color:#F3EFE7;background:linear-gradient(165deg,#505251 0%,#2A2D2C 45%,#222424 100%);border:1px solid #696C6B;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,0,0,.25),0 7px 0 #121413,0 14px 20px rgba(0,0,0,.5)}
-.accesos .acceso:active{transform:translateY(6px);box-shadow:inset 0 2px 0 rgba(255,255,255,.15),inset 0 -2px 4px rgba(0,0,0,.3),0 1px 0 rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.5)}
-html.contraste .accesos .acceso{background:#000!important;color:#fff!important;border:2px solid #fff!important;box-shadow:none!important}
-.accesos{row-gap:12px}
+/* Cajitas estilo vidrio (tipo Apple) */
+.pantalla{position:relative;background:#2a2421 url(hero-2027.jpg) center 22%/cover no-repeat}
+.pantalla .portada{background:none}
+.pantalla .portada::after{background:linear-gradient(180deg,rgba(21,23,22,.25) 0,transparent 22%,transparent 40%,rgba(21,23,22,.55) 85%,rgba(21,23,22,.6) 100%)}
+.pantalla .accesos{background:rgba(21,23,22,.55);position:relative;z-index:1}
+.accesos .acceso{position:relative;overflow:hidden;color:#fff;border-radius:22px;font-weight:500;letter-spacing:-.01em;
+ background:linear-gradient(160deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.07) 55%,rgba(255,255,255,.03) 100%);
+ border:1px solid rgba(255,255,255,.2);
+ -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.35);
+ transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s}
+.accesos .acceso:active{transform:scale(.95);background:rgba(255,255,255,.22)}
+.acceso .ico3d{display:flex}
+.acceso .ico3d svg{width:28px!important;height:28px!important;color:#fff!important;stroke-width:1.5}
+html.contraste .pantalla .accesos{background:#000}
+html.contraste .accesos .acceso{background:#000!important;color:#fff!important;border:2px solid #fff!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+nav.barra{background:rgba(21,23,22,.8)!important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-top:1px solid rgba(255,255,255,.1)}
+html.contraste nav.barra{background:#000!important}
+.accesos{row-gap:10px}
 /* Pantalla de bienvenida */
 #bienvenida{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 70% at 50% 35%,#2A2423 0%,#151716 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .6s ease,visibility .6s}
 #bienvenida.fuera{opacity:0;visibility:hidden}
