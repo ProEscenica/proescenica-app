@@ -321,7 +321,7 @@ const CONFIG={
  correo:'contacto@proescenica.cl',
  whatsapp:'56920228738',          // ej: '56912345678' (sin + ni espacios). Vacío = no se muestra.
  instagram:'https://www.instagram.com/proescenica/',
- analytics:'',          // token de Cloudflare Web Analytics. Vacío = sin medición.
+ analytics:'33b5cd5481504c23960ce9a6b45e8914',          // token de Cloudflare Web Analytics. Vacío = sin medición.
  web:'https://www.proescenica.cl'
 };
 
@@ -903,7 +903,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#crearCred'))return;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('scroll',()=>$('cab').classList.toggle('borde',scrollY>8),{passive:true});
 addEventListener('hashchange',ir);ir();
-if(CONFIG.analytics){const b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',JSON.stringify({token:CONFIG.analytics}));document.body.appendChild(b)}
+if(CONFIG.analytics){const b=document.createElement('script');b.type='module';b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',JSON.stringify({token:CONFIG.analytics}));document.body.appendChild(b)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
