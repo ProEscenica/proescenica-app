@@ -1,6 +1,6 @@
 // Cambia el número de versión cada vez que actualices la app
-const CACHE='proescenica-v7';
-const ARCHIVOS=['./','index.html','manifest.json','logo.png','hero-2027.jpg','icon-192.png','icon-512.png'];
+const CACHE='proescenica-v8';
+const ARCHIVOS=['./','index.html','manifest.json','logo.png','hero-2027.jpg','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARCHIVOS).catch(()=>{})));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
