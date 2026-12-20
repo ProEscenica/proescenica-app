@@ -63,7 +63,7 @@ header.borde{border-bottom-color:var(--borde)}
 .cajon .cerrar{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top))}
 
 /* Portada */
-.portada{position:relative;height:min(62vh,440px);background:#2a2421 url(hero-2027.jpg) center 22%/cover no-repeat;overflow:hidden}
+.portada{position:relative;height:clamp(220px,calc(100vh - 186px - 152px*var(--escala) - env(safe-area-inset-top) - env(safe-area-inset-bottom)),440px);height:clamp(220px,calc(100svh - 186px - 152px*var(--escala) - env(safe-area-inset-top) - env(safe-area-inset-bottom)),440px);background:#2a2421 url(hero-2027.jpg) center 22%/cover no-repeat;overflow:hidden}
 .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,23,22,.25) 0,transparent 25%,transparent 45%,rgba(21,23,22,.75) 78%,var(--fondo) 100%)}
 .portada-txt{position:absolute;left:20px;right:20px;bottom:22px;z-index:1}
 .antetitulo{font-size:calc(11px*var(--escala));letter-spacing:.22em;text-transform:uppercase;color:var(--piedra);font-weight:600;display:flex;align-items:center;gap:10px}
@@ -74,7 +74,7 @@ header.borde{border-bottom-color:var(--borde)}
 
 /* Accesos */
 .accesos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 4px}
-.acceso{background:var(--superficie);border:1px solid var(--borde);border-radius:14px;min-height:calc(84px*var(--escala));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:calc(12.5px*var(--escala));font-weight:500;text-align:center;line-height:1.2;padding:10px 4px;transition:transform .12s,background .12s}
+.acceso{background:var(--superficie);border:1px solid var(--borde);border-radius:14px;min-height:calc(76px*var(--escala));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:calc(12.5px*var(--escala));font-weight:500;text-align:center;line-height:1.2;padding:10px 4px;transition:transform .12s,background .12s}
 .acceso svg{width:24px;height:24px;color:var(--piedra)}
 .acceso:active{transform:scale(.96);background:var(--superficie2)}
 
@@ -217,7 +217,7 @@ const CONFIG={
  eslogan:'Todo un escenario en tu bolsillo.',
  bajada:'Agenda, editorial, convocatorias y red cultural. Todas las artes, un solo impulso.',
  correo:'contacto@proescenica.cl',
- whatsapp:'',            // ej: '56912345678' (sin + ni espacios). Vacío = no se muestra.
+ whatsapp:'56920228738',          // ej: '56912345678' (sin + ni espacios). Vacío = no se muestra.
  instagram:'https://www.instagram.com/proescenica/',
  web:'https://www.proescenica.cl'
 };
