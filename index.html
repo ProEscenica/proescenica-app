@@ -198,6 +198,18 @@ nav.barra a .avatar{border:1.5px solid currentColor}
 .rec-zoom input{flex:1;accent-color:var(--rojo);padding:0;background:none;border:0}
 .rec-botones{display:flex;gap:10px;width:min(80vw,320px)}
 .rec-botones .boton{margin:0}
+.fila-btn{width:100%;background:none;border:0;border-bottom:1px solid var(--borde);text-align:left;cursor:pointer;color:var(--texto)}
+.intereses{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.intereses legend{font-size:calc(12px*var(--escala));color:var(--piedra);margin-bottom:8px;font-weight:600}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:calc(14px*var(--escala))}
+.intereses .chk{border:1px solid var(--borde);border-radius:999px;padding:8px 12px;min-height:40px}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--rojo);flex-shrink:0;padding:0;border:0;background:none;-webkit-appearance:checkbox;appearance:auto}
+.intereses .chk{position:relative}
+.intereses .chk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.intereses .chk:has(input:checked){background:var(--marfil);color:var(--obsidiana);border-color:var(--marfil);font-weight:600}
+.intereses .chk:has(input:focus-visible){outline:2px solid var(--marfil);outline-offset:3px}
+.acepto{align-items:flex-start;margin:8px 0 4px;line-height:1.4;color:var(--suave)}
+.acepto input{margin-top:2px}
 /* Accesibilidad */
 .interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;min-height:56px}
 .interruptor i{width:46px;height:28px;border-radius:999px;background:var(--superficie2);border:1px solid var(--borde);position:relative;flex-shrink:0;transition:background .2s}
@@ -555,7 +567,20 @@ const V={
   <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" value="${esc(n)}" placeholder="¿Cómo te llamas?" autocomplete="given-name"></div>
   <a class="fila" href="#favoritos"><span>Mis favoritos<small>${favs.length} guardado${favs.length===1?'':'s'}</small></span>${ico('heart')}</a>
   <a class="fila" href="#accesibilidad"><span>Accesibilidad<small>Texto, contraste y movimiento</small></span>${ico('acceso')}</a>
-  <a class="fila" href="${CONFIG.web}" target="_blank" rel="noopener"><span>Recibir novedades<small>Suscríbete en proescenica.cl</small></span>${ico('arrow')}</a>
+  <button class="fila fila-btn" id="btnNovedades" aria-expanded="false" aria-controls="formNov"><span>Recibir novedades<small>${LS.get('suscrito','')?'Ya estás suscrito/a · '+esc(LS.get('suscrito','')):'Estrenos, convocatorias y Editorial en tu correo'}</small></span>${ico('mail')}</button>
+  <form id="formNov" class="form-red" hidden novalidate>
+   <h2 style="font-family:var(--serif);font-weight:400;font-size:calc(24px*var(--escala));margin:4px 0 4px">Recibe nuestras novedades</h2>
+   <p class="nota-form">Estrenos, convocatorias abiertas y lo mejor del Editorial, directo en tu correo.</p>
+   <div class="campo"><label for="nNom">Nombre</label><input id="nNom" value="${esc(n)}" autocomplete="name"></div>
+   <div class="campo"><label for="nMail">Correo *</label><input id="nMail" type="email" required autocomplete="email" inputmode="email"></div>
+   <div class="campo"><label for="nReg">Región</label><select id="nReg"><option value="">Selecciona</option>${REGIONES.map(r=>`<option>${esc(r)}</option>`).join('')}<option>Fuera de Chile</option></select></div>
+   <fieldset class="campo intereses"><legend>Me interesa</legend>${['Teatro','Danza','Música','Ópera','Circo','Convocatorias','Editorial'].map(t=>`<label class="chk"><input type="checkbox" name="nInt" value="${t}"><span>${t}</span></label>`).join('')}</fieldset>
+   <label class="chk acepto"><input type="checkbox" id="nOk" required><span>Acepto recibir correos de ProEscénica. Puedo darme de baja cuando quiera. *</span></label>
+   <input type="text" id="nHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+   <p class="nota-form" id="nErr" role="alert"></p>
+   <button class="boton" type="submit" id="nEnviar">${ico('mail')} Suscribirme</button>
+  </form>
+  <p class="nota-form" id="nOkMsg" role="status" hidden></p>
   <a class="fila" href="${CONFIG.instagram}" target="_blank" rel="noopener"><span>Instagram</span>${ico('insta')}</a>
   <a class="fila" href="mailto:${CONFIG.correo}"><span>Contacto<small>${CONFIG.correo}</small></span>${ico('mail')}</a>
   <button class="boton sec" id="compartir">${ico('share')} Compartir la app</button></div>`}
@@ -710,6 +735,27 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='formRed')return;e
   err.textContent='No pudimos enviarla directamente. Se abrirá tu correo con la solicitud lista para enviar.';
   location.href='mailto:'+CONFIG.correo+'?subject='+encodeURIComponent(datos._subject)+'&body='+encodeURIComponent(cuerpo)}
  finally{btn.disabled=false;btn.innerHTML=ico('mail')+' Enviar'}});
+/* ===== Formulario de novedades (Perfil) ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('#btnNovedades');if(!b)return;
+ const f=$('formNov'),abrir=f.hidden;f.hidden=!abrir;b.setAttribute('aria-expanded',abrir);
+ if(abrir){f.scrollIntoView({behavior:document.documentElement.classList.contains('sinmov')?'auto':'smooth',block:'start'});setTimeout(()=>$('nMail').focus({preventScroll:true}),350)}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='formNov')return;e.preventDefault();
+ const v=id=>$(id).value.trim(),err=$('nErr');if(v('nHoney'))return;
+ if(!/^\S+@\S+\.\S+$/.test(v('nMail'))){err.textContent='Escribe un correo válido.';return}
+ if(!$('nOk').checked){err.textContent='Para suscribirte, marca la casilla de aceptación.';return}
+ err.textContent='';const btn=$('nEnviar');btn.disabled=true;btn.textContent='Enviando…';
+ const ints=[...document.querySelectorAll('input[name="nInt"]:checked')].map(x=>x.value).join(', ')||'-';
+ const datos={'Nombre':v('nNom')||'-','Correo':v('nMail'),'Región':v('nReg')||'-','Intereses':ints,'Acepta recibir correos':'Sí',
+  _subject:'Nueva suscripción a novedades · '+v('nMail'),_replyto:v('nMail'),_template:'table',_captcha:'false'};
+ try{const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.correo,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(datos)});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error('error');
+  LS.set('suscrito',v('nMail'));$('formNov').hidden=true;$('btnNovedades').setAttribute('aria-expanded','false');
+  $('btnNovedades').querySelector('small').textContent='Ya estás suscrito/a · '+v('nMail');
+  const ok=$('nOkMsg');ok.hidden=false;ok.textContent='¡Listo! Te sumaste a las novedades de ProEscénica.';aviso('Suscripción enviada')}
+ catch(x){const cuerpo=Object.entries(datos).filter(([k])=>!k.startsWith('_')).map(([k,val])=>k+': '+val).join('\n');
+  err.textContent='No pudimos enviarla directamente. Se abrirá tu correo con la solicitud lista para enviar.';
+  location.href='mailto:'+CONFIG.correo+'?subject='+encodeURIComponent(datos._subject)+'&body='+encodeURIComponent(cuerpo)}
+ finally{btn.disabled=false;btn.innerHTML=ico('mail')+' Suscribirme'}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('scroll',()=>$('cab').classList.toggle('borde',scrollY>8),{passive:true});
 addEventListener('hashchange',ir);ir();
