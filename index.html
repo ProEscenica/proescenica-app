@@ -243,6 +243,7 @@ nav.barra a[aria-current="page"]::before{content:"";position:absolute;top:-7px;w
 nav.barra svg{width:24px;height:24px}
 .pie{padding:28px 20px 10px;text-align:center;color:var(--suave);font-size:12px}
 .pie img{height:16px;opacity:.6;margin-bottom:8px}
+.pie p{line-height:1.6}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--marfil);color:var(--obsidiana);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:50;pointer-events:none}
 .toast.ver{opacity:1;transform:translate(-50%,0)}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -469,7 +470,7 @@ const V={
    <a class="portada-nota" href="${n.u}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${n.img}')" role="img" aria-label="Fotografía de la nota"></div>
    <p class="meta">${esc(n.sec)}</p><h2>${esc(n.t)}</h2><p class="bajada">${esc(n.b)}</p></a></section>
   <p class="cita">Todo está por hacerse. Otra vez.</p>
-  <div class="pie"><img src="logo.png" alt=""><br>© ${new Date().getFullYear()} ProEscénica · Chile</div>`},
+  <footer class="pie"><img src="logo.png" alt="ProEscénica"><p>© 2027 Copyright ProEscénica<br>Todos los Derechos Reservados</p></footer>`},
 
  agenda(){let l=vigentes();
   if(filtroAg.disc!=='Todas')l=l.filter(e=>e.disc.includes(filtroAg.disc));
