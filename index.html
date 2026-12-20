@@ -294,7 +294,7 @@ nav.barra svg{width:24px;height:24px}
 
 html:has(#bienvenida:not(.fuera)),html.claro:has(#bienvenida:not(.fuera)){background:#151716;color-scheme:dark}
 html:has(#bienvenida:not(.fuera)) body{background:#151716}
-.portada-txt{bottom:64px}
+.portada-txt{bottom:30px}
 /* ===== Modo claro (marfil del manual) ===== */
 html.claro{--pagina:#F3EFE7;--fondo:#F3EFE7;--superficie:#FFFFFF;--superficie2:#EAE3D6;--borde:#DCD3C4;--texto:#151716;--suave:#5B564F;--acento:#8C2937;
  --tinta:#151716;--tinta-inv:#F3EFE7;--etiqueta:#6E5A43;--barra-fondo:rgba(243,239,231,.97);color-scheme:light}
@@ -313,7 +313,7 @@ html.claro .logo-oscuro{display:none!important}
 .tema-sel button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--suave);font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .tema-sel button svg{width:18px;height:18px}
 .tema-sel button[aria-pressed="true"]{background:var(--tinta);color:var(--tinta-inv);font-weight:600}
-html body .portada::after,html.claro body .portada::after{background:linear-gradient(180deg,var(--pagina) 0,transparent 13%,transparent 38%,rgba(21,23,22,.55) 58%,rgba(21,23,22,.78) 74%,rgba(21,23,22,.55) 86%,var(--pagina) 100%)}
+html body .portada::after,html.claro body .portada::after{background:linear-gradient(180deg,var(--pagina) 0,transparent 13%,transparent 52%,rgba(21,23,22,.55) 70%,rgba(21,23,22,.8) 86%,rgba(21,23,22,.72) calc(100% - 26px),var(--pagina) 100%)}
 </style>
 </head>
 <body>
