@@ -177,6 +177,15 @@ textarea{min-height:110px;resize:vertical}
 .fila-red span.nom{flex:1}
 .form-red{scroll-margin-top:84px;margin-top:6px;padding:18px 16px;border:1px solid var(--borde);border-radius:16px;background:var(--superficie)}
 #rOk{font-size:calc(15px*var(--escala));color:var(--marfil);padding:16px 0}
+.perfil-cab{display:flex;align-items:center;gap:18px;margin:8px 0 12px}
+.avatar{border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);flex-shrink:0}
+.avatar-grande .avatar{box-shadow:0 0 0 3px var(--fondo),0 0 0 4px var(--borde)}
+.perfil-acciones{display:flex;flex-direction:column;gap:8px;flex:1}
+.boton.chico{margin:0;min-height:44px;padding:10px 14px;font-size:calc(14px*var(--escala))}
+.colores-avatar{display:flex;gap:10px;margin:4px 0 6px;flex-wrap:wrap}
+.color-av{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.color-av[aria-pressed="true"]{border-color:var(--marfil);box-shadow:0 0 0 2px var(--fondo) inset}
+nav.barra a .avatar{border:1.5px solid currentColor}
 /* Accesibilidad */
 .interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;min-height:56px}
 .interruptor i{width:46px;height:28px;border-radius:999px;background:var(--superficie2);border:1px solid var(--borde);position:relative;flex-shrink:0;transition:background .2s}
@@ -336,6 +345,7 @@ const P={
  chat:'<path d="M4 20l1.4-4A8 8 0 1 1 8 19.4z"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
  insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+ camara:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
  /* Acceso universal */
  acceso:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7" r="1.4" fill="currentColor"/><path d="M7 9.5l5 1 5-1M12 10.5v3.5l-2.5 4.5M12 14l2.5 4.5"/>',
@@ -513,9 +523,20 @@ const V={
   <a class="boton sec" href="#agenda" data-accfiltro="1">${ico('acceso')} Ver funciones accesibles</a>
   <p class="nota-form">¿Encontraste una barrera en la app? Escríbenos a <a href="mailto:${CONFIG.correo}?subject=Accesibilidad%20app">${CONFIG.correo}</a>.</p></div>`},
 
- perfil(){const n=LS.get('nombre','');
+ perfil(){const n=LS.get('nombre',''),foto=LS.get('avatar',''),col=LS.get('avatarColor',0);
   return cab('Perfil',n?'Hola, '+esc(n)+'.':'Tu espacio.','')+
-  `<div class="lista"><div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" value="${esc(n)}" placeholder="¿Cómo te llamas?" autocomplete="given-name"></div>
+  `<div class="lista">
+  <div class="perfil-cab">
+   <div class="avatar-grande">${avatarHTML(96)}</div>
+   <div class="perfil-acciones">
+    <label class="boton sec chico" for="fotoPerfil">${ico('camara')} ${foto?'Cambiar foto':'Agregar foto'}</label>
+    <input type="file" id="fotoPerfil" accept="image/*" class="oculto">
+    ${foto?`<button class="boton sec chico" id="quitarFoto">${ico('close')} Quitar foto</button>`:''}
+   </div>
+  </div>
+  ${foto?'':`<div class="colores-avatar" role="group" aria-label="Color de tu avatar">${AV_COLORES.map((c,i)=>`<button class="color-av" data-avcolor="${i}" aria-pressed="${i===col}" aria-label="Color ${c[2]}" style="background:${c[0]}"></button>`).join('')}</div>`}
+  <p class="nota-form">Tu foto queda guardada solo en este teléfono.</p>
+  <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" value="${esc(n)}" placeholder="¿Cómo te llamas?" autocomplete="given-name"></div>
   <a class="fila" href="#favoritos"><span>Mis favoritos<small>${favs.length} guardado${favs.length===1?'':'s'}</small></span>${ico('heart')}</a>
   <a class="fila" href="#accesibilidad"><span>Accesibilidad<small>Texto, contraste y movimiento</small></span>${ico('acceso')}</a>
   <a class="fila" href="${CONFIG.web}" target="_blank" rel="noopener"><span>Recibir novedades<small>Suscríbete en proescenica.cl</small></span>${ico('arrow')}</a>
@@ -529,7 +550,7 @@ const TABS=[['inicio','home','Inicio'],['agenda','calendar','Agenda'],['noticias
 const TITULOS={inicio:'ProEscénica',agenda:'Agenda',noticias:'Editorial',convocatorias:'Convocatorias',servicios:'Servicios',cotizar:'Cotización',red:'Red',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
 const $=id=>document.getElementById(id);
 $('barra').innerHTML=TABS.map(([r,i,t])=>`<a href="#${r}" data-r="${r}">${ico(i)}<span>${t}</span></a>`).join('');
-$('btnMenu').innerHTML=ico('menu');$('btnAcc').innerHTML=ico('acceso');$('volver').innerHTML=ico('back');
+$('btnMenu').innerHTML=ico('menu');pintarTabPerfil();$('btnAcc').innerHTML=ico('acceso');$('volver').innerHTML=ico('back');
 $('cajon').innerHTML=`<button class="icono-btn cerrar" id="cerrarMenu" aria-label="Cerrar menú">${ico('close')}</button><h2>Menú</h2>
  ${[['agenda','calendar','Agenda cultural'],['noticias','news','Editorial'],['convocatorias','mega','Convocatorias'],['servicios','briefcase','Servicios'],['red','red','Red ProEscénica'],['favoritos','heart','Favoritos'],['accesibilidad','acceso','Accesibilidad']].map(([r,i,t])=>`<a href="#${r}">${ico(i)}${t}</a>`).join('')}
  <a href="${CONFIG.web}" target="_blank" rel="noopener">${ico('globe')}proescenica.cl</a>
@@ -559,6 +580,23 @@ function carrusel(){clearInterval(relojFotos);
   fotoActual=(fotoActual+1)%n;cargarFoto(fs[fotoActual]);
   fs[fotoActual].classList.add('on');ps[fotoActual]&&ps[fotoActual].classList.add('on');
   cargarFoto(fs[(fotoActual+1)%n])},10000)}
+/* ===== Avatar del perfil (solo en este teléfono) ===== */
+const AV_COLORES=[['#8C2937','#F3EFE7','rojo terciopelo'],['#294C59','#F3EFE7','petróleo'],['#AE5692','#151716','fandango'],['#AD8D69','#151716','dorado'],['#B6A7BF','#151716','lavanda'],['#B9A996','#151716','piedra']];
+function iniciales(){const n=(LS.get('nombre','')||'').trim().split(/\s+/).filter(Boolean);return n.length?(n[0][0]+(n[1]?n[1][0]:'')).toUpperCase():''}
+function avatarHTML(t){const f=LS.get('avatar',''),c=AV_COLORES[LS.get('avatarColor',0)]||AV_COLORES[0],ini=iniciales();
+ if(f)return `<img class="avatar" src="${f}" alt="Tu foto de perfil" style="width:${t}px;height:${t}px">`;
+ return `<span class="avatar" role="img" aria-label="Tu avatar" style="width:${t}px;height:${t}px;background:${c[0]};color:${c[1]};font-size:${Math.round(t*.38)}px">${ini?esc(ini):`<svg viewBox="0 0 24 24" width="${Math.round(t*.5)}" height="${Math.round(t*.5)}" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${P.user}</svg>`}</span>`}
+function pintarTabPerfil(){const a=document.querySelector('#barra a[data-r="perfil"]');if(!a)return;
+ const f=LS.get('avatar','');a.querySelector('svg,.avatar')?.remove();a.insertAdjacentHTML('afterbegin',f?`<img class="avatar" src="${f}" alt="" style="width:24px;height:24px">`:ico('user'))}
+function reducirFoto(file){return new Promise((ok,mal)=>{const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{const t=320,c=document.createElement('canvas');c.width=c.height=t;const k=Math.min(img.width,img.height),x=(img.width-k)/2,y=(img.height-k)/2;
+  c.getContext('2d').drawImage(img,x,y,k,k,0,0,t,t);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.85))};
+ img.onerror=()=>{URL.revokeObjectURL(url);mal()};img.src=url})}
+document.addEventListener('change',async e=>{if(e.target.id!=='fotoPerfil'||!e.target.files[0])return;
+ try{const d=await reducirFoto(e.target.files[0]);localStorage.setItem('pe-avatar',JSON.stringify(d));aviso('Foto actualizada');pintarTabPerfil();ir()}
+ catch(x){aviso('No pudimos usar esa imagen')}});
+document.addEventListener('click',e=>{if(e.target.closest('#quitarFoto')){try{localStorage.removeItem('pe-avatar')}catch(x){}pintarTabPerfil();ir();aviso('Foto quitada');return}
+ const c=e.target.closest('[data-avcolor]');if(c){LS.set('avatarColor',+c.dataset.avcolor);ir()}});
 let primera=true;
 function ir(){
  const [r0,param]=location.hash.slice(1).split('/'),r=V[r0]?r0:'inicio';
@@ -595,7 +633,7 @@ document.addEventListener('click',e=>{
   if(navigator.share)navigator.share(d).catch(()=>{});else{navigator.clipboard?.writeText(d.url);aviso('Enlace copiado')}}
 });
 document.addEventListener('change',e=>{if(e.target.id==='selRegion'){filtroAg.region=e.target.value;LS.set('filtroAg',filtroAg);ir()}});
-document.addEventListener('input',e=>{if(e.target.id==='nombre')LS.set('nombre',e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='nombre'){LS.set('nombre',e.target.value);const g=document.querySelector('.avatar-grande');if(g)g.innerHTML=avatarHTML(96)}});
 document.addEventListener('submit',e=>{if(e.target.id!=='formCot')return;e.preventDefault();
  const v=id=>$(id).value.trim(),err=$('cErr');
  if(!v('cNom')||!v('cMsg')||!/^\S+@\S+\.\S+$/.test(v('cMail'))){err.textContent='Completa nombre, un correo válido y tu mensaje.';return}
