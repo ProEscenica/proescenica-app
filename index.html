@@ -3,179 +3,520 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#151716">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ProEscénica">
-<meta name="description" content="ProEscénica: la cultura conectada.">
+<meta name="description" content="ProEscénica: todo un escenario en tu bolsillo. Agenda, editorial, convocatorias y red cultural.">
 <title>ProEscénica</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--rojo:#e50914;--fondo:#0b0b0c;--tarjeta:#18181a;--borde:#2a2a2d;--texto:#f5f5f5;--gris:#a1a1a6}
+/* ===== Dirección Creativa 2027: paleta y tipografía del manual ===== */
+:root{
+ --obsidiana:#151716;--marfil:#F3EFE7;--rojo:#8C2937;--fandango:#AE5692;--petroleo:#294C59;
+ --piedra:#B9A996;--lavanda:#B6A7BF;--dorado:#AD8D69;
+ --fondo:var(--obsidiana);--superficie:#1D201F;--superficie2:#262928;--borde:#323634;
+ --texto:var(--marfil);--suave:#B4AEA4;--acento:#C25867; /* rojo terciopelo aclarado para texto sobre fondo oscuro */
+ --serif:'Playfair Display',Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif;
+ --escala:1;
+}
+html.contraste{--fondo:#000;--superficie:#0d0d0d;--superficie2:#1a1a1a;--borde:#8a8a8a;--texto:#fff;--suave:#e6e6e6;--acento:#ff8a96}
+html.grande{--escala:1.18}
+html.sinmov *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--fondo);color:var(--texto);font-family:Montserrat,sans-serif;-webkit-font-smoothing:antialiased}
-.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:96px;position:relative}
-header{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 20px 10px;position:sticky;top:0;z-index:10;background:linear-gradient(var(--fondo) 65%,transparent)}
-.logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:500;letter-spacing:-.5px;color:var(--texto);text-decoration:none}
-.btn-menu{background:none;border:0;color:var(--texto);cursor:pointer}
-.btn-menu svg{width:28px;height:28px}
-.menu{display:none;position:absolute;right:16px;top:calc(60px + env(safe-area-inset-top));background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:6px;z-index:20;min-width:190px}
-.menu.abierto{display:block}
-.menu a{display:block;padding:12px 14px;color:var(--texto);text-decoration:none;font-size:14px;border-radius:8px}
-.menu a:hover{background:#242427}
-.hero{position:relative;height:400px;margin-top:0px;background:url(bailarina.jpg) 68% 0%/cover no-repeat,radial-gradient(circle at 75% 45%,#9b0b14 0,#3a0508 42%,var(--fondo) 76%)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.8) 0,rgba(11,11,12,.15) 60%,transparent),linear-gradient(transparent 0%,var(--fondo))}
-.hero-txt{position:absolute;left:20px;bottom:26px;z-index:1}
-.raya{width:36px;height:3px;background:var(--rojo);margin:10px 0}
-.hero h1{font-size:33px;font-weight:500;line-height:1.1}
-.hero p{font-size:11px;letter-spacing:3px;color:#ddd;margin-top:8px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:8px 16px}
-.acceso{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;aspect-ratio:1/.82;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--texto);text-decoration:none;font-size:13px;text-align:center;line-height:1.2}
-.acceso svg{width:26px;height:26px}
-.acceso:active{transform:scale(.97)}
-nav.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;justify-content:space-around;background:rgba(11,11,12,.96);border-top:1px solid var(--borde);padding:10px 0 calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(10px);z-index:10}
-nav.barra a{color:var(--gris);text-decoration:none;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px}
-nav.barra a.activo{color:var(--rojo)}
-nav.barra svg{width:24px;height:24px}
-.seccion{padding:4px 20px}
-.seccion h2{font-family:'Playfair Display',serif;font-size:30px;font-weight:500;margin-top:6px}
-.sub{color:var(--gris);font-size:14px;display:block}
-.item{display:block;background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:14px;margin:12px 0;position:relative;color:var(--texto);text-decoration:none}
-.item small{color:var(--rojo);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
-.item h3{font-size:16px;font-weight:600;margin:6px 34px 6px 0;line-height:1.3}
-.item p{color:var(--gris);font-size:13px;line-height:1.5}
-.item .link{color:var(--rojo);font-size:13px;text-decoration:none;display:inline-block;margin-top:8px}
-.fila{display:flex;justify-content:space-between;align-items:center}
-.fila h3{margin:0}
-.fila svg{width:20px;height:20px;color:var(--rojo);flex-shrink:0}
-.fav{position:absolute;top:12px;right:12px;background:none;border:0;color:var(--gris);cursor:pointer}
-.fav.on{color:var(--rojo)}
-.fav.on svg{fill:var(--rojo)}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--texto);font-family:var(--sans);font-size:calc(15px*var(--escala));line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--marfil);outline-offset:3px;border-radius:6px}
+.salto{position:absolute;left:-999px;top:8px;background:var(--marfil);color:var(--obsidiana);padding:10px 14px;border-radius:8px;z-index:99}
+.salto:focus{left:8px}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom));position:relative}
+
+/* Encabezado */
+header{display:flex;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top)) 12px 12px 20px;position:sticky;top:0;z-index:30;background:var(--fondo);border-bottom:1px solid transparent;transition:border-color .2s}
+header.borde{border-bottom-color:var(--borde)}
+.volver{display:none;background:none;border:0;width:40px;height:40px;margin-left:-12px;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}
+.volver.ver{display:flex}
+.volver svg{width:24px;height:24px}
+.logo{display:block;margin-right:auto;text-decoration:none}
+.logo img{height:calc(22px*var(--escala));width:auto;display:block}
+.logo span{font-family:var(--serif);font-size:24px}
+.icono-btn{background:none;border:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}
+.icono-btn:active{background:var(--superficie)}
+.icono-btn svg{width:24px;height:24px}
+
+/* Menú lateral */
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.velo.abierto{opacity:1;pointer-events:auto}
+.cajon{position:fixed;top:0;right:0;height:100%;width:min(320px,86vw);background:var(--superficie);z-index:41;transform:translateX(100%);transition:transform .3s ease;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;overflow-y:auto;visibility:hidden}
+.cajon.abierto{transform:none;visibility:visible}
+.cajon h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:4px 0 16px}
+.cajon a{display:flex;align-items:center;gap:14px;padding:13px 4px;text-decoration:none;border-bottom:1px solid var(--borde);font-size:calc(15px*var(--escala))}
+.cajon a svg{width:22px;height:22px;color:var(--piedra)}
+.cajon .cerrar{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top))}
+
+/* Portada */
+.portada{position:relative;height:min(62vh,440px);background:#2a2421 url(hero-2027.jpg) center 22%/cover no-repeat;overflow:hidden}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,23,22,.25) 0,transparent 25%,transparent 45%,rgba(21,23,22,.75) 78%,var(--fondo) 100%)}
+.portada-txt{position:absolute;left:20px;right:20px;bottom:22px;z-index:1}
+.antetitulo{font-size:calc(11px*var(--escala));letter-spacing:.22em;text-transform:uppercase;color:var(--piedra);font-weight:600;display:flex;align-items:center;gap:10px}
+.antetitulo::before{content:"";width:28px;height:2px;background:var(--rojo)}
+.portada h1{font-family:var(--serif);font-weight:400;font-size:calc(36px*var(--escala));line-height:1.08;margin:10px 0 8px;letter-spacing:-.01em}
+.portada p{font-size:calc(13px*var(--escala));color:#DCD5CA;letter-spacing:.02em}
+.credito{position:absolute;right:12px;top:10px;z-index:1;font-size:10px;color:rgba(243,239,231,.75);letter-spacing:.05em}
+
+/* Accesos */
+.accesos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 4px}
+.acceso{background:var(--superficie);border:1px solid var(--borde);border-radius:14px;min-height:calc(84px*var(--escala));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:calc(12.5px*var(--escala));font-weight:500;text-align:center;line-height:1.2;padding:10px 4px;transition:transform .12s,background .12s}
+.acceso svg{width:24px;height:24px;color:var(--piedra)}
+.acceso:active{transform:scale(.96);background:var(--superficie2)}
+
+/* Secciones */
+.bloque{padding:22px 20px 4px}
+.bloque-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.bloque-cab h2{font-family:var(--serif);font-weight:400;font-size:calc(24px*var(--escala))}
+.ver-todo{font-size:calc(13px*var(--escala));color:var(--piedra);text-decoration:none;white-space:nowrap}
+.vista-cab{padding:8px 20px 6px}
+.vista-cab h1{font-family:var(--serif);font-weight:400;font-size:calc(34px*var(--escala));line-height:1.1;margin:8px 0 6px;letter-spacing:-.01em}
+.vista-cab .lema{color:var(--suave);font-size:calc(14px*var(--escala))}
+.lista{padding:6px 20px}
+
+/* Filtros */
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:10px 20px 4px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;border:1px solid var(--borde);background:transparent;border-radius:999px;padding:8px 14px;font-size:calc(13px*var(--escala));cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--marfil);color:var(--obsidiana);border-color:var(--marfil);font-weight:600}
+.chip svg{width:16px;height:16px}
+.selector{display:flex;gap:10px;padding:6px 20px 0}
+.selector label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:calc(11px*var(--escala));letter-spacing:.12em;text-transform:uppercase;color:var(--piedra);font-weight:600}
+select,input,textarea{width:100%;background:var(--superficie);border:1px solid var(--borde);border-radius:10px;padding:11px 12px;color:var(--texto);font:inherit;font-size:calc(15px*var(--escala));letter-spacing:normal;text-transform:none;font-weight:400}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B9A996' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:18px;padding-right:36px}
+textarea{min-height:110px;resize:vertical}
+.conteo{padding:12px 20px 0;font-size:calc(12px*var(--escala));color:var(--suave)}
+
+/* Tarjetas de agenda */
+.evento{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--borde);position:relative}
+.fecha{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;text-align:center;padding:8px 4px;height:fit-content}
+.fecha b{display:block;font-family:var(--serif);font-weight:400;font-size:calc(26px*var(--escala));line-height:1}
+.fecha span{font-size:calc(11px*var(--escala));text-transform:uppercase;letter-spacing:.12em;color:var(--piedra)}
+.meta{font-size:calc(11px*var(--escala));letter-spacing:.14em;text-transform:uppercase;color:var(--piedra);font-weight:600}
+.evento h3,.conv h3{font-family:var(--serif);font-weight:400;font-size:calc(19px*var(--escala));line-height:1.25;margin:4px 40px 4px 0}
+.detalle{color:var(--suave);font-size:calc(13.5px*var(--escala))}
+.pictos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.picto{display:inline-flex;align-items:center;gap:5px;background:var(--superficie2);border:1px solid var(--borde);border-radius:8px;padding:4px 8px 4px 5px;font-size:calc(11.5px*var(--escala))}
+.picto svg{width:20px;height:20px;color:var(--marfil)}
+.enlace{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:calc(13.5px*var(--escala));font-weight:600;color:var(--marfil);text-decoration:none;border-bottom:1px solid var(--rojo);padding-bottom:2px}
+.fav{position:absolute;top:12px;right:-6px;background:none;border:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--suave);cursor:pointer}
 .fav svg{width:22px;height:22px}
-.vacio{color:var(--gris);font-size:14px;margin-top:20px;line-height:1.5}
-.boton{display:block;text-align:center;background:var(--rojo);color:#fff;text-decoration:none;border-radius:999px;padding:14px;font-weight:600;margin:18px 0}
-input{width:100%;background:var(--tarjeta);border:1px solid var(--borde);border-radius:10px;padding:12px;color:var(--texto);font:inherit;margin:8px 0 6px}
+.fav[aria-pressed="true"]{color:var(--acento)}
+.fav[aria-pressed="true"] svg{fill:currentColor}
+.ejemplo{border:1px dashed var(--dorado);border-radius:14px;padding:16px 14px;margin:10px 0}
+.ejemplo .fav{right:4px}
+.sello{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--dorado);color:var(--obsidiana);padding:2px 7px;border-radius:4px;font-weight:700;margin-bottom:6px}
+
+/* Editorial */
+.portada-nota{display:block;text-decoration:none;margin:8px 0 6px}
+.portada-nota .img{aspect-ratio:16/10;border-radius:4px;background:var(--superficie2) center/cover no-repeat;margin-bottom:12px}
+.portada-nota h2{font-family:var(--serif);font-weight:400;font-size:calc(27px*var(--escala));line-height:1.15;margin:6px 0 8px}
+.bajada{color:var(--suave);font-size:calc(14.5px*var(--escala));line-height:1.55}
+.firma{font-size:calc(12px*var(--escala));color:var(--piedra);margin-top:10px}
+.nota{display:grid;grid-template-columns:1fr 104px;gap:14px;padding:16px 0;border-top:1px solid var(--borde);text-decoration:none;position:relative}
+.nota .img{aspect-ratio:1;border-radius:4px;background:var(--superficie2) center/cover no-repeat}
+.nota h3{font-family:var(--serif);font-weight:400;font-size:calc(17.5px*var(--escala));line-height:1.28;margin:4px 0}
+.cita{margin:22px 20px;padding:20px 0;border-top:1px solid var(--borde);border-bottom:1px solid var(--borde);font-family:var(--serif);font-style:italic;font-size:calc(22px*var(--escala));line-height:1.3}
+
+/* Convocatorias */
+.conv{background:var(--superficie);border:1px solid var(--borde);border-radius:16px;padding:16px;margin:12px 0;position:relative}
+.conv.ejemplo{background:transparent}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:10px;font-size:calc(13.5px*var(--escala))}
+.ficha dt{color:var(--piedra)}
+.estado{display:inline-flex;align-items:center;gap:6px;font-size:calc(12px*var(--escala));font-weight:600;margin-top:12px;padding:5px 10px;border-radius:999px;background:var(--superficie2)}
+.estado::before{content:"";width:8px;height:8px;border-radius:50%;background:#6FAE8A}
+.estado.urge::before{background:var(--dorado)}
+.estado.cerrada{color:var(--suave)}
+.estado.cerrada::before{background:#777}
+
+/* Servicios */
+.servicio{border-top:1px solid var(--borde);padding:18px 0}
+.servicio h3{font-family:var(--serif);font-weight:400;font-size:calc(22px*var(--escala));margin:2px 0 6px}
+.servicio ul{list-style:none;margin:10px 0 4px}
+.servicio li{font-size:calc(13.5px*var(--escala));color:var(--suave);padding:3px 0 3px 18px;position:relative}
+.servicio li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:1px;background:var(--rojo)}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 20px 8px}
+.cifras div{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;padding:12px 8px;text-align:center}
+.cifras b{display:block;font-family:var(--serif);font-weight:400;font-size:calc(24px*var(--escala))}
+.cifras span{font-size:calc(11px*var(--escala));color:var(--suave);line-height:1.25;display:block}
+.boton{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--rojo);color:var(--marfil);text-decoration:none;border:0;border-radius:999px;padding:15px;font-weight:600;font-size:calc(15px*var(--escala));margin:14px 0;cursor:pointer;min-height:50px}
+.boton.sec{background:transparent;border:1px solid var(--borde)}
+.boton svg{width:20px;height:20px}
+.campo{margin:12px 0}
+.campo label{display:block;font-size:calc(12px*var(--escala));color:var(--piedra);margin-bottom:6px;font-weight:600}
+.nota-form{font-size:calc(12px*var(--escala));color:var(--suave)}
+
+/* Filas simples */
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--borde);text-decoration:none;font-size:calc(15px*var(--escala));min-height:52px}
+.fila svg{width:20px;height:20px;color:var(--piedra);flex-shrink:0}
+.fila small{display:block;color:var(--suave);font-size:calc(12.5px*var(--escala))}
+
+/* Accesibilidad */
+.interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;min-height:56px}
+.interruptor i{width:46px;height:28px;border-radius:999px;background:var(--superficie2);border:1px solid var(--borde);position:relative;flex-shrink:0;transition:background .2s}
+.interruptor i::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--suave);top:2px;left:2px;transition:transform .2s}
+.interruptor[aria-checked="true"] i{background:var(--rojo);border-color:var(--rojo)}
+.interruptor[aria-checked="true"] i::after{transform:translateX(18px);background:var(--marfil)}
+.leyenda{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--borde)}
+.leyenda .ico{width:44px;height:44px;border-radius:10px;background:var(--superficie);border:1px solid var(--borde);display:flex;align-items:center;justify-content:center}
+.leyenda svg{width:28px;height:28px}
+.leyenda b{font-weight:600;display:block}
+.leyenda span{color:var(--suave);font-size:calc(13px*var(--escala))}
+.vacio{color:var(--suave);font-size:calc(14px*var(--escala));padding:26px 0;text-align:center;line-height:1.6}
+
+/* Barra inferior */
+nav.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;background:rgba(21,23,22,.97);border-top:1px solid var(--borde);padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:30;backdrop-filter:blur(12px)}
+html.contraste nav.barra{background:#000}
+nav.barra a{flex:1;color:var(--suave);text-decoration:none;font-size:calc(11px*var(--escala));display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;position:relative;min-height:52px;justify-content:center}
+nav.barra a[aria-current="page"]{color:var(--marfil);font-weight:600}
+nav.barra a[aria-current="page"]::before{content:"";position:absolute;top:-7px;width:24px;height:2px;background:var(--rojo)}
+nav.barra svg{width:24px;height:24px}
+.pie{padding:28px 20px 10px;text-align:center;color:var(--suave);font-size:12px}
+.pie img{height:16px;opacity:.6;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--marfil);color:var(--obsidiana);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:50;pointer-events:none}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
+<a class="salto" href="#vista">Saltar al contenido</a>
 <div class="app">
-  <header>
-    <a class="logo" href="#inicio">ProEscénica</a>
-    <button class="btn-menu" id="btnMenu" aria-label="Menú"></button>
-    <div class="menu" id="menu">
-      <a href="https://www.proescenica.cl" target="_blank" rel="noopener">Sitio web</a>
-      <a href="https://www.instagram.com/proescenica/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.proescenica.cl/nosotros" target="_blank" rel="noopener">Quiénes somos</a>
-      <a href="mailto:contacto@proescenica.cl">Contacto</a>
-    </div>
+  <header id="cab">
+    <button class="volver" id="volver" aria-label="Volver"></button>
+    <a class="logo" href="#inicio" aria-label="ProEscénica, ir al inicio"><img src="logo.png" alt="ProEscénica" onerror="this.outerHTML='<span>ProEscénica</span>'"></a>
+    <a class="icono-btn" href="#accesibilidad" aria-label="Accesibilidad" id="btnAcc"></a>
+    <button class="icono-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="cajon"></button>
   </header>
-  <main id="vista"></main>
-  <nav class="barra" id="barra"></nav>
+  <main id="vista" tabindex="-1"></main>
+  <nav class="barra" id="barra" aria-label="Navegación principal"></nav>
 </div>
-<script>
-const I={
- home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
- calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
- news:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>',
- share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>',
- mega:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/>',
- bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
- heart:'<path d="M12 20s-7-4.4-9.2-8.8A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.2 4.6C19 15.6 12 20 12 20z"/>',
- user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
- menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
- arrow:'<path d="M7 17 17 7M9 7h8v8"/>'
-};
-const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon" aria-label="Menú" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-/* ===== CONTENIDO: edita aquí ===== */
+<script>
+/* =========================================================
+   CONFIGURACIÓN: textos de marca (edita aquí)
+   ========================================================= */
+const CONFIG={
+ temporada:'Temporada 2027',
+ eslogan:'Todo un escenario en tu bolsillo.',
+ bajada:'Agenda, editorial, convocatorias y red cultural. Todas las artes, un solo impulso.',
+ correo:'contacto@proescenica.cl',
+ whatsapp:'',            // ej: '56912345678' (sin + ni espacios). Vacío = no se muestra.
+ instagram:'https://www.instagram.com/proescenica/',
+ web:'https://www.proescenica.cl'
+};
+
+/* =========================================================
+   CONTENIDO (edita aquí)
+   fecha y hasta: 'AAAA-MM-DD'. Lo que ya pasó se oculta solo.
+   acc: pictogramas de accesibilidad de la función:
+     'silla' acceso en silla de ruedas · 'lsch' lengua de señas chilena
+     'ad' audiodescripción · 'cc' subtítulos · 'bucle' bucle magnético
+     'relajada' función relajada · 'lectura' lectura fácil
+   ejemplo:true = tarjeta de muestra (bórrala cuando tengas datos reales)
+   ========================================================= */
 const D={
  agenda:[
-  {id:'a1',tag:'16 dic',t:'Dúo Pajarito',d:'Teatro ICTUS, Merced 349, Santiago.',u:'https://www.proescenica.cl/noticias'},
-  {id:'a2',tag:'13 ene · 20:00',t:'Stanley Jordan',d:'Teatro CA660 · Teatro a Mil 2027.',u:'https://teatroamil.cl'},
-  {id:'a3',tag:'15 al 17 ene',t:'Ópera China',d:'Teatro CA660 · Teatro a Mil 2027.',u:'https://teatroamil.cl'},
-  {id:'a4',tag:'19 al 22 ene · 19:00',t:'31 Minutos: Romeo y Julieta',d:'Teatro CA660 · Teatro a Mil 2027.',u:'https://teatroamil.cl'},
-  {id:'a5',tag:'23 y 24 ene',t:'31 Minutos: Don Quijote',d:'Teatro CA660 · Teatro a Mil 2027.',u:'https://teatroamil.cl'}
+  {id:'a1',t:'Stanley Jordan',disc:['Música'],region:'Metropolitana',fecha:'2027-01-13',hora:'20:00',lugar:'Teatro CA660, Las Condes',info:'Ciclo Tocatas Mil · Teatro a Mil 2027',acc:[],u:'https://teatroamil.cl'},
+  {id:'a2',t:'Ópera China: Las tres batallas contra el Demonio del Hueso Blanco',disc:['Ópera'],region:'Metropolitana',fecha:'2027-01-15',hasta:'2027-01-17',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027',acc:[],u:'https://teatroamil.cl'},
+  {id:'a3',t:'31 Minutos: Romeo y Julieta',disc:['Teatro','Títeres'],region:'Metropolitana',fecha:'2027-01-19',hasta:'2027-01-22',hora:'19:00',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027',acc:[],u:'https://teatroamil.cl'},
+  {id:'a4',t:'31 Minutos: Don Quijote',disc:['Teatro','Títeres'],region:'Metropolitana',fecha:'2027-01-23',hasta:'2027-01-24',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027 · doble función el domingo',acc:[],u:'https://teatroamil.cl'},
+  {id:'a5',ejemplo:true,t:'Función de ejemplo con accesibilidad',disc:['Danza'],region:'Valparaíso',fecha:'2027-02-05',hora:'19:30',lugar:'Sala de ejemplo, Valparaíso',info:'Así se ve una función con pictogramas de inclusión.',acc:['silla','lsch','ad','cc','bucle','relajada'],u:''}
  ],
  noticias:[
-  {id:'n1',tag:'Internacional',t:'The Party: una ópera en español anima las esculturas de Marisol cuadro a cuadro',d:'Editorial ProEscénica.',u:'https://www.proescenica.cl/noticias'},
-  {id:'n2',tag:'Festivales',t:'Teatro CA660 reafirma su presencia en Teatro a Mil',d:'Editorial ProEscénica.',u:'https://www.proescenica.cl/noticias'},
-  {id:'n3',tag:'Cartelera',t:'Teatro ICTUS cierra el año con remontajes',d:'Editorial ProEscénica.',u:'https://www.proescenica.cl/noticias'}
+  {id:'n1',sec:'Internacional',t:'The Party: una ópera en español anima las esculturas de Marisol cuadro a cuadro',b:'Alex Da Corte estrena en Buffalo una ópera en stop motion de 90 minutos, con elenco lírico latinoamericano.',img:'https://static.wixstatic.com/media/baa144_649d70a5fc9d432689d443a9ab34ae74~mv2.jpg/v1/fill/w_900,h_560,fp_0.50_0.50,q_85,enc_avif,quality_auto/baa144_649d70a5fc9d432689d443a9ab34ae74~mv2.webp',u:'https://www.proescenica.cl/post/the-party-una-ópera-en-español-anima-las-esculturas-de-marisol-cuadro-a-cuadro'},
+  {id:'n2',sec:'Festivales',t:'Teatro CA660 reafirma su presencia en Teatro a Mil con una destacada programación para su 34.ª edición',b:'La sala de Fundación CorpArtes vuelve a ser uno de los escenarios principales del festival en enero.',img:'https://static.wixstatic.com/media/baa144_bfd0847b4bef452192b470d7cb0e05de~mv2.jpg/v1/fill/w_400,h_400,fp_0.50_0.50,q_85,enc_avif,quality_auto/baa144_bfd0847b4bef452192b470d7cb0e05de~mv2.webp',u:'https://www.proescenica.cl/post/teatro-ca660-reafirma-su-presencia-en-teatro-a-mil-con-una-destacada-programación-para-su-34-ª-edici'},
+  {id:'n3',sec:'Cartelera',t:'Teatro ICTUS cierra el año con remontajes que vuelven por éxito de público',b:'Teatro, actualidad y música latinoamericana en la programación de diciembre de la sala de calle Merced.',img:'https://static.wixstatic.com/media/baa144_e67e8087d0c24441a26f69fc52178fed~mv2.jpg/v1/fill/w_400,h_400,fp_0.50_0.50,q_85,enc_avif,quality_auto/baa144_e67e8087d0c24441a26f69fc52178fed~mv2.webp',u:'https://www.proescenica.cl/post/teatro-ictus-cierra-el-año-con-remontajes-que-vuelven-por-éxito-de-público'}
  ],
  convocatorias:[
-  {id:'c1',tag:'Ejemplo',t:'Convocatoria de ejemplo',d:'Reemplaza este texto con una convocatoria real: quién convoca, para quién y hasta cuándo.',u:''}
+  {id:'c1',ejemplo:true,tipo:'Fondo',t:'Fondo de ejemplo para creación escénica',organiza:'Institución que convoca',dirigido:'Compañías y creadores de artes escénicas',region:'Nacional',cierre:'2027-03-31',monto:'Hasta $10.000.000',u:''},
+  {id:'c2',ejemplo:true,tipo:'Residencia',t:'Residencia de ejemplo en territorio',organiza:'Centro cultural de ejemplo',dirigido:'Artistas de danza y performance',region:'Biobío',cierre:'2027-01-08',monto:'Alojamiento y sala de ensayo',u:''}
  ],
  servicios:[
-  {t:'Producción',d:'Diseño, gestión y ejecución de proyectos escénicos y culturales.'},
-  {t:'Comunicaciones',d:'Estrategias de posicionamiento, prensa y relato cultural.'},
-  {t:'Desarrollo estratégico',d:'Planificación, financiamiento y modelos de sostenibilidad.'},
-  {t:'Media & Visibility',d:'Contenidos, coberturas y difusión para audiencias más amplias.'}
+  {t:'Producción',d:'Diseño, gestión y ejecución de proyectos escénicos y culturales.',inc:['Planificación y presupuesto','Coordinación técnica y de equipos','Gestión de salas, giras y festivales']},
+  {t:'Comunicaciones',d:'Estrategias de posicionamiento, prensa y relato cultural.',inc:['Plan de prensa y medios','Relato y contenidos de marca','Gestión de redes sociales']},
+  {t:'Desarrollo estratégico',d:'Planificación, financiamiento y modelos de sostenibilidad.',inc:['Postulación a fondos','Modelos de negocio cultural','Alianzas y patrocinios']},
+  {t:'Media & Visibility',d:'Contenidos, coberturas y difusión para audiencias más amplias.',inc:['Cobertura editorial en ProEscénica','Registro audiovisual','Campañas de difusión']}
  ],
  red:[
-  {t:'CEINA',u:'https://ceina.cl/'},{t:'Teatro Regional del Maule',u:'https://www.teatroregional.cl/'},
+  {t:'CorpArtes',u:'https://corpartes.cl/'},{t:'Teatro Regional del Maule',u:'https://www.teatroregional.cl/'},
   {t:'Teatro Mori',u:'https://teatromori.com/'},{t:'Teatro Sidarte',u:'https://teatrosidarte.cl/'},
-  {t:'SerInclusivo',u:'https://serinclusivo.cl/'},{t:'CorpArtes',u:'https://corpartes.cl/'},
-  {t:'Balmaceda Arte Joven',u:'https://www.balmacedartejoven.cl/'},{t:'CRTIC',u:'https://www.crtic.cl/'},
-  {t:'ENAI',u:'https://enai.cl/'}
+  {t:'Balmaceda Arte Joven',u:'https://www.balmacedartejoven.cl/'},{t:'ENAI',u:'https://enai.cl/'},
+  {t:'CEINA',u:'https://ceina.cl/'},{t:'SerInclusivo',u:'https://serinclusivo.cl/'},
+  {t:'CRTIC',u:'https://www.crtic.cl/'},{t:'CityLab',u:'https://citylab.link/'},{t:'Debaines',u:'https://debaines.com/es/'}
  ]
 };
-/* ================================== */
+const DISCIPLINAS=['Teatro','Danza','Música','Ópera','Circo','Títeres','Performance','Artes visuales'];
+const REGIONES=['Arica y Parinacota','Tarapacá','Antofagasta','Atacama','Coquimbo','Valparaíso','Metropolitana',"O'Higgins",'Maule','Ñuble','Biobío','La Araucanía','Los Ríos','Los Lagos','Aysén','Magallanes'];
+const TIPOS=['Fondo','Residencia','Audición','Festival','Beca','Concurso'];
 
-let favs=[];try{favs=JSON.parse(localStorage.getItem('pe-favs')||'[]')}catch(e){}
-const guardar=()=>{try{localStorage.setItem('pe-favs',JSON.stringify(favs))}catch(e){}};
-const todos=()=>[...D.agenda,...D.noticias,...D.convocatorias];
+/* ===== Íconos y pictogramas (SVG propios) ===== */
+const P={
+ home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ news:'<path d="M5 4h11v16H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M16 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-4 0"/><path d="M8 8h5M8 12h5M8 16h3"/>',
+ red:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.3 15.8M13.2 7.2l4.5 8.6M7.5 18h9"/>',
+ mega:'<path d="M3 10v4h3l7 5V5L6 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ heart:'<path d="M12 20s-7-4.4-9.2-8.8A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.2 4.6C19 15.6 12 20 12 20z"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',
+ close:'<path d="M6 6l12 12M18 6 6 18"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ arrow:'<path d="M7 17 17 7M9 7h8v8"/>',
+ chevron:'<path d="m9 6 6 6-6 6"/>',
+ pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ chat:'<path d="M4 20l1.4-4A8 8 0 1 1 8 19.4z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+ share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+ /* Acceso universal */
+ acceso:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7" r="1.4" fill="currentColor"/><path d="M7 9.5l5 1 5-1M12 10.5v3.5l-2.5 4.5M12 14l2.5 4.5"/>',
+ /* Pictogramas de inclusión */
+ silla:'<circle cx="11" cy="4" r="1.7" fill="currentColor" stroke="none"/><path d="M11 7.5v5.5h5l2.5 6"/><path d="M11 10h4"/><path d="M8.2 11.2A5.2 5.2 0 1 0 15 18"/>',
+ lsch:'<path d="M7.5 12.5V6.8a1.3 1.3 0 0 1 2.6 0v4.7M10.1 11V5.3a1.3 1.3 0 0 1 2.6 0V11M12.7 11V6.3a1.3 1.3 0 0 1 2.6 0V12M15.3 10.5V8.3a1.3 1.3 0 0 1 2.6 0V14a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.6-2.2L3.4 15.7a1.4 1.4 0 0 1 2.1-1.9l2 1.9"/>',
+ ad:'<text x="1.5" y="16.5" font-size="10" font-weight="700" fill="currentColor" stroke="none" font-family="Inter,Arial,sans-serif">AD</text><path d="M17 9a4.5 4.5 0 0 1 0 6.5M19.5 6.5a8 8 0 0 1 0 11.5"/>',
+ cc:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10.3 10a2.4 2.4 0 1 0 0 4M17 10a2.4 2.4 0 1 0 0 4"/>',
+ bucle:'<path d="M6 10a6 6 0 0 1 12 0c0 3.2-3.2 4.2-3.2 7.2a3.3 3.3 0 0 1-6 1.8"/><path d="M9.3 10a2.7 2.7 0 0 1 5.4 0"/><path d="M15.5 20h6M18.5 20v-0"/><path d="M17 16.5h5M19.5 16.5v5"/>',
+ relajada:'<circle cx="12" cy="12" r="9"/><path d="M8.3 14.3a4.8 4.8 0 0 0 7.4 0M8.5 9.8h1.5M14 9.8h1.5"/>',
+ lectura:'<path d="M3 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z"/><path d="M5.5 9.5h3M15.5 9.5h3M15.5 12.5h3"/>'
+};
+const ACC={
+ silla:['Acceso en silla de ruedas','Sala y butacas accesibles para personas usuarias de silla de ruedas.'],
+ lsch:['Lengua de señas chilena','Función con intérprete de LSCh.'],
+ ad:['Audiodescripción','Narración de lo que sucede en escena para personas ciegas o con baja visión.'],
+ cc:['Subtítulos','Textos en pantalla para personas sordas o con hipoacusia.'],
+ bucle:['Bucle magnético','Sonido directo a audífonos y dispositivos auditivos compatibles.'],
+ relajada:['Función relajada','Luz y sonido suaves, libertad para moverse y salir de la sala.'],
+ lectura:['Lectura fácil','Materiales con lenguaje sencillo y apoyo visual.']
+};
+const ico=(k,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${P[k]}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const tarjeta=x=>`<div class="item"><small>${esc(x.tag)}</small>
- <button class="fav ${favs.includes(x.id)?'on':''}" data-id="${x.id}" aria-label="Guardar en favoritos">${ico('heart')}</button>
- <h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
- ${x.u?`<a class="link" href="${x.u}" target="_blank" rel="noopener">Ver más →</a>`:''}</div>`;
+/* ===== Estado guardado en el teléfono ===== */
+const LS={get(k,d){try{const v=localStorage.getItem('pe-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pe-'+k,JSON.stringify(v))}catch(e){}}};
+let favs=LS.get('favs',[]);
+let pref=LS.get('acc',{grande:false,contraste:false,sinmov:false});
+const filtroAg=LS.get('filtroAg',{disc:'Todas',region:'Todas',acc:false});
+const filtroCv={tipo:'Todas',abiertas:true};
+function aplicarPref(){for(const k of ['grande','contraste','sinmov'])document.documentElement.classList.toggle(k,!!pref[k]);
+ if(!LS.get('acc',null)&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sinmov')}
+aplicarPref();
 
-const lista=(tit,sub,arr,vacio)=>`<div class="seccion"><h2>${tit}</h2><div class="raya"></div><span class="sub">${sub}</span>
- ${arr.length?arr.map(tarjeta).join(''):`<p class="vacio">${vacio||'Aún no hay nada aquí.'}</p>`}</div>`;
+/* ===== Fechas ===== */
+const hoy=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const aFecha=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fLarga=s=>{const d=aFecha(s);return `${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]}`};
+const vigentes=()=>D.agenda.filter(e=>aFecha(e.hasta||e.fecha)>=hoy()).sort((a,b)=>aFecha(a.fecha)-aFecha(b.fecha));
+const dias=s=>Math.round((aFecha(s)-hoy())/864e5);
 
+/* ===== Piezas ===== */
+const btnFav=(id,t)=>`<button class="fav" data-fav="${id}" aria-pressed="${favs.includes(id)}" aria-label="${favs.includes(id)?'Quitar de':'Guardar en'} favoritos: ${esc(t)}">${ico('heart')}</button>`;
+const pictos=acc=>acc&&acc.length?`<ul class="pictos" aria-label="Accesibilidad">${acc.map(k=>`<li class="picto" title="${ACC[k][0]}">${ico(k)}<span>${ACC[k][0]}</span></li>`).join('')}</ul>`:'';
+const ejemplo=x=>x.ejemplo?'<span class="sello">Ejemplo · reemplazar</span><br>':'';
+
+function evento(e){const d=aFecha(e.fecha);
+ const rango=e.hasta?`Del ${fLarga(e.fecha)} al ${fLarga(e.hasta)}`:fLarga(e.fecha);
+ return `<article class="evento ${e.ejemplo?'ejemplo':''}">
+  <div class="fecha" aria-hidden="true"><b>${d.getDate()}</b><span>${MES[d.getMonth()]}</span></div>
+  <div>${ejemplo(e)}<p class="meta">${esc(e.disc.join(' · '))} · ${esc(e.region)}</p>
+  <h3>${esc(e.t)}</h3>
+  <p class="detalle">${rango}${e.hora?' · '+e.hora+' h':''}<br>${esc(e.lugar)}</p>
+  ${e.info?`<p class="detalle">${esc(e.info)}</p>`:''}
+  ${pictos(e.acc)}
+  ${e.u?`<a class="enlace" href="${e.u}" target="_blank" rel="noopener">Entradas e información ${ico('arrow','width="16" height="16"')}</a>`:''}
+  </div>${btnFav(e.id,e.t)}</article>`}
+
+function notaFila(n){return `<a class="nota" href="${n.u}" target="_blank" rel="noopener">
+ <div><p class="meta">${esc(n.sec)}</p><h3>${esc(n.t)}</h3><p class="firma">Por ProEscénica</p></div>
+ <div class="img" style="background-image:url('${n.img}')" role="img" aria-label="Fotografía de la nota"></div></a>`}
+
+function estadoConv(c){const n=dias(c.cierre);
+ if(n<0)return `<span class="estado cerrada">Cerrada</span>`;
+ if(n===0)return `<span class="estado urge">Cierra hoy</span>`;
+ return `<span class="estado ${n<=10?'urge':''}">Abierta · cierra en ${n} día${n===1?'':'s'} (${fLarga(c.cierre)})</span>`}
+
+function conv(c){return `<article class="conv ${c.ejemplo?'ejemplo':''}">${ejemplo(c)}
+ <p class="meta">${esc(c.tipo)} · ${esc(c.region)}</p><h3>${esc(c.t)}</h3>
+ <dl class="ficha"><dt>Convoca</dt><dd>${esc(c.organiza)}</dd><dt>Para</dt><dd>${esc(c.dirigido)}</dd>${c.monto?`<dt>Aporte</dt><dd>${esc(c.monto)}</dd>`:''}</dl>
+ ${estadoConv(c)}<br>
+ ${c.u&&dias(c.cierre)>=0?`<a class="enlace" href="${c.u}" target="_blank" rel="noopener">Bases y postulación ${ico('arrow','width="16" height="16"')}</a>`:''}
+ ${btnFav(c.id,c.t)}</article>`}
+
+const cab=(ante,tit,lema)=>`<div class="vista-cab"><p class="antetitulo">${ante}</p><h1>${tit}</h1>${lema?`<p class="lema">${lema}</p>`:''}</div>`;
+const chip=(grupo,val,activo,txt)=>`<button class="chip" data-f="${grupo}" data-v="${esc(val)}" aria-pressed="${activo}">${txt||esc(val)}</button>`;
+
+/* ===== Vistas ===== */
 const V={
- inicio:()=>`<section class="hero"><div class="hero-txt"><div class="raya"></div><h1>La cultura<br>conectada.</h1><p>TODAS LAS ARTES,<br>UN SOLO IMPULSO.</p><div class="raya"></div></div></section>
-  <div class="grid">${[['agenda','calendar','Agenda<br>cultural'],['noticias','news','Noticias'],['red','share','Red<br>cultural'],['convocatorias','mega','Convocatorias'],['servicios','bag','Servicios'],['favoritos','heart','Favoritos']]
-  .map(([r,i,t])=>`<a class="acceso" href="#${r}">${ico(i)}<span>${t}</span></a>`).join('')}</div>`,
- agenda:()=>lista('Agenda cultural','Lo que viene en escena.',D.agenda),
- noticias:()=>lista('Noticias','El Editorial de ProEscénica.',D.noticias)+`<div class="seccion"><a class="boton" href="https://www.proescenica.cl/noticias" target="_blank" rel="noopener">Ver todo el Editorial</a></div>`,
- convocatorias:()=>lista('Convocatorias','Oportunidades para el sector.',D.convocatorias),
- servicios:()=>`<div class="seccion"><h2>Servicios</h2><div class="raya"></div><span class="sub">ProEscénica Business.</span>
-  ${D.servicios.map(s=>`<div class="item"><h3>${s.t}</h3><p>${s.d}</p></div>`).join('')}
-  <a class="boton" href="mailto:contacto@proescenica.cl">Conversemos</a></div>`,
- red:()=>`<div class="seccion"><h2>Red cultural</h2><div class="raya"></div><span class="sub">Alianzas que impulsan la cultura.</span>
-  ${D.red.map(r=>`<a class="item fila" href="${r.u}" target="_blank" rel="noopener"><h3>${r.t}</h3>${ico('arrow')}</a>`).join('')}</div>`,
- favoritos:()=>lista('Favoritos','Guardados en este teléfono.',todos().filter(x=>favs.includes(x.id)),'Toca el corazón en cualquier evento, noticia o convocatoria para guardarlo aquí.'),
- perfil:()=>{let n='';try{n=localStorage.getItem('pe-nombre')||''}catch(e){}
-  return `<div class="seccion"><h2>${n?'Hola, '+esc(n):'Perfil'}</h2><div class="raya"></div>
-  <label class="sub" for="nombre">Tu nombre</label><input id="nombre" value="${esc(n)}" placeholder="¿Cómo te llamas?">
-  <a class="item fila" href="#favoritos"><h3>Mis favoritos (${favs.length})</h3>${ico('heart')}</a>
-  <a class="item fila" href="https://www.proescenica.cl" target="_blank" rel="noopener"><h3>Recibir novedades</h3>${ico('arrow')}</a>
-  <a class="item fila" href="https://www.instagram.com/proescenica/" target="_blank" rel="noopener"><h3>Instagram</h3>${ico('arrow')}</a>
-  <a class="item fila" href="mailto:contacto@proescenica.cl"><h3>contacto@proescenica.cl</h3>${ico('arrow')}</a></div>`}
+ inicio(){const prox=vigentes().filter(e=>!e.ejemplo).slice(0,3),n=D.noticias[0];
+  return `<h1 class="oculto">ProEscénica</h1>
+  <section class="portada" aria-label="Portada">
+   <span class="credito">Imagen conceptual · Dirección creativa 2027</span>
+   <div class="portada-txt"><p class="antetitulo">${esc(CONFIG.temporada)}</p>
+   <h2 style="font-family:var(--serif);font-weight:400;font-size:calc(36px*var(--escala));line-height:1.08;margin:10px 0 8px">${esc(CONFIG.eslogan)}</h2>
+   <p>${esc(CONFIG.bajada)}</p></div>
+  </section>
+  <nav class="accesos" aria-label="Secciones">${[['agenda','calendar','Agenda cultural'],['noticias','news','Editorial'],['red','red','Red cultural'],['convocatorias','mega','Convocatorias'],['servicios','briefcase','Servicios'],['favoritos','heart','Favoritos']]
+   .map(([r,i,t])=>`<a class="acceso" href="#${r}">${ico(i)}<span>${t}</span></a>`).join('')}</nav>
+  <section class="bloque"><div class="bloque-cab"><h2>Próximamente</h2><a class="ver-todo" href="#agenda">Ver agenda</a></div>
+   ${prox.length?prox.map(evento).join(''):'<p class="vacio">Pronto publicaremos nuevas funciones.</p>'}</section>
+  <section class="bloque"><div class="bloque-cab"><h2>Editorial</h2><a class="ver-todo" href="#noticias">Ver todo</a></div>
+   <a class="portada-nota" href="${n.u}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${n.img}')" role="img" aria-label="Fotografía de la nota"></div>
+   <p class="meta">${esc(n.sec)}</p><h2>${esc(n.t)}</h2><p class="bajada">${esc(n.b)}</p></a></section>
+  <p class="cita">Todo está por hacerse. Otra vez.</p>
+  <div class="pie"><img src="logo.png" alt=""><br>© ${new Date().getFullYear()} ProEscénica · Chile</div>`},
+
+ agenda(){let l=vigentes();
+  if(filtroAg.disc!=='Todas')l=l.filter(e=>e.disc.includes(filtroAg.disc));
+  if(filtroAg.region!=='Todas')l=l.filter(e=>e.region===filtroAg.region);
+  if(filtroAg.acc)l=l.filter(e=>e.acc&&e.acc.length);
+  return cab('Agenda cultural','Chile es un escenario.','Funciones, estrenos y festivales en todo el territorio.')+
+  `<div class="selector"><label>Región<select id="selRegion" aria-label="Filtrar por región"><option>Todas</option>${REGIONES.map(r=>`<option ${r===filtroAg.region?'selected':''}>${esc(r)}</option>`).join('')}</select></label></div>
+  <div class="filtros" role="group" aria-label="Filtrar por disciplina">${['Todas',...DISCIPLINAS].map(d=>chip('disc',d,filtroAg.disc===d)).join('')}</div>
+  <div class="filtros" role="group" aria-label="Accesibilidad">${chip('acc','1',filtroAg.acc,ico('acceso')+'Con accesibilidad')}</div>
+  <p class="conteo" aria-live="polite">${l.length} ${l.length===1?'función':'funciones'}</p>
+  <div class="lista">${l.length?l.map(evento).join(''):'<p class="vacio">No hay funciones con estos filtros.<br>Prueba con otra región o disciplina.</p>'}</div>`},
+
+ noticias(){const [p,...r]=D.noticias;
+  return cab('Editorial','El presente está en movimiento.','')+
+  `<div class="lista"><a class="portada-nota" href="${p.u}" target="_blank" rel="noopener">
+   <div class="img" style="background-image:url('${p.img}')" role="img" aria-label="Fotografía de la nota"></div>
+   <p class="meta">${esc(p.sec)}</p><h2>${esc(p.t)}</h2><p class="bajada">${esc(p.b)}</p><p class="firma">Por ProEscénica · Leer en proescenica.cl</p></a>
+   ${r.map(notaFila).join('')}
+   <a class="boton sec" href="${CONFIG.web}/noticias" target="_blank" rel="noopener">Ver todo el Editorial ${ico('arrow')}</a></div>`},
+
+ convocatorias(){let l=[...D.convocatorias].sort((a,b)=>aFecha(a.cierre)-aFecha(b.cierre));
+  if(filtroCv.tipo!=='Todas')l=l.filter(c=>c.tipo===filtroCv.tipo);
+  if(filtroCv.abiertas)l=l.filter(c=>dias(c.cierre)>=0);
+  return cab('Convocatorias','Oportunidades para el sector.','Fondos, residencias, audiciones y becas, ordenados por fecha de cierre.')+
+  `<div class="filtros" role="group" aria-label="Tipo de convocatoria">${['Todas',...TIPOS].map(t=>chip('tipo',t,filtroCv.tipo===t)).join('')}</div>
+  <div class="filtros">${chip('abiertas','1',filtroCv.abiertas,'Solo abiertas')}</div>
+  <div class="lista">${l.length?l.map(conv).join(''):'<p class="vacio">No hay convocatorias con estos filtros.</p>'}
+  <a class="boton sec" href="mailto:${CONFIG.correo}?subject=${encodeURIComponent('Quiero difundir una convocatoria')}">${ico('mega')} Difundir una convocatoria</a></div>`},
+
+ servicios(){return cab('ProEscénica Business','Si nadie se entera, ¿realmente sucedió?','Soluciones integrales para el ecosistema de las artes y la cultura en Chile y la región.')+
+  `<div class="cifras"><div><b>4</b><span>áreas de servicio</span></div><div><b>${D.red.length}+</b><span>alianzas culturales</span></div><div><b>2026</b><span>parte de ENAI</span></div></div>
+  <div class="lista">${D.servicios.map(s=>`<section class="servicio"><p class="meta">Servicio</p><h3>${esc(s.t)}</h3><p class="bajada">${esc(s.d)}</p>
+   <ul>${s.inc.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+   <a class="enlace" href="#cotizar/${encodeURIComponent(s.t)}">Cotizar ${esc(s.t.toLowerCase())} ${ico('chevron','width="16" height="16"')}</a></section>`).join('')}
+  <a class="boton" href="#cotizar">${ico('mail')} Pide una cotización</a>
+  ${CONFIG.whatsapp?`<a class="boton sec" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola ProEscénica, quiero conversar sobre un proyecto.')}" target="_blank" rel="noopener">${ico('chat')} Escríbenos por WhatsApp</a>`:''}</div>`},
+
+ cotizar(param){const s=param?decodeURIComponent(param):'';
+  return cab('Cotización','Cuéntanos tu proyecto.','Te respondemos por correo. Toma menos de un minuto.')+
+  `<form class="lista" id="formCot" novalidate>
+   <div class="campo"><label for="cNom">Nombre *</label><input id="cNom" required autocomplete="name"></div>
+   <div class="campo"><label for="cOrg">Organización o compañía</label><input id="cOrg" autocomplete="organization"></div>
+   <div class="campo"><label for="cMail">Correo *</label><input id="cMail" type="email" required autocomplete="email" inputmode="email"></div>
+   <div class="campo"><label for="cSer">Servicio</label><select id="cSer">${D.servicios.map(x=>`<option ${x.t===s?'selected':''}>${esc(x.t)}</option>`).join('')}<option ${s?'':'selected'}>No estoy seguro/a</option></select></div>
+   <div class="campo"><label for="cMsg">¿Qué necesitas? *</label><textarea id="cMsg" required placeholder="Proyecto, fechas, lugar y presupuesto aproximado."></textarea></div>
+   <p class="nota-form" id="cErr" role="alert"></p>
+   <button class="boton" type="submit">${ico('mail')} Enviar solicitud</button>
+   <p class="nota-form">Se abrirá tu app de correo con el mensaje listo para enviar a ${CONFIG.correo}.</p></form>`},
+
+ red(){return cab('Red ProEscénica','Alianzas que impulsan la cultura.','')+
+  `<div class="lista">${D.red.map(r=>`<a class="fila" href="${r.u}" target="_blank" rel="noopener"><span>${esc(r.t)}</span>${ico('arrow')}</a>`).join('')}
+  <a class="boton sec" href="mailto:${CONFIG.correo}?subject=${encodeURIComponent('Quiero ser parte de la Red ProEscénica')}">Sumarse a la red</a></div>`},
+
+ favoritos(){const todo=[...D.agenda.map(x=>({...x,_t:'a'})),...D.convocatorias.map(x=>({...x,_t:'c'}))].filter(x=>favs.includes(x.id));
+  return cab('Favoritos','Guardado en este teléfono.','')+
+  `<div class="lista">${todo.length?todo.map(x=>x._t==='a'?evento(x):conv(x)).join(''):`<p class="vacio">Toca ${ico('heart','width="16" height="16" style="vertical-align:-3px"')} en una función o convocatoria para guardarla aquí.</p>`}</div>`},
+
+ accesibilidad(){const sw=(k,t,d)=>`<button class="interruptor" role="switch" data-pref="${k}" aria-checked="${!!pref[k]}"><span><b style="font-weight:600">${t}</b><small style="display:block;color:var(--suave)">${d}</small></span><i aria-hidden="true"></i></button>`;
+  return cab('Inclusión','Accesibilidad','Ajusta la app a tu manera y conoce los pictogramas de nuestra agenda.')+
+  `<div class="lista">${sw('grande','Texto más grande','Aumenta el tamaño de toda la letra.')}${sw('contraste','Alto contraste','Negro puro y textos más brillantes.')}${sw('sinmov','Reducir movimiento','Quita animaciones y transiciones.')}
+  <div class="bloque-cab" style="margin-top:26px"><h2 style="font-family:var(--serif);font-weight:400;font-size:24px">Pictogramas</h2></div>
+  ${Object.entries(ACC).map(([k,[t,d]])=>`<div class="leyenda"><div class="ico">${ico(k)}</div><div><b>${t}</b><span>${d}</span></div></div>`).join('')}
+  <a class="boton sec" href="#agenda" data-accfiltro="1">${ico('acceso')} Ver funciones accesibles</a>
+  <p class="nota-form">¿Encontraste una barrera en la app? Escríbenos a <a href="mailto:${CONFIG.correo}?subject=Accesibilidad%20app">${CONFIG.correo}</a>.</p></div>`},
+
+ perfil(){const n=LS.get('nombre','');
+  return cab('Perfil',n?'Hola, '+esc(n)+'.':'Tu espacio.','')+
+  `<div class="lista"><div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" value="${esc(n)}" placeholder="¿Cómo te llamas?" autocomplete="given-name"></div>
+  <a class="fila" href="#favoritos"><span>Mis favoritos<small>${favs.length} guardado${favs.length===1?'':'s'}</small></span>${ico('heart')}</a>
+  <a class="fila" href="#accesibilidad"><span>Accesibilidad<small>Texto, contraste y movimiento</small></span>${ico('acceso')}</a>
+  <a class="fila" href="${CONFIG.web}" target="_blank" rel="noopener"><span>Recibir novedades<small>Suscríbete en proescenica.cl</small></span>${ico('arrow')}</a>
+  <a class="fila" href="${CONFIG.instagram}" target="_blank" rel="noopener"><span>Instagram</span>${ico('insta')}</a>
+  <a class="fila" href="mailto:${CONFIG.correo}"><span>Contacto<small>${CONFIG.correo}</small></span>${ico('mail')}</a>
+  <button class="boton sec" id="compartir">${ico('share')} Compartir la app</button></div>`}
 };
 
-const tabs=[['inicio','home','Inicio'],['agenda','calendar','Agenda'],['noticias','news','Noticias'],['red','share','Red'],['perfil','user','Perfil']];
-document.getElementById('barra').innerHTML=tabs.map(([r,i,t])=>`<a href="#${r}" data-r="${r}">${ico(i)}<span>${t}</span></a>`).join('');
-document.getElementById('btnMenu').innerHTML=ico('menu');
+/* ===== Navegación ===== */
+const TABS=[['inicio','home','Inicio'],['agenda','calendar','Agenda'],['noticias','news','Editorial'],['red','red','Red'],['perfil','user','Perfil']];
+const TITULOS={inicio:'ProEscénica',agenda:'Agenda',noticias:'Editorial',convocatorias:'Convocatorias',servicios:'Servicios',cotizar:'Cotización',red:'Red',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
+const $=id=>document.getElementById(id);
+$('barra').innerHTML=TABS.map(([r,i,t])=>`<a href="#${r}" data-r="${r}">${ico(i)}<span>${t}</span></a>`).join('');
+$('btnMenu').innerHTML=ico('menu');$('btnAcc').innerHTML=ico('acceso');$('volver').innerHTML=ico('back');
+$('cajon').innerHTML=`<button class="icono-btn cerrar" id="cerrarMenu" aria-label="Cerrar menú">${ico('close')}</button><h2>Menú</h2>
+ ${[['agenda','calendar','Agenda cultural'],['noticias','news','Editorial'],['convocatorias','mega','Convocatorias'],['servicios','briefcase','Servicios'],['red','red','Red ProEscénica'],['favoritos','heart','Favoritos'],['accesibilidad','acceso','Accesibilidad']].map(([r,i,t])=>`<a href="#${r}">${ico(i)}${t}</a>`).join('')}
+ <a href="${CONFIG.web}" target="_blank" rel="noopener">${ico('globe')}proescenica.cl</a>
+ <a href="${CONFIG.instagram}" target="_blank" rel="noopener">${ico('insta')}Instagram</a>
+ <a href="mailto:${CONFIG.correo}">${ico('mail')}Contacto</a>`;
 
+let primera=true;
 function ir(){
- const r=location.hash.slice(1)||'inicio', v=V[r]?r:'inicio';
- document.getElementById('vista').innerHTML=V[v]();
- document.querySelectorAll('#barra a').forEach(a=>a.classList.toggle('activo',a.dataset.r===v));
- document.getElementById('menu').classList.remove('abierto');
- window.scrollTo(0,0);
+ const [r0,param]=location.hash.slice(1).split('/'),r=V[r0]?r0:'inicio';
+ $('vista').innerHTML=V[r](param);
+ document.title=r==='inicio'?'ProEscénica':TITULOS[r]+' · ProEscénica';
+ const raiz=TABS.some(t=>t[0]===r);
+ $('volver').classList.toggle('ver',!raiz);
+ document.querySelectorAll('#barra a').forEach(a=>a.dataset.r===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ menu(false);window.scrollTo(0,0);
+ if(!primera)$('vista').focus({preventScroll:true});primera=false;
 }
+function menu(abrir){$('cajon').classList.toggle('abierto',abrir);$('velo').classList.toggle('abierto',abrir);$('cajon').setAttribute('aria-hidden',!abrir);$('btnMenu').setAttribute('aria-expanded',abrir);if(abrir)$('cerrarMenu').focus()}
+function aviso(t){const el=$('toast');el.textContent=t;el.classList.add('ver');clearTimeout(aviso.t);aviso.t=setTimeout(()=>el.classList.remove('ver'),1800)}
+
 document.addEventListener('click',e=>{
- if(e.target.closest('#btnMenu')){document.getElementById('menu').classList.toggle('abierto');return}
- if(!e.target.closest('#menu'))document.getElementById('menu').classList.remove('abierto');
- const b=e.target.closest('.fav');if(!b)return;
- const id=b.dataset.id;favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];guardar();
- location.hash==='#favoritos'?ir():b.classList.toggle('on');
+ const t=e.target;
+ if(t.closest('#btnMenu'))return menu(true);
+ if(t.closest('#cerrarMenu')||t===$('velo'))return menu(false);
+ if(t.closest('#volver'))return history.length>1?history.back():(location.hash='#inicio');
+ const f=t.closest('[data-fav]');
+ if(f){const id=f.dataset.fav,on=!favs.includes(id);favs=on?[...favs,id]:favs.filter(x=>x!==id);LS.set('favs',favs);
+  f.setAttribute('aria-pressed',on);aviso(on?'Guardado en favoritos':'Quitado de favoritos');if(location.hash==='#favoritos')ir();return}
+ const c=t.closest('[data-f]');
+ if(c){const g=c.dataset.f,v=c.dataset.v;
+  if(g==='disc'){filtroAg.disc=v;LS.set('filtroAg',filtroAg)}
+  if(g==='acc'){filtroAg.acc=!filtroAg.acc;LS.set('filtroAg',filtroAg)}
+  if(g==='tipo')filtroCv.tipo=v;
+  if(g==='abiertas')filtroCv.abiertas=!filtroCv.abiertas;
+  const y=scrollY;ir();scrollTo(0,y);return}
+ if(t.closest('[data-accfiltro]')){filtroAg.acc=true;filtroAg.disc='Todas';filtroAg.region='Todas';LS.set('filtroAg',filtroAg)}
+ const s=t.closest('[data-pref]');
+ if(s){const k=s.dataset.pref;pref[k]=!pref[k];LS.set('acc',pref);aplicarPref();s.setAttribute('aria-checked',pref[k]);return}
+ if(t.closest('#compartir')){const d={title:'ProEscénica',text:CONFIG.eslogan,url:location.origin+location.pathname};
+  if(navigator.share)navigator.share(d).catch(()=>{});else{navigator.clipboard?.writeText(d.url);aviso('Enlace copiado')}}
 });
-document.addEventListener('input',e=>{if(e.target.id==='nombre'){try{localStorage.setItem('pe-nombre',e.target.value)}catch(_){}}});
+document.addEventListener('change',e=>{if(e.target.id==='selRegion'){filtroAg.region=e.target.value;LS.set('filtroAg',filtroAg);ir()}});
+document.addEventListener('input',e=>{if(e.target.id==='nombre')LS.set('nombre',e.target.value)});
+document.addEventListener('submit',e=>{if(e.target.id!=='formCot')return;e.preventDefault();
+ const v=id=>$(id).value.trim(),err=$('cErr');
+ if(!v('cNom')||!v('cMsg')||!/^\S+@\S+\.\S+$/.test(v('cMail'))){err.textContent='Completa nombre, un correo válido y tu mensaje.';return}
+ err.textContent='';
+ const cuerpo=`Nombre: ${v('cNom')}\nOrganización: ${v('cOrg')||'-'}\nCorreo: ${v('cMail')}\nServicio: ${v('cSer')}\n\n${v('cMsg')}\n\n(Enviado desde la app ProEscénica)`;
+ location.href=`mailto:${CONFIG.correo}?subject=${encodeURIComponent('Cotización '+v('cSer')+' · '+v('cNom'))}&body=${encodeURIComponent(cuerpo)}`;
+ aviso('Abriendo tu correo…')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('scroll',()=>$('cab').classList.toggle('borde',scrollY>8),{passive:true});
 addEventListener('hashchange',ir);ir();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
