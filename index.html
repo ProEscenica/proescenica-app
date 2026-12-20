@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F3EFE7">
+<meta name="theme-color" content="#151716">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -283,6 +283,7 @@ nav.barra svg{width:24px;height:24px}
 .toast.ver{opacity:1;transform:translate(-50%,0)}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+html:has(#bienvenida){background:#151716}
 /* ===== Modo claro (marfil del manual) ===== */
 html.claro{--fondo:#F3EFE7;--superficie:#FFFFFF;--superficie2:#EAE3D6;--borde:#DCD3C4;--texto:#151716;--suave:#5B564F;--acento:#8C2937;
  --tinta:#151716;--tinta-inv:#F3EFE7;--etiqueta:#6E5A43;--barra-fondo:rgba(243,239,231,.97);color-scheme:light}
@@ -316,7 +317,7 @@ html.claro .logo-oscuro{display:none!important}
  try{var n=JSON.parse(localStorage.getItem('pe-nombre')||'""');if(n)document.getElementById('bvTitulo').textContent='Bienvenido, '+n.split(' ')[0]}catch(e){}
  var quieto=false;try{quieto=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  var t0=Date.now(),min=quieto?900:2400,listo=false;
- function salir(){if(listo)return;listo=true;b.classList.add('fuera');setTimeout(function(){b.remove()},700)}
+ function salir(){if(listo)return;listo=true;b.classList.add('fuera');setTimeout(function(){b.remove();if(window.aplicarTema)aplicarTema()},700)}
  addEventListener('load',function(){setTimeout(salir,Math.max(0,min-(Date.now()-t0)))});
  setTimeout(salir,5000);
 })();
@@ -810,7 +811,7 @@ function qrSVG(texto){try{const q=qrcode(0,'M');q.addData(texto);q.make();return
 /* ===== Apariencia: automático, claro u oscuro ===== */
 const mqClaro=matchMedia('(prefers-color-scheme: light)');
 function aplicarTema(){const t=LS.get('tema','claro'),c=t==='claro'||(t==='auto'&&mqClaro.matches);document.documentElement.classList.toggle('claro',c);
- document.querySelector('meta[name=theme-color]').setAttribute('content',c?'#F3EFE7':'#151716')}
+ document.querySelector('meta[name=theme-color]').setAttribute('content',c&&!document.getElementById('bienvenida')?'#F3EFE7':'#151716')}
 aplicarTema();mqClaro.addEventListener?.('change',aplicarTema);
 const temaSel=()=>`<div class="tema-sel" role="group" aria-label="Apariencia">${[['auto','ajustar','Automático'],['claro','sol','Claro'],['oscuro','luna','Oscuro']].map(([v,i,t])=>`<button data-tema="${v}" aria-pressed="${LS.get('tema','claro')===v}">${ico(i)}${t}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tema]');if(!b)return;LS.set('tema',b.dataset.tema);aplicarTema();
