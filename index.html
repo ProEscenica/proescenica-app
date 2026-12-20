@@ -609,7 +609,7 @@ addEventListener('load',reajustar);if(document.fonts)document.fonts.ready.then(a
 let anchoPrev=innerWidth;addEventListener('resize',()=>{if(innerWidth!==anchoPrev){anchoPrev=innerWidth;ajustarPantalla()}});
 addEventListener('orientationchange',()=>setTimeout(reajustar,300));
 /* ===== Carrusel de portada (cambia cada 10 segundos) ===== */
-const FOTOS=[['hero-2027.jpg','center 22%',1],['hero-2.jpg','center 85%',1.1],['hero-3.jpg','center 25%',1],['hero-4.jpg','center 25%',1],['hero-5.jpg','center 84%',1],['hero-6.jpg','center 40%',1],['hero-7.jpg','center 30%',1],['hero-8.jpg','center 15%',1],['hero-9.jpg','center 100%',1.14],['hero-10.jpg','35% 100%',1.42]];
+const FOTOS=[['hero-2027.jpg','center 22%',1],['hero-2.jpg','center 85%',1.1],['hero-3.jpg','center 25%',1],['hero-4.jpg','center 25%',1],['hero-5.jpg','center 84%',1],['hero-6.jpg','center 40%',1],['hero-7.jpg','center 30%',1],['hero-9.jpg','center 100%',1.14],['hero-10.jpg','35% 100%',1.42]];
 let fotoActual=0,relojFotos=null;
 const cargarFoto=el=>{if(el&&!el.style.backgroundImage)el.style.backgroundImage='url('+el.dataset.src+')'};
 function carrusel(){clearInterval(relojFotos);
