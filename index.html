@@ -65,7 +65,8 @@ header.borde{border-bottom-color:var(--borde)}
 /* Portada */
 .portada{position:relative;flex:1;min-height:180px;background:#2a2421 url(hero-2027.jpg) center 22%/cover no-repeat;overflow:hidden}
 .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,23,22,.25) 0,transparent 25%,transparent 45%,rgba(21,23,22,.75) 78%,var(--fondo) 100%)}
-.fotos,.foto{position:absolute;inset:0}
+.fotos{position:absolute;inset:0;overflow:hidden}
+.foto{position:absolute;inset:0}
 .foto{background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.4s ease}
 .foto.on{opacity:1}
 html.sinmov .foto{transition:none}
@@ -457,7 +458,7 @@ const V={
  inicio(){const prox=vigentes().filter(e=>!e.ejemplo).slice(0,3),n=D.noticias[0];
   return `<h1 class="oculto">ProEscénica</h1>
   <div class="pantalla"><section class="portada" aria-label="Portada">
-   <div class="fotos" aria-hidden="true">${FOTOS.map((f,i)=>`<div class="foto${i===fotoActual?' on':''}" data-src="${f[0]}" style="background-position:${f[1]};background-size:${f[2]}"></div>`).join('')}</div>
+   <div class="fotos" aria-hidden="true">${FOTOS.map((f,i)=>`<div class="foto${i===fotoActual?' on':''}" data-src="${f[0]}" style="background-position:${f[1]};transform-origin:${f[1]};transform:scale(${f[2]})"></div>`).join('')}</div>
       <div class="portada-txt"><p class="antetitulo">${esc(CONFIG.temporada)}</p>
    <h2 style="font-family:var(--serif);font-weight:400;font-size:calc(36px*var(--escala));line-height:1.08;margin:10px 0 8px">${esc(CONFIG.eslogan)}</h2>
    <p>${esc(CONFIG.bajada)}</p></div>
@@ -608,7 +609,7 @@ addEventListener('load',reajustar);if(document.fonts)document.fonts.ready.then(a
 let anchoPrev=innerWidth;addEventListener('resize',()=>{if(innerWidth!==anchoPrev){anchoPrev=innerWidth;ajustarPantalla()}});
 addEventListener('orientationchange',()=>setTimeout(reajustar,300));
 /* ===== Carrusel de portada (cambia cada 10 segundos) ===== */
-const FOTOS=[['hero-2027.jpg','center 22%','cover'],['hero-2.jpg','center 78%','auto 116%'],['hero-3.jpg','center 25%','cover'],['hero-4.jpg','center 25%','cover'],['hero-5.jpg','center 84%','cover'],['hero-6.jpg','center 40%','cover'],['hero-7.jpg','center 30%','cover'],['hero-8.jpg','center 15%','cover'],['hero-9.jpg','center 100%','auto 122%'],['hero-10.jpg','35% 100%','auto 154%']];
+const FOTOS=[['hero-2027.jpg','center 22%',1],['hero-2.jpg','center 85%',1.1],['hero-3.jpg','center 25%',1],['hero-4.jpg','center 25%',1],['hero-5.jpg','center 84%',1],['hero-6.jpg','center 40%',1],['hero-7.jpg','center 30%',1],['hero-8.jpg','center 15%',1],['hero-9.jpg','center 100%',1.14],['hero-10.jpg','35% 100%',1.42]];
 let fotoActual=0,relojFotos=null;
 const cargarFoto=el=>{if(el&&!el.style.backgroundImage)el.style.backgroundImage='url('+el.dataset.src+')'};
 function carrusel(){clearInterval(relojFotos);
