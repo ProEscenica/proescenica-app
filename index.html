@@ -186,6 +186,18 @@ textarea{min-height:110px;resize:vertical}
 .color-av{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .color-av[aria-pressed="true"]{border-color:var(--marfil);box-shadow:0 0 0 2px var(--fondo) inset}
 nav.barra a .avatar{border:1.5px solid currentColor}
+#recorte{position:fixed;inset:0;z-index:120;background:rgba(10,11,11,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(20px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom))}
+.rec-tit{font-family:var(--serif);font-size:26px}
+.rec-ayuda{color:var(--suave);font-size:14px;text-align:center;margin-top:-8px}
+.rec-marco{position:relative;width:min(80vw,320px);aspect-ratio:1;overflow:hidden;touch-action:none;cursor:grab;border-radius:8px;background:#000}
+.rec-marco:active{cursor:grabbing}
+.rec-marco img{position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-select:none;pointer-events:none}
+.rec-circulo{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(10,11,11,.6);outline:2px solid rgba(243,239,231,.85);pointer-events:none}
+.rec-zoom{display:flex;align-items:center;gap:10px;width:min(80vw,320px)}
+.rec-zoom svg{width:22px;height:22px;color:var(--suave)}
+.rec-zoom input{flex:1;accent-color:var(--rojo);padding:0;background:none;border:0}
+.rec-botones{display:flex;gap:10px;width:min(80vw,320px)}
+.rec-botones .boton{margin:0}
 /* Accesibilidad */
 .interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;min-height:56px}
 .interruptor i{width:46px;height:28px;border-radius:999px;background:var(--superficie2);border:1px solid var(--borde);position:relative;flex-shrink:0;transition:background .2s}
@@ -345,6 +357,9 @@ const P={
  chat:'<path d="M4 20l1.4-4A8 8 0 1 1 8 19.4z"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
  insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+ menos:'<path d="M6 12h12"/>',
+ mas:'<path d="M12 6v12M6 12h12"/>',
+ ajustar:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
  camara:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
  /* Acceso universal */
@@ -531,6 +546,7 @@ const V={
    <div class="perfil-acciones">
     <label class="boton sec chico" for="fotoPerfil">${ico('camara')} ${foto?'Cambiar foto':'Agregar foto'}</label>
     <input type="file" id="fotoPerfil" accept="image/*" class="oculto">
+    ${foto&&LS.get('avatarOrig','')?`<button class="boton sec chico" id="ajustarFoto">${ico('ajustar')} Ajustar foto</button>`:''}
     ${foto?`<button class="boton sec chico" id="quitarFoto">${ico('close')} Quitar foto</button>`:''}
    </div>
   </div>
@@ -588,14 +604,50 @@ function avatarHTML(t){const f=LS.get('avatar',''),c=AV_COLORES[LS.get('avatarCo
  return `<span class="avatar" role="img" aria-label="Tu avatar" style="width:${t}px;height:${t}px;background:${c[0]};color:${c[1]};font-size:${Math.round(t*.38)}px">${ini?esc(ini):`<svg viewBox="0 0 24 24" width="${Math.round(t*.5)}" height="${Math.round(t*.5)}" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${P.user}</svg>`}</span>`}
 function pintarTabPerfil(){const a=document.querySelector('#barra a[data-r="perfil"]');if(!a)return;
  const f=LS.get('avatar','');a.querySelector('svg,.avatar')?.remove();a.insertAdjacentHTML('afterbegin',f?`<img class="avatar" src="${f}" alt="" style="width:24px;height:24px">`:ico('user'))}
-function reducirFoto(file){return new Promise((ok,mal)=>{const url=URL.createObjectURL(file),img=new Image();
- img.onload=()=>{const t=320,c=document.createElement('canvas');c.width=c.height=t;const k=Math.min(img.width,img.height),x=(img.width-k)/2,y=(img.height-k)/2;
-  c.getContext('2d').drawImage(img,x,y,k,k,0,0,t,t);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.85))};
- img.onerror=()=>{URL.revokeObjectURL(url);mal()};img.src=url})}
+function cargarImagen(src){return new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src})}
+async function originalReducido(file){const url=URL.createObjectURL(file);try{const img=await cargarImagen(url);
+ const m=1400,k=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+ c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',.85)}finally{URL.revokeObjectURL(url)}}
+/* Editor para ajustar la foto: arrastrar para mover, pellizcar o deslizar para acercar */
+async function abrirRecorte(src){
+ const img=await cargarImagen(src),W=img.naturalWidth,H=img.naturalHeight;
+ const m=document.createElement('div');m.id='recorte';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Ajustar foto de perfil');
+ m.innerHTML=`<p class="rec-tit">Ajusta tu foto</p><p class="rec-ayuda">Arrastra para mover. Pellizca o usa la barra para acercar.</p>
+  <div class="rec-marco" tabindex="0" aria-label="Foto. Usa las flechas para mover y las teclas más y menos para acercar."><img src="${src}" alt="" draggable="false"><div class="rec-circulo"></div></div>
+  <label class="rec-zoom"><span>${ico('menos')}</span><input type="range" min="1" max="4" step="0.01" value="1" aria-label="Acercar"><span>${ico('mas')}</span></label>
+  <div class="rec-botones"><button class="boton sec" data-rec="cancelar">Cancelar</button><button class="boton" data-rec="usar">Usar foto</button></div>`;
+ document.body.appendChild(m);document.body.style.overflow='hidden';
+ const marco=m.querySelector('.rec-marco'),im=m.querySelector('img'),rango=m.querySelector('input');
+ const V=marco.clientWidth,base=Math.max(V/W,V/H);let z=1,ox=0,oy=0;
+ const limitar=()=>{const S=base*z,mx=Math.max(0,(W*S-V)/2),my=Math.max(0,(H*S-V)/2);ox=Math.min(mx,Math.max(-mx,ox));oy=Math.min(my,Math.max(-my,oy))};
+ const pintar=()=>{limitar();const S=base*z;im.style.width=W*S+'px';im.style.height=H*S+'px';im.style.transform=`translate(calc(-50% + ${ox}px),calc(-50% + ${oy}px))`;rango.value=z};
+ pintar();setTimeout(()=>marco.focus(),50);
+ const ptrs=new Map();let ini=null;
+ marco.addEventListener('pointerdown',e=>{marco.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});ini={ox,oy,z,p:[...ptrs.values()].map(p=>({...p}))}});
+ marco.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const ps=[...ptrs.values()];
+  if(ps.length===1&&ini.p.length===1){ox=ini.ox+ps[0].x-ini.p[0].x;oy=ini.oy+ps[0].y-ini.p[0].y}
+  else if(ps.length>=2&&ini.p.length>=2){const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);z=Math.min(4,Math.max(1,ini.z*d(ps[0],ps[1])/d(ini.p[0],ini.p[1])))}
+  pintar()});
+ const soltar=e=>{ptrs.delete(e.pointerId);ini={ox,oy,z,p:[...ptrs.values()].map(p=>({...p}))}};
+ marco.addEventListener('pointerup',soltar);marco.addEventListener('pointercancel',soltar);
+ marco.addEventListener('wheel',e=>{e.preventDefault();z=Math.min(4,Math.max(1,z*(e.deltaY<0?1.08:1/1.08)));pintar()},{passive:false});
+ marco.addEventListener('keydown',e=>{const k={ArrowLeft:[10,0],ArrowRight:[-10,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[e.key];
+  if(k){ox+=k[0];oy+=k[1];pintar();e.preventDefault()}else if(e.key==='+'||e.key==='='){z=Math.min(4,z*1.1);pintar()}else if(e.key==='-'){z=Math.max(1,z/1.1);pintar()}});
+ rango.addEventListener('input',()=>{z=+rango.value;pintar()});
+ return new Promise(res=>{const cerrar=v=>{m.remove();document.body.style.overflow='';res(v)};
+  m.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar(null)});
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;
+   if(b.dataset.rec==='cancelar')return cerrar(null);
+   const T=320,f=T/V,S=base*z,c=document.createElement('canvas');c.width=c.height=T;const x=c.getContext('2d');
+   const w=W*S*f,h=H*S*f;x.drawImage(img,T/2+ox*f-w/2,T/2+oy*f-h/2,w,h);cerrar(c.toDataURL('image/jpeg',.88))})})}
+async function guardarAvatar(orig){const d=await abrirRecorte(orig);if(!d)return;
+ try{localStorage.setItem('pe-avatar',JSON.stringify(d));try{localStorage.setItem('pe-avatarOrig',JSON.stringify(orig))}catch(x){}
+  aviso('Foto actualizada');pintarTabPerfil();ir()}catch(x){aviso('No pudimos guardar la foto')}}
 document.addEventListener('change',async e=>{if(e.target.id!=='fotoPerfil'||!e.target.files[0])return;
- try{const d=await reducirFoto(e.target.files[0]);localStorage.setItem('pe-avatar',JSON.stringify(d));aviso('Foto actualizada');pintarTabPerfil();ir()}
- catch(x){aviso('No pudimos usar esa imagen')}});
-document.addEventListener('click',e=>{if(e.target.closest('#quitarFoto')){try{localStorage.removeItem('pe-avatar')}catch(x){}pintarTabPerfil();ir();aviso('Foto quitada');return}
+ try{const orig=await originalReducido(e.target.files[0]);e.target.value='';await guardarAvatar(orig)}catch(x){aviso('No pudimos usar esa imagen')}});
+document.addEventListener('click',e=>{if(e.target.closest('#ajustarFoto')){const o=LS.get('avatarOrig','');if(o)guardarAvatar(o);return}
+ if(e.target.closest('#quitarFoto')){try{localStorage.removeItem('pe-avatar');localStorage.removeItem('pe-avatarOrig')}catch(x){}pintarTabPerfil();ir();aviso('Foto quitada');return}
  const c=e.target.closest('[data-avcolor]');if(c){LS.set('avatarColor',+c.dataset.avcolor);ir()}});
 let primera=true;
 function ir(){
