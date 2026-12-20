@@ -175,6 +175,8 @@ textarea{min-height:110px;resize:vertical}
 .logo-red img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .fila-red{justify-content:flex-start}
 .fila-red span.nom{flex:1}
+.form-red{scroll-margin-top:84px;margin-top:6px;padding:18px 16px;border:1px solid var(--borde);border-radius:16px;background:var(--superficie)}
+#rOk{font-size:calc(15px*var(--escala));color:var(--marfil);padding:16px 0}
 /* Accesibilidad */
 .interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;min-height:56px}
 .interruptor i{width:46px;height:28px;border-radius:999px;background:var(--superficie2);border:1px solid var(--borde);position:relative;flex-shrink:0;transition:background .2s}
@@ -306,8 +308,8 @@ const D={
   {t:'Fundación Reconocimiento',u:'https://www.instagram.com/fundacionreconocimiento',logo:'https://static.wixstatic.com/media/baa144_613c5e31585942c7945f520c0d9bd6c2~mv2.png/v1/fill/w_264,h_72,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20NEGRO%20FUNDACION%20RECONOCIMIENTO.png'},
   {t:'ENAI',u:'https://enai.cl/',logo:'https://static.wixstatic.com/media/baa144_b1c8099546cd48a5a5573b74660c651e~mv2.png/v1/fill/w_114,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20ENAI%20BLANCO%20Y%20NEGRO.png'},
   {t:'Producciones RCH',u:'https://kydoft.cl/',logo:'https://static.wixstatic.com/media/baa144_b4a08d65285c455a84de9653e7b69f0f~mv2.png/v1/crop/x_0,y_157,w_500,h_186/fill/w_264,h_87,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/CHIRI%20NEGRO.png'},
-  {t:'El Monte',u:'https://www.instagram.com/cultura_elmonte',logo:'https://static.wixstatic.com/media/baa144_b74c3807045349d19465c1e61a7116c2~mv2.png/v1/crop/x_0,y_315,w_3300,h_1788/fill/w_216,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20el%20monte%20en%20negro.png'},
-  {t:'Surmodel',u:'https://www.surmodel.cl/',logo:''}
+  {t:'Corporación Cultural de El Monte',u:'https://www.instagram.com/cultura_elmonte',logo:'https://static.wixstatic.com/media/baa144_b74c3807045349d19465c1e61a7116c2~mv2.png/v1/crop/x_0,y_315,w_3300,h_1788/fill/w_216,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20el%20monte%20en%20negro.png'},
+  {t:'Surmodel',u:'https://surmodel.cl/',logo:'logo-surmodel.png'}
  ]
 };
 const DISCIPLINAS=['Teatro','Danza','Música','Ópera','Circo','Títeres','Performance','Artes visuales'];
@@ -482,7 +484,22 @@ const V={
 
  red(){return cab('Red ProEscénica','Alianzas que impulsan la cultura.','')+
   `<div class="lista">${[...D.red].sort((a,b)=>a.t.localeCompare(b.t,'es',{sensitivity:'base'})).map(r=>`<a class="fila fila-red" href="${r.u}" target="_blank" rel="noopener"><span class="logo-red" aria-hidden="true"${r.logo?'':' style="visibility:hidden"'}>${r.logo?`<img src="${r.logo}" alt="" loading="lazy" onerror="this.parentNode.style.visibility='hidden'">`:''}</span><span class="nom">${esc(r.t)}</span>${ico('arrow')}</a>`).join('')}
-  <a class="boton sec" href="mailto:${CONFIG.correo}?subject=${encodeURIComponent('Quiero ser parte de la Red ProEscénica')}">Sumarse a la red</a></div>`},
+  <button class="boton sec" id="btnSumarse" aria-expanded="false" aria-controls="formRed">Sumarse a la red</button>
+  <form id="formRed" class="form-red" hidden novalidate>
+   <h2 style="font-family:var(--serif);font-weight:400;font-size:calc(24px*var(--escala));margin:4px 0 4px">Súmate a la Red ProEscénica</h2>
+   <p class="nota-form">Cuéntanos sobre tu organización y te contactaremos.</p>
+   <div class="campo"><label for="rOrg">Organización, compañía o espacio *</label><input id="rOrg" required autocomplete="organization"></div>
+   <div class="campo"><label for="rNom">Persona de contacto *</label><input id="rNom" required autocomplete="name"></div>
+   <div class="campo"><label for="rMail">Correo *</label><input id="rMail" type="email" required autocomplete="email" inputmode="email"></div>
+   <div class="campo"><label for="rTel">Teléfono</label><input id="rTel" type="tel" autocomplete="tel" inputmode="tel"></div>
+   <div class="campo"><label for="rReg">Región</label><select id="rReg"><option value="">Selecciona</option>${REGIONES.map(r=>`<option>${esc(r)}</option>`).join('')}<option>Fuera de Chile</option></select></div>
+   <div class="campo"><label for="rWeb">Sitio web o Instagram</label><input id="rWeb" inputmode="url" placeholder="https://"></div>
+   <div class="campo"><label for="rMsg">¿Cómo te gustaría colaborar? *</label><textarea id="rMsg" required placeholder="Tu proyecto, disciplina y qué te interesa de la red."></textarea></div>
+   <input type="text" id="rHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+   <p class="nota-form" id="rErr" role="alert"></p>
+   <button class="boton" type="submit" id="rEnviar">${ico('mail')} Enviar</button>
+  </form>
+  <p class="nota-form" id="rOk" role="status" hidden></p></div>`},
 
  favoritos(){const todo=[...D.agenda.map(x=>({...x,_t:'a'})),...D.convocatorias.map(x=>({...x,_t:'c'}))].filter(x=>favs.includes(x.id));
   return cab('Favoritos','Guardado en este teléfono.','')+
@@ -586,6 +603,23 @@ document.addEventListener('submit',e=>{if(e.target.id!=='formCot')return;e.preve
  const cuerpo=`Nombre: ${v('cNom')}\nOrganización: ${v('cOrg')||'-'}\nCorreo: ${v('cMail')}\nServicio: ${v('cSer')}\n\n${v('cMsg')}\n\n(Enviado desde la app ProEscénica)`;
  location.href=`mailto:${CONFIG.correo}?subject=${encodeURIComponent('Cotización '+v('cSer')+' · '+v('cNom'))}&body=${encodeURIComponent(cuerpo)}`;
  aviso('Abriendo tu correo…')});
+document.addEventListener('click',e=>{const b=e.target.closest('#btnSumarse');if(!b)return;
+ const f=$('formRed'),abrir=f.hidden;f.hidden=!abrir;b.setAttribute('aria-expanded',abrir);
+ if(abrir){b.hidden=true;f.scrollIntoView({behavior:document.documentElement.classList.contains('sinmov')?'auto':'smooth',block:'start'});setTimeout(()=>$('rOrg').focus({preventScroll:true}),350)}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='formRed')return;e.preventDefault();
+ const v=id=>$(id).value.trim(),err=$('rErr');
+ if(v('rHoney'))return;
+ if(!v('rOrg')||!v('rNom')||!v('rMsg')||!/^\S+@\S+\.\S+$/.test(v('rMail'))){err.textContent='Completa organización, contacto, un correo válido y tu mensaje.';return}
+ err.textContent='';const btn=$('rEnviar');btn.disabled=true;btn.textContent='Enviando…';
+ const datos={'Organización':v('rOrg'),'Contacto':v('rNom'),'Correo':v('rMail'),'Teléfono':v('rTel')||'-','Región':v('rReg')||'-','Web o Instagram':v('rWeb')||'-','Mensaje':v('rMsg'),
+  _subject:'Solicitud para sumarse a la Red ProEscénica · '+v('rOrg'),_replyto:v('rMail'),_template:'table',_captcha:'false'};
+ try{const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.correo,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(datos)});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||'error');
+  $('formRed').hidden=true;const ok=$('rOk');ok.hidden=false;ok.textContent='¡Gracias, '+v('rNom').split(' ')[0]+'! Recibimos tu solicitud y te escribiremos pronto.';ok.focus?.();aviso('Solicitud enviada')}
+ catch(x){const cuerpo=Object.entries(datos).filter(([k])=>!k.startsWith('_')).map(([k,val])=>k+': '+val).join('\n');
+  err.textContent='No pudimos enviarla directamente. Se abrirá tu correo con la solicitud lista para enviar.';
+  location.href='mailto:'+CONFIG.correo+'?subject='+encodeURIComponent(datos._subject)+'&body='+encodeURIComponent(cuerpo)}
+ finally{btn.disabled=false;btn.innerHTML=ico('mail')+' Enviar'}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('scroll',()=>$('cab').classList.toggle('borde',scrollY>8),{passive:true});
 addEventListener('hashchange',ir);ir();
