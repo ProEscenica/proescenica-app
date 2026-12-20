@@ -305,8 +305,9 @@ const D={
   {t:'Debaines',u:'https://debaines.com/es/',logo:'https://static.wixstatic.com/media/baa144_b0545ddea6004f5ab2277849925631a1~mv2.png/v1/crop/x_0,y_163,w_529,h_146/fill/w_264,h_69,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20DEBAINES.png'},
   {t:'Fundación Reconocimiento',u:'https://www.instagram.com/fundacionreconocimiento',logo:'https://static.wixstatic.com/media/baa144_613c5e31585942c7945f520c0d9bd6c2~mv2.png/v1/fill/w_264,h_72,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20NEGRO%20FUNDACION%20RECONOCIMIENTO.png'},
   {t:'ENAI',u:'https://enai.cl/',logo:'https://static.wixstatic.com/media/baa144_b1c8099546cd48a5a5573b74660c651e~mv2.png/v1/fill/w_114,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20ENAI%20BLANCO%20Y%20NEGRO.png'},
-  {t:'Chiri',u:'https://kydoft.cl/',logo:'https://static.wixstatic.com/media/baa144_b4a08d65285c455a84de9653e7b69f0f~mv2.png/v1/crop/x_0,y_157,w_500,h_186/fill/w_264,h_87,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/CHIRI%20NEGRO.png'},
-  {t:'El Monte',u:'https://www.instagram.com/cultura_elmonte',logo:'https://static.wixstatic.com/media/baa144_b74c3807045349d19465c1e61a7116c2~mv2.png/v1/crop/x_0,y_315,w_3300,h_1788/fill/w_216,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20el%20monte%20en%20negro.png'}
+  {t:'Producciones RCH',u:'https://kydoft.cl/',logo:'https://static.wixstatic.com/media/baa144_b4a08d65285c455a84de9653e7b69f0f~mv2.png/v1/crop/x_0,y_157,w_500,h_186/fill/w_264,h_87,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/CHIRI%20NEGRO.png'},
+  {t:'El Monte',u:'https://www.instagram.com/cultura_elmonte',logo:'https://static.wixstatic.com/media/baa144_b74c3807045349d19465c1e61a7116c2~mv2.png/v1/crop/x_0,y_315,w_3300,h_1788/fill/w_216,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20el%20monte%20en%20negro.png'},
+  {t:'Surmodel',u:'https://www.surmodel.cl/',logo:''}
  ]
 };
 const DISCIPLINAS=['Teatro','Danza','Música','Ópera','Circo','Títeres','Performance','Artes visuales'];
@@ -480,7 +481,7 @@ const V={
    <p class="nota-form">Se abrirá tu app de correo con el mensaje listo para enviar a ${CONFIG.correo}.</p></form>`},
 
  red(){return cab('Red ProEscénica','Alianzas que impulsan la cultura.','')+
-  `<div class="lista">${[...D.red].sort((a,b)=>a.t.localeCompare(b.t,'es',{sensitivity:'base'})).map(r=>`<a class="fila fila-red" href="${r.u}" target="_blank" rel="noopener"><span class="logo-red" aria-hidden="true"><img src="${r.logo}" alt="" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></span><span class="nom">${esc(r.t)}</span>${ico('arrow')}</a>`).join('')}
+  `<div class="lista">${[...D.red].sort((a,b)=>a.t.localeCompare(b.t,'es',{sensitivity:'base'})).map(r=>`<a class="fila fila-red" href="${r.u}" target="_blank" rel="noopener"><span class="logo-red" aria-hidden="true"${r.logo?'':' style="visibility:hidden"'}>${r.logo?`<img src="${r.logo}" alt="" loading="lazy" onerror="this.parentNode.style.visibility='hidden'">`:''}</span><span class="nom">${esc(r.t)}</span>${ico('arrow')}</a>`).join('')}
   <a class="boton sec" href="mailto:${CONFIG.correo}?subject=${encodeURIComponent('Quiero ser parte de la Red ProEscénica')}">Sumarse a la red</a></div>`},
 
  favoritos(){const todo=[...D.agenda.map(x=>({...x,_t:'a'})),...D.convocatorias.map(x=>({...x,_t:'c'}))].filter(x=>favs.includes(x.id));
