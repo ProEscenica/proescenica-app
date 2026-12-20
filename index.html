@@ -229,6 +229,14 @@ a.boton.chico{display:inline-flex;width:auto}
 .ben-activo{background:var(--marfil);color:var(--obsidiana);border-radius:14px;padding:14px 16px;margin:6px 0 14px;display:flex;flex-direction:column;gap:4px}
 .ben-activo .meta{color:#6B4A2C}
 .ben-activo b{font-size:calc(16px*var(--escala))}
+.sello-dest{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--rojo);color:var(--marfil);padding:2px 7px;border-radius:4px;font-weight:700;margin-bottom:6px}
+.sello-pe{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--piedra);color:var(--piedra);padding:1px 7px;border-radius:4px;font-weight:700;margin-bottom:6px}
+.conv.dest,.evento.dest{border:1px solid rgba(194,88,103,.7);border-radius:14px;padding:16px 14px;background:linear-gradient(160deg,rgba(140,41,55,.18),transparent 60%)}
+.evento.dest .fav{right:4px}
+.anuncio-cta{display:flex;flex-direction:column;gap:4px;margin:26px 20px 0;padding:18px;border:1px solid var(--borde);border-radius:16px;text-decoration:none;background:linear-gradient(150deg,rgba(41,76,89,.35),transparent 60%),var(--superficie)}
+.anuncio-cta b{font-family:var(--serif);font-weight:400;font-size:calc(21px*var(--escala))}
+.anuncio-cta span:last-child{color:var(--piedra);font-size:calc(13.5px*var(--escala));display:inline-flex;align-items:center;gap:4px}
+.patrocinio{position:absolute;top:12px;left:14px;z-index:2;font-size:11px;letter-spacing:.08em;background:rgba(21,23,22,.65);color:var(--marfil);padding:5px 10px;border-radius:999px;text-decoration:none;backdrop-filter:blur(8px)}
 /* Accesibilidad */
 .interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;min-height:56px}
 .interruptor i{width:46px;height:28px;border-radius:999px;background:var(--superficie2);border:1px solid var(--borde);position:relative;flex-shrink:0;transition:background .2s}
@@ -313,6 +321,7 @@ const CONFIG={
  correo:'contacto@proescenica.cl',
  whatsapp:'56920228738',          // ej: '56912345678' (sin + ni espacios). Vacío = no se muestra.
  instagram:'https://www.instagram.com/proescenica/',
+ analytics:'',          // token de Cloudflare Web Analytics. Vacío = sin medición.
  web:'https://www.proescenica.cl'
 };
 
@@ -331,7 +340,7 @@ const D={
   {id:'a2',t:'Ópera China: Las tres batallas contra el Demonio del Hueso Blanco',disc:['Ópera'],region:'Metropolitana',fecha:'2027-01-15',hasta:'2027-01-17',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027',acc:[],u:'https://teatroamil.cl'},
   {id:'a3',t:'31 Minutos: Romeo y Julieta',disc:['Teatro','Títeres'],region:'Metropolitana',fecha:'2027-01-19',hasta:'2027-01-22',hora:'19:00',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027',acc:[],u:'https://teatroamil.cl'},
   {id:'a4',t:'31 Minutos: Don Quijote',disc:['Teatro','Títeres'],region:'Metropolitana',fecha:'2027-01-23',hasta:'2027-01-24',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027 · doble función el domingo',acc:[],u:'https://teatroamil.cl'},
-  {id:'a5',ejemplo:true,t:'Función de ejemplo con accesibilidad',disc:['Danza'],region:'Valparaíso',fecha:'2027-02-05',hora:'19:30',lugar:'Sala de ejemplo, Valparaíso',info:'Así se ve una función con pictogramas de inclusión.',acc:['silla','lsch','ad','cc','bucle','relajada'],u:''}
+  {id:'a5',ejemplo:true,destacado:true,t:'Función de ejemplo con accesibilidad',disc:['Danza'],region:'Valparaíso',fecha:'2027-02-05',hora:'19:30',lugar:'Sala de ejemplo, Valparaíso',info:'Así se ve una función con pictogramas de inclusión.',acc:['silla','lsch','ad','cc','bucle','relajada'],u:''}
  ],
  noticias:[
   {id:'n1',sec:'Internacional',t:'The Party: una ópera en español anima las esculturas de Marisol cuadro a cuadro',b:'Alex Da Corte estrena en Buffalo una ópera en stop motion de 90 minutos, con elenco lírico latinoamericano.',img:'https://static.wixstatic.com/media/baa144_649d70a5fc9d432689d443a9ab34ae74~mv2.jpg/v1/fill/w_900,h_560,fp_0.50_0.50,q_85,enc_avif,quality_auto/baa144_649d70a5fc9d432689d443a9ab34ae74~mv2.webp',u:'https://www.proescenica.cl/post/the-party-una-ópera-en-español-anima-las-esculturas-de-marisol-cuadro-a-cuadro'},
@@ -339,7 +348,7 @@ const D={
   {id:'n3',sec:'Cartelera',t:'Teatro ICTUS cierra el año con remontajes que vuelven por éxito de público',b:'Teatro, actualidad y música latinoamericana en la programación de diciembre de la sala de calle Merced.',img:'https://static.wixstatic.com/media/baa144_e67e8087d0c24441a26f69fc52178fed~mv2.jpg/v1/fill/w_400,h_400,fp_0.50_0.50,q_85,enc_avif,quality_auto/baa144_e67e8087d0c24441a26f69fc52178fed~mv2.webp',u:'https://www.proescenica.cl/post/teatro-ictus-cierra-el-año-con-remontajes-que-vuelven-por-éxito-de-público'}
  ],
  convocatorias:[
-  {id:'c1',ejemplo:true,tipo:'Fondo',t:'Fondo de ejemplo para creación escénica',organiza:'Institución que convoca',dirigido:'Compañías y creadores de artes escénicas',region:'Nacional',cierre:'2027-03-31',monto:'Hasta $10.000.000',u:''},
+  {id:'c1',ejemplo:true,destacado:true,tipo:'Fondo',t:'Fondo de ejemplo para creación escénica',organiza:'Institución que convoca',dirigido:'Compañías y creadores de artes escénicas',region:'Nacional',cierre:'2027-03-31',monto:'Hasta $10.000.000',u:''},
   {id:'c2',ejemplo:true,tipo:'Residencia',t:'Residencia de ejemplo en territorio',organiza:'Centro cultural de ejemplo',dirigido:'Artistas de danza y performance',region:'Biobío',cierre:'2027-01-08',monto:'Alojamiento y sala de ensayo',u:''}
  ],
  beneficios:[
@@ -448,17 +457,17 @@ const hoy=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const aFecha=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fLarga=s=>{const d=aFecha(s);return `${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]}`};
-const vigentes=()=>D.agenda.filter(e=>aFecha(e.hasta||e.fecha)>=hoy()).sort((a,b)=>aFecha(a.fecha)-aFecha(b.fecha));
+const vigentes=()=>D.agenda.filter(e=>aFecha(e.hasta||e.fecha)>=hoy()).sort((a,b)=>(!!b.destacado-!!a.destacado)||aFecha(a.fecha)-aFecha(b.fecha));
 const dias=s=>Math.round((aFecha(s)-hoy())/864e5);
 
 /* ===== Piezas ===== */
 const btnFav=(id,t)=>`<button class="fav" data-fav="${id}" aria-pressed="${favs.includes(id)}" aria-label="${favs.includes(id)?'Quitar de':'Guardar en'} favoritos: ${esc(t)}">${ico('heart')}</button>`;
 const pictos=acc=>acc&&acc.length?`<ul class="pictos" aria-label="Accesibilidad">${acc.map(k=>`<li class="picto" title="${ACC[k][0]}">${ico(k)}<span>${ACC[k][0]}</span></li>`).join('')}</ul>`:'';
-const ejemplo=x=>x.ejemplo?'<span class="sello">Ejemplo · reemplazar</span><br>':'';
+const ejemplo=x=>(x.ejemplo?'<span class="sello">Ejemplo · reemplazar</span> ':'')+(x.destacado?`<span class="sello-dest">${x.patrocina?'Patrocinado':'Destacado'}</span> `:'')+(x.pe?'<span class="sello-pe">Presentado por ProEscénica</span>':'')+((x.ejemplo||x.destacado||x.pe)?'<br>':'');
 
 function evento(e){const d=aFecha(e.fecha);
  const rango=e.hasta?`Del ${fLarga(e.fecha)} al ${fLarga(e.hasta)}`:fLarga(e.fecha);
- return `<article class="evento ${e.ejemplo?'ejemplo':''}">
+ return `<article class="evento ${e.ejemplo?'ejemplo':''} ${e.destacado?'dest':''}">
   <div class="fecha" aria-hidden="true"><b>${d.getDate()}</b><span>${MES[d.getMonth()]}</span></div>
   <div>${ejemplo(e)}<p class="meta">${esc(e.disc.join(' · '))} · ${esc(e.region)}</p>
   <h3>${esc(e.t)}</h3>
@@ -477,7 +486,7 @@ function estadoConv(c){const n=dias(c.cierre);
  if(n===0)return `<span class="estado urge">Cierra hoy</span>`;
  return `<span class="estado ${n<=10?'urge':''}">Abierta · cierra en ${n} día${n===1?'':'s'} (${fLarga(c.cierre)})</span>`}
 
-function conv(c){return `<article class="conv ${c.ejemplo?'ejemplo':''}">${ejemplo(c)}
+function conv(c){return `<article class="conv ${c.ejemplo?'ejemplo':''} ${c.destacado?'dest':''}">${ejemplo(c)}
  <p class="meta">${esc(c.tipo)} · ${esc(c.region)}</p><h3>${esc(c.t)}</h3>
  <dl class="ficha"><dt>Convoca</dt><dd>${esc(c.organiza)}</dd><dt>Para</dt><dd>${esc(c.dirigido)}</dd>${c.monto?`<dt>Aporte</dt><dd>${esc(c.monto)}</dd>`:''}</dl>
  ${estadoConv(c)}<br>
@@ -491,8 +500,8 @@ const chip=(grupo,val,activo,txt)=>`<button class="chip" data-f="${grupo}" data-
 const V={
  inicio(){const prox=vigentes().filter(e=>!e.ejemplo).slice(0,3),n=D.noticias[0];
   return `<h1 class="oculto">ProEscénica</h1>
-  <div class="pantalla"><section class="portada" aria-label="Portada">
-   <div class="fotos" aria-hidden="true">${FOTOS.map((f,i)=>`<div class="foto${i===fotoActual?' on':''}" data-src="${f[0]}" style="background-position:${f[1]};transform-origin:${f[1]};transform:scale(${f[2]})"></div>`).join('')}</div>
+  <div class="pantalla"><section class="portada" aria-label="Portada"><a class="patrocinio" id="patrocinio" hidden target="_blank" rel="noopener"></a>
+   <div class="fotos" aria-hidden="true">${FOTOS.map((f,i)=>`<div class="foto${i===fotoActual?' on':''}" data-por="${f[3]?esc(f[3].por):''}" data-src="${f[0]}" style="background-position:${f[1]};transform-origin:${f[1]};transform:scale(${f[2]})"></div>`).join('')}</div>
       <div class="portada-txt"><p class="antetitulo">${esc(CONFIG.temporada)}</p>
    <h2 style="font-family:var(--serif);font-weight:400;font-size:calc(36px*var(--escala));line-height:1.08;margin:10px 0 8px">${esc(CONFIG.eslogan)}</h2>
    <p>${esc(CONFIG.bajada)}</p></div>
@@ -504,6 +513,7 @@ const V={
   <section class="bloque"><div class="bloque-cab"><h2>Editorial</h2><a class="ver-todo" href="#noticias">Ver todo</a></div>
    <a class="portada-nota" href="${n.u}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${n.img}')" role="img" aria-label="Fotografía de la nota"></div>
    <p class="meta">${esc(n.sec)}</p><h2>${esc(n.t)}</h2><p class="bajada">${esc(n.b)}</p></a></section>
+  <a class="anuncio-cta" href="#anuncia"><span class="meta">ProEscénica Business</span><b>¿Quieres llegar a esta comunidad?</b><span>Conoce cómo anunciar en la app ${ico('chevron','width="16" height="16"')}</span></a>
   <p class="cita">Todo está por hacerse. Otra vez.</p>
   <footer class="pie"><img src="logo.png?v=2" alt="ProEscénica"><p>© 2027 Copyright ProEscénica<br>Todos los Derechos Reservados</p></footer>`},
 
@@ -526,7 +536,7 @@ const V={
    ${r.map(notaFila).join('')}
    <a class="boton sec" href="${CONFIG.web}/noticias" target="_blank" rel="noopener">Ver todo el Editorial ${ico('arrow')}</a></div>`},
 
- convocatorias(){let l=[...D.convocatorias].sort((a,b)=>aFecha(a.cierre)-aFecha(b.cierre));
+ convocatorias(){let l=[...D.convocatorias].sort((a,b)=>(!!b.destacado-!!a.destacado)||aFecha(a.cierre)-aFecha(b.cierre));
   if(filtroCv.tipo!=='Todas')l=l.filter(c=>c.tipo===filtroCv.tipo);
   if(filtroCv.abiertas)l=l.filter(c=>dias(c.cierre)>=0);
   return cab('Convocatorias','Oportunidades para el sector.','Fondos, residencias, audiciones y becas, ordenados por fecha de cierre.')+
@@ -541,8 +551,18 @@ const V={
    <ul>${s.inc.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
    <a class="enlace" href="#cotizar/${encodeURIComponent(s.t)}">Cotizar ${esc(s.t.toLowerCase())} ${ico('chevron','width="16" height="16"')}</a></section>`).join('')}
   <a class="boton" href="#cotizar">${ico('mail')} Pide una cotización</a>
+  <a class="boton sec" href="#anuncia">${ico('mega')} Anuncia en la app</a>
   ${CONFIG.whatsapp?`<a class="boton sec" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola ProEscénica, quiero conversar sobre un proyecto.')}" target="_blank" rel="noopener">${ico('chat')} Escríbenos por WhatsApp</a>`:''}</div>`},
 
+ anuncia(){const F=[['Portada patrocinada','Tu estreno o proyecto en el carrusel de la portada, lo primero que se ve al abrir la app, con la etiqueta «Presentado por».'],
+   ['Evento destacado','Tu función aparece primero en la Agenda y en el inicio, con un marco y la etiqueta «Destacado».'],
+   ['Convocatoria destacada','Tu fondo, residencia o audición encabeza la sección Convocatorias.'],
+   ['Auspicio de sección','Tu marca acompaña una sección completa, como Beneficios o el Tablón: «presentado por».'],
+   ['Beneficio para la comunidad','Ofrece un descuento a la comunidad y gana visibilidad en Beneficios y la credencial.']];
+  return cab('Media &amp; Visibility','Anuncia en ProEscénica.','Llega a una comunidad que vive las artes escénicas: público, artistas, gestores y espacios culturales de todo Chile.')+
+  `<div class="lista">${F.map(([t,d],i)=>`<section class="servicio"><p class="meta">Formato ${i+1}</p><h3>${t}</h3><p class="bajada">${d}</p></section>`).join('')}
+  <p class="nota-form" style="margin-top:8px">Todo contenido pagado se identifica como «Destacado» o «Patrocinado». La app es y será siempre gratuita para el público.</p>
+  ${formHTML('anuncia')}</div>`},
  cotizar(param){const s=param?decodeURIComponent(param):'';
   return cab('Cotización','Cuéntanos tu proyecto.','Te respondemos por correo. Toma menos de un minuto.')+
   `<form class="lista" id="formCot" novalidate>
@@ -658,12 +678,12 @@ const V={
 /* ===== Navegación ===== */
 const TABS=[['inicio','home','Inicio'],['agenda','calendar','Agenda'],['comunidad','comunidad','Comunidad'],['noticias','news','Editorial'],['perfil','user','Perfil']];
 const TAB_DE={beneficios:'comunidad',red:'comunidad',tablon:'comunidad',comunidad:'comunidad'};
-const TITULOS={inicio:'ProEscénica',agenda:'Agenda',noticias:'Editorial',convocatorias:'Convocatorias',servicios:'Servicios',cotizar:'Cotización',red:'Red',beneficios:'Beneficios',tablon:'Tablón',credencial:'Credencial',comunidad:'Comunidad',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
+const TITULOS={inicio:'ProEscénica',agenda:'Agenda',noticias:'Editorial',convocatorias:'Convocatorias',servicios:'Servicios',cotizar:'Cotización',red:'Red',anuncia:'Anuncia',beneficios:'Beneficios',tablon:'Tablón',credencial:'Credencial',comunidad:'Comunidad',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
 const $=id=>document.getElementById(id);
 $('barra').innerHTML=TABS.map(([r,i,t])=>`<a href="#${r}" data-r="${r}">${ico(i)}<span>${t}</span></a>`).join('');
 $('btnMenu').innerHTML=ico('menu');pintarTabPerfil();$('btnAcc').innerHTML=ico('acceso');$('volver').innerHTML=ico('back');
 $('cajon').innerHTML=`<button class="icono-btn cerrar" id="cerrarMenu" aria-label="Cerrar menú">${ico('close')}</button><h2>Menú</h2>
- ${[['accesibilidad','acceso','Accesibilidad'],['credencial','credencial','Mi credencial']].map(([r,i,t])=>`<a href="#${r}">${ico(i)}${t}</a>`).join('')}
+ ${[['accesibilidad','acceso','Accesibilidad'],['credencial','credencial','Mi credencial'],['anuncia','mega','Anuncia en ProEscénica']].map(([r,i,t])=>`<a href="#${r}">${ico(i)}${t}</a>`).join('')}
  <a href="${CONFIG.web}" target="_blank" rel="noopener">${ico('globe')}proescenica.cl</a>
  <a href="${CONFIG.instagram}" target="_blank" rel="noopener">${ico('insta')}Instagram</a>
  <a href="mailto:${CONFIG.correo}">${ico('mail')}Contacto</a>`;
@@ -679,23 +699,27 @@ addEventListener('orientationchange',()=>setTimeout(reajustar,300));
 /* ===== Carrusel de portada (cambia cada 10 segundos) ===== */
 const FOTOS=[['hero-2027.jpg','center 22%',1],['hero-2.jpg','center 85%',1.1],['hero-3.jpg','center 25%',1],['hero-4.jpg','center 25%',1],['hero-5.jpg','center 84%',1],['hero-6.jpg','center 40%',1],['hero-7.jpg','center 30%',1],['hero-9.jpg','center 100%',1.14],['hero-10.jpg','35% 100%',1.42]];
 let fotoActual=0,relojFotos=null;
+function marcarPatrocinio(){const p=$('patrocinio');if(!p)return;const f=FOTOS[fotoActual],d=f&&f[3];p.hidden=!d;if(d){p.textContent='Presentado por '+d.por;d.u?p.href=d.u:p.removeAttribute('href')}}
 const cargarFoto=el=>{if(el&&!el.style.backgroundImage)el.style.backgroundImage='url('+el.dataset.src+')'};
 function carrusel(){clearInterval(relojFotos);
  const fs=[...document.querySelectorAll('.foto')],ps=[...document.querySelectorAll('.puntos span')];if(!fs.length)return;
- const n=fs.length;cargarFoto(fs[fotoActual]);
+ const n=fs.length;cargarFoto(fs[fotoActual]);marcarPatrocinio();
  let quieto=document.documentElement.classList.contains('sinmov');try{quieto=quieto||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  if(quieto)return;
  setTimeout(()=>cargarFoto(fs[(fotoActual+1)%n]),3000);
  relojFotos=setInterval(()=>{if(document.hidden)return;
   fs[fotoActual].classList.remove('on');ps[fotoActual]&&ps[fotoActual].classList.remove('on');
   fotoActual=(fotoActual+1)%n;cargarFoto(fs[fotoActual]);
-  fs[fotoActual].classList.add('on');ps[fotoActual]&&ps[fotoActual].classList.add('on');
+  fs[fotoActual].classList.add('on');marcarPatrocinio();ps[fotoActual]&&ps[fotoActual].classList.add('on');
   cargarFoto(fs[(fotoActual+1)%n])},10000)}
 /* ===== Formularios genéricos (llegan a CONFIG.correo) ===== */
 const FORMS={
  beneficio:{titulo:'Ofrece un beneficio',bajada:'¿Tienes un espacio, marca o servicio? Ofrece un beneficio a la Comunidad ProEscénica.',boton:'Enviar propuesta',asunto:'Propuesta de beneficio',
   ok:'¡Gracias! Revisaremos tu propuesta y te contactaremos.',
   campos:[['Organización o marca','org','text',1],['Persona de contacto','nom','text',1],['Correo','mail','email',1],['Teléfono','tel','tel',0],['¿Qué beneficio ofreces?','ben','area',1,'Descuento, cortesía o actividad, condiciones y vigencia.']]},
+ anuncia:{titulo:'Solicitar formatos y tarifas',bajada:'Cuéntanos qué quieres difundir y te enviamos una propuesta.',boton:'Enviar solicitud',asunto:'Solicitud para anunciar en la app',
+  ok:'¡Gracias! Te enviaremos formatos y tarifas a tu correo.',
+  campos:[['Organización o marca','org','text',1],['Persona de contacto','nom','text',1],['Correo','mail','email',1],['Teléfono','tel','tel',0],['Formato que te interesa','fmt','select',1,['Portada patrocinada','Evento destacado','Convocatoria destacada','Auspicio de sección','Beneficio para la comunidad','Aún no lo sé']],['¿Qué quieres difundir y cuándo?','msg','area',1,'Proyecto, fechas y público al que quieres llegar.']]},
  aviso:{titulo:'Publica un aviso',bajada:'Tu aviso se revisa antes de publicarse en el Tablón.',boton:'Enviar aviso',asunto:'Nuevo aviso para el Tablón',
   ok:'¡Gracias! Revisaremos tu aviso y te avisaremos cuando esté publicado.',
   campos:[['Tipo de aviso','tipo','select',1,['Se busca','Se ofrece','Espacio disponible','Otro']],['Título del aviso','tit','text',1],['Descripción','desc','area',1,'Qué necesitas u ofreces, fechas y condiciones.'],['Región','reg','region',0],['Nombre','nom','text',1],['Correo de contacto','mail','email',1],['¿Hasta cuándo debe estar publicado?','hasta','date',0]]}
@@ -879,6 +903,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#crearCred'))return;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('scroll',()=>$('cab').classList.toggle('borde',scrollY>8),{passive:true});
 addEventListener('hashchange',ir);ir();
+if(CONFIG.analytics){const b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',JSON.stringify({token:CONFIG.analytics}));document.body.appendChild(b)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
