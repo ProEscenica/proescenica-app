@@ -608,7 +608,7 @@ addEventListener('load',reajustar);if(document.fonts)document.fonts.ready.then(a
 let anchoPrev=innerWidth;addEventListener('resize',()=>{if(innerWidth!==anchoPrev){anchoPrev=innerWidth;ajustarPantalla()}});
 addEventListener('orientationchange',()=>setTimeout(reajustar,300));
 /* ===== Carrusel de portada (cambia cada 10 segundos) ===== */
-const FOTOS=[['hero-2027.jpg','center 22%','cover'],['hero-2.jpg','center 35%','cover'],['hero-3.jpg','center 25%','cover'],['hero-4.jpg','center 25%','cover'],['hero-5.jpg','center 84%','cover'],['hero-6.jpg','center 40%','cover'],['hero-7.jpg','center 30%','cover'],['hero-8.jpg','center 15%','cover'],['hero-9.jpg','center 100%','auto 122%'],['hero-10.jpg','35% 100%','auto 154%']];
+const FOTOS=[['hero-2027.jpg','center 22%','cover'],['hero-2.jpg','center 78%','auto 116%'],['hero-3.jpg','center 25%','cover'],['hero-4.jpg','center 25%','cover'],['hero-5.jpg','center 84%','cover'],['hero-6.jpg','center 40%','cover'],['hero-7.jpg','center 30%','cover'],['hero-8.jpg','center 15%','cover'],['hero-9.jpg','center 100%','auto 122%'],['hero-10.jpg','35% 100%','auto 154%']];
 let fotoActual=0,relojFotos=null;
 const cargarFoto=el=>{if(el&&!el.style.backgroundImage)el.style.backgroundImage='url('+el.dataset.src+')'};
 function carrusel(){clearInterval(relojFotos);
