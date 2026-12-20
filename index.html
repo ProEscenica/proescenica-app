@@ -171,6 +171,10 @@ textarea{min-height:110px;resize:vertical}
 .fila svg{width:20px;height:20px;color:var(--piedra);flex-shrink:0}
 .fila small{display:block;color:var(--suave);font-size:calc(12.5px*var(--escala))}
 
+.logo-red{width:64px;height:44px;flex-shrink:0;border-radius:10px;background:#F3EFE7;display:flex;align-items:center;justify-content:center;padding:6px 8px;box-sizing:border-box}
+.logo-red img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.fila-red{justify-content:flex-start}
+.fila-red span.nom{flex:1}
 /* Accesibilidad */
 .interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;min-height:56px}
 .interruptor i{width:46px;height:28px;border-radius:999px;background:var(--superficie2);border:1px solid var(--borde);position:relative;flex-shrink:0;transition:background .2s}
@@ -289,11 +293,20 @@ const D={
   {t:'Media & Visibility',d:'Contenidos, coberturas y difusión para audiencias más amplias.',inc:['Cobertura editorial en ProEscénica','Registro audiovisual','Campañas de difusión']}
  ],
  red:[
-  {t:'CorpArtes',u:'https://corpartes.cl/'},{t:'Teatro Regional del Maule',u:'https://www.teatroregional.cl/'},
-  {t:'Teatro Mori',u:'https://teatromori.com/'},{t:'Teatro Sidarte',u:'https://teatrosidarte.cl/'},
-  {t:'Balmaceda Arte Joven',u:'https://www.balmacedartejoven.cl/'},{t:'ENAI',u:'https://enai.cl/'},
-  {t:'CEINA',u:'https://ceina.cl/'},{t:'SerInclusivo',u:'https://serinclusivo.cl/'},
-  {t:'CRTIC',u:'https://www.crtic.cl/'},{t:'CityLab',u:'https://citylab.link/'},{t:'Debaines',u:'https://debaines.com/es/'}
+  {t:'CEINA',u:'https://ceina.cl/',logo:'https://static.wixstatic.com/media/baa144_b92cb51ac9794547b7805d4c02a3028f~mv2.png/v1/crop/x_0,y_0,w_7485,h_2393/fill/w_264,h_84,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20CEINA%20TXT%20-%20Negro.png'},
+  {t:'Teatro Regional del Maule',u:'https://www.teatroregional.cl/',logo:'https://static.wixstatic.com/media/baa144_5dbb1501a4aa471cb7f7cffefa7da23b~mv2.png/v1/fill/w_108,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20TRM%20negro.png'},
+  {t:'Teatro Mori',u:'https://teatromori.com/',logo:'https://static.wixstatic.com/media/baa144_a7a1cfec9fc74d57967741e5bc55e502~mv2.png/v1/crop/x_0,y_101,w_500,h_298/fill/w_174,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/mori%20vectorizado.png'},
+  {t:'Teatro Sidarte',u:'https://teatrosidarte.cl/',logo:'https://static.wixstatic.com/media/baa144_e249c89808544c948436a8d34574eb23~mv2.png/v1/fill/w_84,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20NEGRO%20SIDARTE.png'},
+  {t:'SerInclusivo',u:'https://serinclusivo.cl/',logo:'https://static.wixstatic.com/media/baa144_482df0136672488d81a19108d865f234~mv2.png/v1/fill/w_264,h_87,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/SerInclusivo%20(logo%20negro).png'},
+  {t:'CorpArtes',u:'https://corpartes.cl/',logo:'https://static.wixstatic.com/media/baa144_e9437f6105364fefb2f1b9163c6d9350~mv2.png/v1/crop/x_0,y_0,w_4192,h_1244/fill/w_264,h_78,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo-corpartes-negro.png'},
+  {t:'Balmaceda Arte Joven',u:'https://www.balmacedartejoven.cl/',logo:'https://static.wixstatic.com/media/baa144_733c8f45750442dbb40c506b9ae2eb8c~mv2.png/v1/fill/w_264,h_93,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20baj%20negro%202%20NUEVO%20MAYO%202025.png'},
+  {t:'CRTIC',u:'https://www.crtic.cl/',logo:'https://static.wixstatic.com/media/baa144_990c10692bb34ef6a51bdbe037b7914f~mv2.png/v1/crop/x_0,y_56,w_500,h_347/fill/w_174,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20NEGRO%20CRTIC%20VECTORIZADO.png'},
+  {t:'CityLab',u:'https://citylab.link/',logo:'https://static.wixstatic.com/media/baa144_d60d74e6e66942429aad1219470e5a82~mv2.png/v1/fill/w_264,h_84,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/baa144_d60d74e6e66942429aad1219470e5a82~mv2.png'},
+  {t:'Debaines',u:'https://debaines.com/es/',logo:'https://static.wixstatic.com/media/baa144_b0545ddea6004f5ab2277849925631a1~mv2.png/v1/crop/x_0,y_163,w_529,h_146/fill/w_264,h_69,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20DEBAINES.png'},
+  {t:'Fundación Reconocimiento',u:'https://www.instagram.com/fundacionreconocimiento',logo:'https://static.wixstatic.com/media/baa144_613c5e31585942c7945f520c0d9bd6c2~mv2.png/v1/fill/w_264,h_72,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20NEGRO%20FUNDACION%20RECONOCIMIENTO.png'},
+  {t:'ENAI',u:'https://enai.cl/',logo:'https://static.wixstatic.com/media/baa144_b1c8099546cd48a5a5573b74660c651e~mv2.png/v1/fill/w_114,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20ENAI%20BLANCO%20Y%20NEGRO.png'},
+  {t:'Chiri',u:'https://kydoft.cl/',logo:'https://static.wixstatic.com/media/baa144_b4a08d65285c455a84de9653e7b69f0f~mv2.png/v1/crop/x_0,y_157,w_500,h_186/fill/w_264,h_87,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/CHIRI%20NEGRO.png'},
+  {t:'El Monte',u:'https://www.instagram.com/cultura_elmonte',logo:'https://static.wixstatic.com/media/baa144_b74c3807045349d19465c1e61a7116c2~mv2.png/v1/crop/x_0,y_315,w_3300,h_1788/fill/w_216,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20el%20monte%20en%20negro.png'}
  ]
 };
 const DISCIPLINAS=['Teatro','Danza','Música','Ópera','Circo','Títeres','Performance','Artes visuales'];
@@ -467,7 +480,7 @@ const V={
    <p class="nota-form">Se abrirá tu app de correo con el mensaje listo para enviar a ${CONFIG.correo}.</p></form>`},
 
  red(){return cab('Red ProEscénica','Alianzas que impulsan la cultura.','')+
-  `<div class="lista">${D.red.map(r=>`<a class="fila" href="${r.u}" target="_blank" rel="noopener"><span>${esc(r.t)}</span>${ico('arrow')}</a>`).join('')}
+  `<div class="lista">${[...D.red].sort((a,b)=>a.t.localeCompare(b.t,'es',{sensitivity:'base'})).map(r=>`<a class="fila fila-red" href="${r.u}" target="_blank" rel="noopener"><span class="logo-red" aria-hidden="true"><img src="${r.logo}" alt="" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></span><span class="nom">${esc(r.t)}</span>${ico('arrow')}</a>`).join('')}
   <a class="boton sec" href="mailto:${CONFIG.correo}?subject=${encodeURIComponent('Quiero ser parte de la Red ProEscénica')}">Sumarse a la red</a></div>`},
 
  favoritos(){const todo=[...D.agenda.map(x=>({...x,_t:'a'})),...D.convocatorias.map(x=>({...x,_t:'c'}))].filter(x=>favs.includes(x.id));
