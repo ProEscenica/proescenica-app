@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#151716">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="ProEscénica">
 <meta name="description" content="ProEscénica: todo un escenario en tu bolsillo. Agenda, editorial, convocatorias y red cultural.">
 <title>ProEscénica</title>
@@ -40,7 +40,7 @@ button{font:inherit;color:inherit}
 .app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom));position:relative}
 
 /* Encabezado */
-header{display:flex;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top)) 12px 12px 20px;position:sticky;top:0;z-index:30;background:var(--fondo);border-bottom:1px solid transparent;transition:border-color .2s}
+header{display:flex;align-items:center;gap:6px;padding:calc(18px + env(safe-area-inset-top)) 12px 14px 20px;position:sticky;top:0;z-index:30;background:var(--fondo);border-bottom:1px solid transparent;transition:border-color .2s}
 header.borde{border-bottom-color:var(--borde)}
 .volver{display:none;background:none;border:0;width:40px;height:40px;margin-left:-12px;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}
 .volver.ver{display:flex}
@@ -251,7 +251,7 @@ nav.barra svg{width:24px;height:24px}
 </head>
 <body>
 <div id="bienvenida" role="status" aria-live="polite">
-  <img src="logo.png" alt="ProEscénica">
+  <img src="logo.png?v=2" alt="ProEscénica">
   <h2 id="bvTitulo">Bienvenido</h2>
   <p>Todo está por hacerse. Otra vez.</p>
   <div class="carga" aria-hidden="true"><i></i></div>
@@ -271,7 +271,7 @@ nav.barra svg{width:24px;height:24px}
 <div class="app">
   <header id="cab">
     <button class="volver" id="volver" aria-label="Volver"></button>
-    <a class="logo" href="#inicio" aria-label="ProEscénica, ir al inicio"><img src="logo.png" alt="ProEscénica" onerror="this.outerHTML='<span>ProEscénica</span>'"></a>
+    <a class="logo" href="#inicio" aria-label="ProEscénica, ir al inicio"><img src="logo.png?v=2" alt="ProEscénica" onerror="this.outerHTML='<span>ProEscénica</span>'"></a>
     <a class="icono-btn" href="#accesibilidad" aria-label="Accesibilidad" id="btnAcc"></a>
     <button class="icono-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="cajon"></button>
   </header>
@@ -470,7 +470,7 @@ const V={
    <a class="portada-nota" href="${n.u}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${n.img}')" role="img" aria-label="Fotografía de la nota"></div>
    <p class="meta">${esc(n.sec)}</p><h2>${esc(n.t)}</h2><p class="bajada">${esc(n.b)}</p></a></section>
   <p class="cita">Todo está por hacerse. Otra vez.</p>
-  <footer class="pie"><img src="logo.png" alt="ProEscénica"><p>© 2027 Copyright ProEscénica<br>Todos los Derechos Reservados</p></footer>`},
+  <footer class="pie"><img src="logo.png?v=2" alt="ProEscénica"><p>© 2027 Copyright ProEscénica<br>Todos los Derechos Reservados</p></footer>`},
 
  agenda(){let l=vigentes();
   if(filtroAg.disc!=='Todas')l=l.filter(e=>e.disc.includes(filtroAg.disc));
