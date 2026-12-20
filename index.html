@@ -237,6 +237,12 @@ a.boton.chico{display:inline-flex;width:auto}
 .anuncio-cta b{font-family:var(--serif);font-weight:400;font-size:calc(21px*var(--escala))}
 .anuncio-cta span:last-child{color:var(--piedra);font-size:calc(13.5px*var(--escala));display:inline-flex;align-items:center;gap:4px}
 .patrocinio{position:absolute;top:12px;left:14px;z-index:2;font-size:11px;letter-spacing:.08em;background:rgba(21,23,22,.65);color:var(--marfil);padding:5px 10px;border-radius:999px;text-decoration:none;backdrop-filter:blur(8px)}
+.fila.hub{justify-content:flex-start;gap:14px}
+.hub-ico{width:44px;height:44px;border-radius:12px;background:var(--superficie);border:1px solid var(--borde);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hub-ico svg{width:22px;height:22px;color:var(--marfil)}
+.fila.hub .nom{flex:1}
+.aviso-artista{margin-top:20px;padding:16px;border:1px dashed var(--borde);border-radius:14px}
+.aviso-artista p{color:var(--suave);font-size:calc(14px*var(--escala));margin-bottom:10px}
 /* Accesibilidad */
 .interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;min-height:56px}
 .interruptor i{width:46px;height:28px;border-radius:999px;background:var(--superficie2);border:1px solid var(--borde);position:relative;flex-shrink:0;transition:background .2s}
@@ -409,6 +415,7 @@ const P={
  chat:'<path d="M4 20l1.4-4A8 8 0 1 1 8 19.4z"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
  insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+ estrella:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
  regalo:'<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3.5 8 4.5 9.5 8 12 8zM12 8s1.5-4.5 4-3.5S14.5 8 12 8z"/>',
  tablon:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 2.5h6v3H9zM8 10h8M8 14h8M8 18h5"/>',
  credencial:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16.5a3.2 3.2 0 0 1 6 0M14 10h4.5M14 13.5h3"/>',
@@ -446,7 +453,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem('pe-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pe-'+k,JSON.stringify(v))}catch(e){}}};
 let favs=LS.get('favs',[]);
 let pref=LS.get('acc',{grande:false,contraste:false,sinmov:false});
-const filtroAg=LS.get('filtroAg',{disc:'Todas',region:'Todas',acc:false});
+const filtroAg=Object.assign({disc:'Todas',region:'Todas',acc:false,semana:false},LS.get('filtroAg',{}));
 const filtroCv={tipo:'Todas',abiertas:true};
 function aplicarPref(){for(const k of ['grande','contraste','sinmov'])document.documentElement.classList.toggle(k,!!pref[k]);
  if(!LS.get('acc',null)&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('sinmov')}
@@ -506,10 +513,11 @@ const V={
    <h2 style="font-family:var(--serif);font-weight:400;font-size:calc(36px*var(--escala));line-height:1.08;margin:10px 0 8px">${esc(CONFIG.eslogan)}</h2>
    <p>${esc(CONFIG.bajada)}</p></div>
   </section>
-  <nav class="accesos" aria-label="Secciones">${[['convocatorias','mega','Convocatorias'],['servicios','briefcase','Servicios'],['beneficios','regalo','Beneficios'],['tablon','tablon','Tablón'],['credencial','credencial','Mi credencial'],['favoritos','heart','Favoritos']]
+  <nav class="accesos" aria-label="Secciones">${(LS.get('artista',false)?[['artistas','estrella','Para artistas'],['agenda/semana','calendar','Esta semana'],['agenda/region','pin','En mi región'],['agenda/accesible','acceso','Funciones accesibles'],['credencial','credencial','Mi credencial'],['favoritos','heart','Favoritos']]:[['agenda/semana','calendar','Esta semana'],['agenda/region','pin','En mi región'],['agenda/accesible','acceso','Funciones accesibles'],['credencial','credencial','Mi credencial'],['favoritos','heart','Favoritos'],['artistas','estrella','Para artistas']])
    .map(([r,i,t])=>`<a class="acceso" href="#${r}">${ico(i)}<span>${t}</span></a>`).join('')}</nav></div>
   <section class="bloque"><div class="bloque-cab"><h2>Próximamente</h2><a class="ver-todo" href="#agenda">Ver agenda</a></div>
    ${prox.length?prox.map(evento).join(''):'<p class="vacio">Pronto publicaremos nuevas funciones.</p>'}</section>
+  ${LS.get('artista',false)?(()=>{const c=D.convocatorias.filter(x=>dias(x.cierre)>=0).sort((a,b)=>aFecha(a.cierre)-aFecha(b.cierre)).slice(0,2);return c.length?`<section class="bloque"><div class="bloque-cab"><h2>Para artistas</h2><a class="ver-todo" href="#artistas">Ver todo</a></div>${c.map(conv).join('')}</section>`:''})():''}
   <section class="bloque"><div class="bloque-cab"><h2>Editorial</h2><a class="ver-todo" href="#noticias">Ver todo</a></div>
    <a class="portada-nota" href="${n.u}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${n.img}')" role="img" aria-label="Fotografía de la nota"></div>
    <p class="meta">${esc(n.sec)}</p><h2>${esc(n.t)}</h2><p class="bajada">${esc(n.b)}</p></a></section>
@@ -517,16 +525,22 @@ const V={
   <p class="cita">Todo está por hacerse. Otra vez.</p>
   <footer class="pie"><img src="logo.png?v=2" alt="ProEscénica"><p>© 2027 Copyright ProEscénica<br>Todos los Derechos Reservados</p></footer>`},
 
- agenda(){let l=vigentes();
+ agenda(param){
+  if(param==='semana'||param==='accesible'||param==='region'){filtroAg.disc='Todas';filtroAg.semana=param==='semana';filtroAg.acc=param==='accesible';
+   filtroAg.region=param==='region'&&LS.get('miRegion','')?LS.get('miRegion',''):'Todas';LS.set('filtroAg',filtroAg);
+   if(param==='region'&&!LS.get('miRegion','')){setTimeout(()=>{aviso('Elige tu región');$('selRegion')?.focus()},300)}
+   history.replaceState(null,'','#agenda')}
+  let l=vigentes();
+  if(filtroAg.semana){const lim=new Date(hoy().getTime()+7*864e5);l=l.filter(e=>aFecha(e.fecha)<=lim)}
   if(filtroAg.disc!=='Todas')l=l.filter(e=>e.disc.includes(filtroAg.disc));
   if(filtroAg.region!=='Todas')l=l.filter(e=>e.region===filtroAg.region);
   if(filtroAg.acc)l=l.filter(e=>e.acc&&e.acc.length);
   return cab('Agenda cultural','Chile es un escenario.','Funciones, estrenos y festivales en todo el territorio.')+
   `<div class="selector"><label>Región<select id="selRegion" aria-label="Filtrar por región"><option>Todas</option>${REGIONES.map(r=>`<option ${r===filtroAg.region?'selected':''}>${esc(r)}</option>`).join('')}</select></label></div>
   <div class="filtros" role="group" aria-label="Filtrar por disciplina">${['Todas',...DISCIPLINAS].map(d=>chip('disc',d,filtroAg.disc===d)).join('')}</div>
-  <div class="filtros" role="group" aria-label="Accesibilidad">${chip('acc','1',filtroAg.acc,ico('acceso')+'Con accesibilidad')}</div>
+  <div class="filtros" role="group" aria-label="Más filtros">${chip('semana','1',filtroAg.semana,ico('calendar')+'Esta semana')}${chip('acc','1',filtroAg.acc,ico('acceso')+'Con accesibilidad')}</div>
   <p class="conteo" aria-live="polite">${l.length} ${l.length===1?'función':'funciones'}</p>
-  <div class="lista">${l.length?l.map(evento).join(''):'<p class="vacio">No hay funciones con estos filtros.<br>Prueba con otra región o disciplina.</p>'}</div>`},
+  <div class="lista">${l.length?l.map(evento).join(''):filtroAg.semana&&vigentes().length?`<p class="vacio">No hay funciones en los próximos 7 días.<br>Esto es lo que viene:</p>${vigentes().filter(e=>!e.ejemplo).slice(0,3).map(evento).join('')}`:'<p class="vacio">No hay funciones con estos filtros.<br>Prueba con otra región, disciplina o fecha.</p>'}</div>`},
 
  noticias(){const [p,...r]=D.noticias;
   return cab('Editorial','El presente está en movimiento.','')+
@@ -576,9 +590,14 @@ const V={
    <p class="nota-form">Se abrirá tu app de correo con el mensaje listo para enviar a ${CONFIG.correo}.</p></form>`},
 
  comunidad(){location.replace('#beneficios');return ''},
+ artistas(){const ab=D.convocatorias.filter(c=>dias(c.cierre)>=0).length,av=D.tablon.filter(t=>!t.hasta||aFecha(t.hasta)>=hoy()).length;
+  const it=[['convocatorias','mega','Convocatorias',ab+' abierta'+(ab===1?'':'s')+' · fondos, residencias y audiciones'],['tablon','tablon','Tablón',av+' aviso'+(av===1?'':'s')+' · se busca, se ofrece y espacios'],['red','red','Red ProEscénica',D.red.length+' alianzas culturales'],['servicios','briefcase','Servicios','Producción, comunicaciones y estrategia'],['anuncia','mega','Anuncia en ProEscénica','Difunde tu proyecto en la app']];
+  return cab('Para artistas','El sector, en un solo lugar.','Convocatorias, avisos, alianzas y servicios para quienes trabajan en las artes escénicas.')+
+  `<div class="lista">${it.map(([r,i,t,d])=>`<a class="fila hub" href="#${r}"><span class="hub-ico">${ico(i)}</span><span class="nom">${t}<small>${d}</small></span>${ico('chevron')}</a>`).join('')}
+  ${LS.get('artista',false)?'':`<div class="aviso-artista"><p>¿Trabajas en las artes? Márcalo en tu perfil y tendrás esta sección más a mano.</p><button class="boton sec chico" data-artista="1">Sí, trabajo en las artes</button></div>`}</div>`},
  beneficios(){const cats=['Todas',...new Set(D.beneficios.map(b=>b.cat))];
   let l=D.beneficios.filter(b=>!b.hasta||aFecha(b.hasta)>=hoy());if(filtroBen.cat!=='Todas')l=l.filter(b=>b.cat===filtroBen.cat);
-  return cab('Comunidad','Beneficios para la comunidad.','Descuentos y cortesías de nuestros aliados. Muestra tu credencial para usarlos.')+segCom('beneficios')+
+  return cab('Beneficios','Beneficios para el público.','Descuentos y cortesías de nuestros aliados. Muestra tu credencial para usarlos.')+
   `<div class="filtros" role="group" aria-label="Categoría">${cats.map(c=>chip('bcat',c,filtroBen.cat===c)).join('')}</div>
   <div class="lista">${l.length?l.map(b=>`<article class="conv ${b.ejemplo?'ejemplo':''}">${ejemplo(b)}<p class="meta">${esc(b.cat)} · ${esc(b.aliado)}</p><h3>${esc(b.t)}</h3>
    <p class="detalle">${esc(b.d)}</p><dl class="ficha"><dt>Condiciones</dt><dd>${esc(b.cond)}</dd>${b.hasta?`<dt>Vigencia</dt><dd>Hasta el ${fLarga(b.hasta)}</dd>`:''}</dl>
@@ -586,18 +605,18 @@ const V={
   ${formHTML('beneficio')}</div>`},
  tablon(){const tipos=['Todos','Se busca','Se ofrece','Espacio disponible'];
   let l=D.tablon.filter(t=>!t.hasta||aFecha(t.hasta)>=hoy()).sort((a,b)=>aFecha(b.pub)-aFecha(a.pub));if(filtroTab.tipo!=='Todos')l=l.filter(t=>t.tipo===filtroTab.tipo);
-  return cab('Comunidad','Tablón del sector.','Se busca, se ofrece y espacios disponibles. Cada aviso se revisa antes de publicarse.')+segCom('tablon')+
+  return cab('Para artistas','Tablón del sector.','Se busca, se ofrece y espacios disponibles. Cada aviso se revisa antes de publicarse.')+
   `<div class="filtros" role="group" aria-label="Tipo de aviso">${tipos.map(t=>chip('ttipo',t,filtroTab.tipo===t)).join('')}</div>
   <div class="lista">${l.length?l.map(t=>`<article class="conv ${t.ejemplo?'ejemplo':''}">${ejemplo(t)}<p class="meta">${esc(t.tipo)} · ${esc(t.region)}</p><h3>${esc(t.t)}</h3>
    <p class="detalle">${esc(t.d)}</p><p class="firma">Publicado el ${fLarga(t.pub)}</p>
    <a class="enlace" href="mailto:${esc(t.contacto)}?subject=${encodeURIComponent('Aviso: '+t.t)}">Contactar ${ico('arrow','width="16" height="16"')}</a></article>`).join(''):'<p class="vacio">No hay avisos de este tipo por ahora.</p>'}
   ${formHTML('aviso')}</div>`},
  credencial(param){const n=(LS.get('nombre','')||'').trim();
-  if(!n)return cab('Comunidad','Tu credencial.','')+`<div class="lista"><p class="bajada">Para crear tu credencial digital, escribe tu nombre.</p>
+  if(!n)return cab('Beneficios','Tu credencial.','')+`<div class="lista"><p class="bajada">Para crear tu credencial digital, escribe tu nombre.</p>
    <div class="campo"><label for="nombreCred">Tu nombre</label><input id="nombreCred" autocomplete="name" placeholder="Nombre y apellido"></div>
    <button class="boton" id="crearCred">${ico('credencial')} Crear mi credencial</button></div>`;
   const s=socio(),b=param?D.beneficios.find(x=>x.id===param):null;
-  return cab('Comunidad','Tu credencial.','')+`<div class="lista">
+  return cab('Beneficios','Tu credencial.','')+`<div class="lista">
   ${b?`<div class="ben-activo"><p class="meta">Beneficio · ${esc(b.aliado)}</p><b>${esc(b.t)}</b>${b.codigo?`<span>Código: <strong>${esc(b.codigo)}</strong></span>`:''}</div>`:''}
   <section class="credencial" aria-label="Credencial digital de ${esc(n)}">
    <div class="cred-cab"><img src="logo.png?v=2" alt="ProEscénica"><span>Comunidad</span></div>
@@ -607,7 +626,7 @@ const V={
   </section>
   <p class="nota-form" style="text-align:center;margin-top:12px">Muéstrala en los espacios aliados para usar tus beneficios. Se guarda en este teléfono.</p>
   <a class="boton sec" href="#beneficios">${ico('regalo')} Ver beneficios</a></div>`},
- red(){return cab('Comunidad','Alianzas que impulsan la cultura.','')+segCom('red')+
+ red(){return cab('Para artistas','Alianzas que impulsan la cultura.','')+
   `<div class="lista">${[...D.red].sort((a,b)=>a.t.localeCompare(b.t,'es',{sensitivity:'base'})).map(r=>`<a class="fila fila-red" href="${r.u}" target="_blank" rel="noopener"><span class="logo-red" aria-hidden="true"${r.logo?'':' style="visibility:hidden"'}>${r.logo?`<img src="${r.logo}" alt="" loading="lazy" onerror="this.parentNode.style.visibility='hidden'">`:''}</span><span class="nom">${esc(r.t)}</span>${ico('arrow')}</a>`).join('')}
   <button class="boton sec" id="btnSumarse" aria-expanded="false" aria-controls="formRed">Sumarse a la red</button>
   <form id="formRed" class="form-red" hidden novalidate>
@@ -653,6 +672,8 @@ const V={
   ${foto?'':`<div class="colores-avatar" role="group" aria-label="Color de tu avatar">${AV_COLORES.map((c,i)=>`<button class="color-av" data-avcolor="${i}" aria-pressed="${i===col}" aria-label="Color ${c[2]}" style="background:${c[0]}"></button>`).join('')}</div>`}
   <p class="nota-form">Tu foto queda guardada solo en este teléfono.</p>
   <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" value="${esc(n)}" placeholder="¿Cómo te llamas?" autocomplete="given-name"></div>
+  <button class="interruptor" role="switch" data-artista="toggle" aria-checked="${!!LS.get('artista',false)}"><span><b style="font-weight:600">Trabajo en las artes</b><small style="display:block;color:var(--suave)">Te muestra convocatorias y la sección Para artistas más a mano.</small></span><i aria-hidden="true"></i></button>
+  <div class="campo"><label for="miRegion">Mi región</label><select id="miRegion"><option value="">Selecciona</option>${REGIONES.map(r=>`<option ${r===LS.get('miRegion','')?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
   <a class="fila" href="#credencial"><span>Mi credencial<small>Tu tarjeta de la Comunidad ProEscénica</small></span>${ico('credencial')}</a>
   <a class="fila" href="#favoritos"><span>Mis favoritos<small>${favs.length} guardado${favs.length===1?'':'s'}</small></span>${ico('heart')}</a>
   <a class="fila" href="#accesibilidad"><span>Accesibilidad<small>Texto, contraste y movimiento</small></span>${ico('acceso')}</a>
@@ -676,14 +697,14 @@ const V={
 };
 
 /* ===== Navegación ===== */
-const TABS=[['inicio','home','Inicio'],['agenda','calendar','Agenda'],['comunidad','comunidad','Comunidad'],['noticias','news','Editorial'],['perfil','user','Perfil']];
-const TAB_DE={beneficios:'comunidad',red:'comunidad',tablon:'comunidad',comunidad:'comunidad'};
-const TITULOS={inicio:'ProEscénica',agenda:'Agenda',noticias:'Editorial',convocatorias:'Convocatorias',servicios:'Servicios',cotizar:'Cotización',red:'Red',anuncia:'Anuncia',beneficios:'Beneficios',tablon:'Tablón',credencial:'Credencial',comunidad:'Comunidad',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
+const TABS=[['inicio','home','Inicio'],['agenda','calendar','Agenda'],['beneficios','regalo','Beneficios'],['noticias','news','Editorial'],['perfil','user','Perfil']];
+const TAB_DE={comunidad:'beneficios'};
+const TITULOS={inicio:'ProEscénica',agenda:'Agenda',noticias:'Editorial',convocatorias:'Convocatorias',servicios:'Servicios',cotizar:'Cotización',red:'Red',anuncia:'Anuncia',beneficios:'Beneficios',tablon:'Tablón',artistas:'Para artistas',credencial:'Credencial',comunidad:'Comunidad',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
 const $=id=>document.getElementById(id);
 $('barra').innerHTML=TABS.map(([r,i,t])=>`<a href="#${r}" data-r="${r}">${ico(i)}<span>${t}</span></a>`).join('');
 $('btnMenu').innerHTML=ico('menu');pintarTabPerfil();$('btnAcc').innerHTML=ico('acceso');$('volver').innerHTML=ico('back');
 $('cajon').innerHTML=`<button class="icono-btn cerrar" id="cerrarMenu" aria-label="Cerrar menú">${ico('close')}</button><h2>Menú</h2>
- ${[['accesibilidad','acceso','Accesibilidad'],['credencial','credencial','Mi credencial'],['anuncia','mega','Anuncia en ProEscénica']].map(([r,i,t])=>`<a href="#${r}">${ico(i)}${t}</a>`).join('')}
+ ${[['artistas','estrella','Para artistas'],['credencial','credencial','Mi credencial'],['accesibilidad','acceso','Accesibilidad'],['anuncia','mega','Anuncia en ProEscénica']].map(([r,i,t])=>`<a href="#${r}">${ico(i)}${t}</a>`).join('')}
  <a href="${CONFIG.web}" target="_blank" rel="noopener">${ico('globe')}proescenica.cl</a>
  <a href="${CONFIG.instagram}" target="_blank" rel="noopener">${ico('insta')}Instagram</a>
  <a href="mailto:${CONFIG.correo}">${ico('mail')}Contacto</a>`;
@@ -841,6 +862,7 @@ document.addEventListener('click',e=>{
  if(c){const g=c.dataset.f,v=c.dataset.v;
   if(g==='disc'){filtroAg.disc=v;LS.set('filtroAg',filtroAg)}
   if(g==='acc'){filtroAg.acc=!filtroAg.acc;LS.set('filtroAg',filtroAg)}
+  if(g==='semana'){filtroAg.semana=!filtroAg.semana;LS.set('filtroAg',filtroAg)}
   if(g==='tipo')filtroCv.tipo=v;
   if(g==='bcat')filtroBen.cat=v;
   if(g==='ttipo')filtroTab.tipo=v;
@@ -852,7 +874,7 @@ document.addEventListener('click',e=>{
  if(t.closest('#compartir')){const d={title:'ProEscénica',text:CONFIG.eslogan,url:location.origin+location.pathname};
   if(navigator.share)navigator.share(d).catch(()=>{});else{navigator.clipboard?.writeText(d.url);aviso('Enlace copiado')}}
 });
-document.addEventListener('change',e=>{if(e.target.id==='selRegion'){filtroAg.region=e.target.value;LS.set('filtroAg',filtroAg);ir()}});
+document.addEventListener('change',e=>{if(e.target.id==='selRegion'){filtroAg.region=e.target.value;if(e.target.value!=='Todas')LS.set('miRegion',e.target.value);LS.set('filtroAg',filtroAg);ir()}});
 document.addEventListener('input',e=>{if(e.target.id==='nombre'){LS.set('nombre',e.target.value);const g=document.querySelector('.avatar-grande');if(g)g.innerHTML=avatarHTML(96)}});
 document.addEventListener('submit',e=>{if(e.target.id!=='formCot')return;e.preventDefault();
  const v=id=>$(id).value.trim(),err=$('cErr');
@@ -900,6 +922,8 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='formNov')return;e
   location.href='mailto:'+CONFIG.correo+'?subject='+encodeURIComponent(datos._subject)+'&body='+encodeURIComponent(cuerpo)}
  finally{btn.disabled=false;btn.innerHTML=ico('mail')+' Suscribirme'}});
 document.addEventListener('click',e=>{if(!e.target.closest('#crearCred'))return;const v=$('nombreCred').value.trim();if(!v){$('nombreCred').focus();return}LS.set('nombre',v);pintarTabPerfil();ir()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-artista]');if(!b)return;const v=b.dataset.artista==='toggle'?!LS.get('artista',false):true;LS.set('artista',v);aviso(v?'Listo: verás más contenido para artistas':'Modo público');ir()});
+document.addEventListener('change',e=>{if(e.target.id==='miRegion'){LS.set('miRegion',e.target.value);aviso('Región guardada')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('scroll',()=>$('cab').classList.toggle('borde',scrollY>8),{passive:true});
 addEventListener('hashchange',ir);ir();
