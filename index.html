@@ -737,7 +737,7 @@ const V={
    <a href="#cotizar">${ico('mail')}<span>Cotizar</span></a>
    ${CONFIG.whatsapp?`<a href="${wa('Hola ProEscénica, quiero contratar sus servicios para un proyecto.')}" target="_blank" rel="noopener">${ico('chat')}<span>Contratar</span></a>`:''}
    <a href="#anuncia">${ico('mega')}<span>Anunciar</span></a></div>
-  <div class="cifras"><div><b>${D.servicios.length}</b><span>áreas de servicio</span></div><div><b>${D.red.length}+</b><span>alianzas culturales</span></div><div><b>2026</b><span>parte de ENAI</span></div></div>
+  <div class="cifras"><div><b>${D.servicios.length}</b><span>áreas de servicio</span></div><div><b>${D.red.length}</b><span>alianzas culturales</span></div><div><b>2026</b><span>parte de ENAI</span></div></div>
   <div class="lista">${D.servicios.map(s=>`<section class="servicio"><p class="meta">Servicio</p><h3>${esc(s.t)}</h3><p class="bajada">${esc(s.d)}</p>
    <ul>${s.inc.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
    <div class="serv-acciones"><a class="enlace" href="#cotizar/${encodeURIComponent(s.t)}">Cotizar ${ico('chevron','width="16" height="16"')}</a>
