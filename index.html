@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="ProEscénica">
-<meta name="description" content="ProEscénica: todo un escenario en tu bolsillo. Agenda, editorial, convocatorias y red cultural.">
+<meta name="description" content="ProEscénica: todo un escenario en tu bolsillo. Agenda, noticias, convocatorias y red cultural.">
 <title>ProEscénica</title>
 <script>(function(){var t='claro';try{t=JSON.parse(localStorage.getItem('pe-tema')||'"claro"')}catch(e){}
 var c=t==='claro'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);if(c)document.documentElement.classList.add('claro')})();</script>
@@ -393,7 +393,7 @@ html body .portada::after,html.claro body .portada::after{background:linear-grad
 const CONFIG={
  temporada:'Temporada 2027',
  eslogan:'Todo un escenario en tu bolsillo.',
- bajada:'Agenda, editorial, convocatorias y red cultural.',
+ bajada:'Agenda, noticias, convocatorias y red cultural.',
  correo:'contacto@proescenica.cl',
  mostrarEjemplos:false,  // true = muestra las tarjetas de ejemplo (solo para pruebas)
  whatsapp:'56920228738',          // ej: '56912345678' (sin + ni espacios). Vacío = no se muestra.
@@ -603,7 +603,7 @@ function evento(e){const d=aFecha(e.fecha);
 const fondoNota=img=>`background-image:${img?`url('${img}'),`:''}linear-gradient(135deg,#5a0d1a,#151716)`;
 function notasDesdeWeb(items){const vistos=new Set(),limite=Date.now()-30*864e5;
  return items.filter(x=>x&&x.t&&x.u&&!vistos.has(x.u)&&vistos.add(x.u)).filter((x,i)=>i<3||(x.fecha&&Date.parse(x.fecha)>=limite)).map(x=>({id:x.id,t:x.t,b:x.b||'',img:x.img||'',u:x.u,
-  sec:x.fecha?(()=>{const d=new Date(x.fecha);return `${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]} de ${d.getFullYear()}`})():'Editorial'}))}
+  sec:x.fecha?(()=>{const d=new Date(x.fecha);return `${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]} de ${d.getFullYear()}`})():'Noticias'}))}
 let NOTAS=(()=>{const g=LS.get('editorial',null);return g&&Array.isArray(g.items)&&g.items.length?notasDesdeWeb(g.items):D.noticias})();
 let editorialPedido=0;
 async function cargarEditorial(forzar){
@@ -653,7 +653,7 @@ const V={
   <section class="bloque"><div class="bloque-cab"><h2>Próximamente</h2><a class="ver-todo" href="#agenda">Ver agenda</a></div>
    ${prox.length?prox.map(evento).join(''):'<p class="vacio">Pronto publicaremos nuevas funciones.</p>'}</section>
   ${LS.get('artista',false)?(()=>{const c=D.convocatorias.filter(x=>dias(x.cierre)>=0).sort((a,b)=>aFecha(a.cierre)-aFecha(b.cierre)).slice(0,2);return c.length?`<section class="bloque"><div class="bloque-cab"><h2>Para artistas</h2><a class="ver-todo" href="#artistas">Ver todo</a></div>${c.map(conv).join('')}</section>`:''})():''}
-  <section class="bloque"><div class="bloque-cab"><h2>Editorial</h2><a class="ver-todo" href="#noticias">Ver todo</a></div>
+  <section class="bloque"><div class="bloque-cab"><h2>Noticias</h2><a class="ver-todo" href="#noticias">Ver todo</a></div>
    <a class="portada-nota" href="${n.u}" target="_blank" rel="noopener"><div class="img" style="${fondoNota(n.img)}" role="img" aria-label="Fotografía de la nota"></div>
    <p class="meta">${esc(n.sec)}</p><h2>${esc(n.t)}</h2><p class="bajada">${esc(n.b)}</p></a></section>
   <a class="anuncio-cta" href="#anuncia"><span class="meta">ProEscénica Business</span><b>¿Quieres llegar a esta comunidad?</b><span>Conoce cómo anunciar en la app ${ico('chevron','width="16" height="16"')}</span></a>
@@ -699,12 +699,12 @@ const V={
    </div></article>`},
 
  noticias(){const [p,...r]=NOTAS;
-  return cab('Editorial','El presente está en movimiento.','')+
+  return cab('Noticias','El presente está en movimiento.','')+
   `<div class="lista"><a class="portada-nota" href="${p.u}" target="_blank" rel="noopener">
    <div class="img" style="${fondoNota(p.img)}" role="img" aria-label="Fotografía de la nota"></div>
    <p class="meta">${esc(p.sec)}</p><h2>${esc(p.t)}</h2><p class="bajada">${esc(p.b)}</p><p class="firma">Por ProEscénica · Leer en proescenica.cl</p></a>
    ${r.slice(0,11).map(notaFila).join('')}
-   <a class="boton sec" href="${CONFIG.web}/noticias" target="_blank" rel="noopener">Ver todo el Editorial ${ico('arrow')}</a></div>`},
+   <a class="boton sec" href="${CONFIG.web}/noticias" target="_blank" rel="noopener">Ver todas las noticias ${ico('arrow')}</a></div>`},
 
  convocatorias(){let l=[...D.convocatorias].sort((a,b)=>(!!b.destacado-!!a.destacado)||aFecha(a.cierre)-aFecha(b.cierre));
   if(filtroCv.tipo!=='Todas')l=l.filter(c=>c.tipo===filtroCv.tipo);
@@ -835,14 +835,14 @@ const V={
   <a class="fila" href="#credencial"><span>Mi credencial<small>Tu tarjeta de la Comunidad ProEscénica</small></span>${ico('credencial')}</a>
   <a class="fila" href="#favoritos"><span>Mis favoritos<small>${favs.length} guardado${favs.length===1?'':'s'}</small></span>${ico('heart')}</a>
   <a class="fila" href="#accesibilidad"><span>Accesibilidad<small>Texto, contraste y movimiento</small></span>${ico('acceso')}</a>
-  <button class="fila fila-btn" id="btnNovedades" aria-expanded="false" aria-controls="formNov"><span>Recibir novedades<small>${LS.get('suscrito','')?'Ya estás suscrito/a · '+esc(LS.get('suscrito','')):'Estrenos, convocatorias y Editorial en tu correo'}</small></span>${ico('mail')}</button>
+  <button class="fila fila-btn" id="btnNovedades" aria-expanded="false" aria-controls="formNov"><span>Recibir novedades<small>${LS.get('suscrito','')?'Ya estás suscrito/a · '+esc(LS.get('suscrito','')):'Estrenos, convocatorias y noticias en tu correo'}</small></span>${ico('mail')}</button>
   <form id="formNov" class="form-red" hidden novalidate>
    <h2 style="font-family:var(--serif);font-weight:400;font-size:calc(24px*var(--escala));margin:4px 0 4px">Recibe nuestras novedades</h2>
-   <p class="nota-form">Estrenos, convocatorias abiertas y lo mejor del Editorial, directo en tu correo.</p>
+   <p class="nota-form">Estrenos, convocatorias abiertas y las mejores noticias, directo en tu correo.</p>
    <div class="campo"><label for="nNom">Nombre</label><input id="nNom" value="${esc(n)}" autocomplete="name"></div>
    <div class="campo"><label for="nMail">Correo *</label><input id="nMail" type="email" required autocomplete="email" inputmode="email"></div>
    <div class="campo"><label for="nReg">Región</label><select id="nReg"><option value="">Selecciona</option>${REGIONES.map(r=>`<option>${esc(r)}</option>`).join('')}<option>Fuera de Chile</option></select></div>
-   <fieldset class="campo intereses"><legend>Me interesa</legend>${['Teatro','Danza','Música','Ópera','Circo','Convocatorias','Editorial'].map(t=>`<label class="chk"><input type="checkbox" name="nInt" value="${t}"><span>${t}</span></label>`).join('')}</fieldset>
+   <fieldset class="campo intereses"><legend>Me interesa</legend>${['Teatro','Danza','Música','Ópera','Circo','Convocatorias','Noticias'].map(t=>`<label class="chk"><input type="checkbox" name="nInt" value="${t}"><span>${t}</span></label>`).join('')}</fieldset>
    <label class="chk acepto"><input type="checkbox" id="nOk" required><span>Acepto recibir correos de ProEscénica. Puedo darme de baja cuando quiera. *</span></label>
    <input type="text" id="nHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
    <p class="nota-form" id="nErr" role="alert"></p>
@@ -855,9 +855,9 @@ const V={
 };
 
 /* ===== Navegación ===== */
-const TABS=[['inicio','home','Inicio'],['agenda','calendar','Agenda'],['beneficios','regalo','Beneficios'],['noticias','news','Editorial'],['perfil','user','Perfil']];
+const TABS=[['inicio','home','Inicio'],['agenda','calendar','Agenda'],['beneficios','regalo','Beneficios'],['noticias','news','Noticias'],['perfil','user','Perfil']];
 const TAB_DE={comunidad:'beneficios',evento:'agenda'};
-const TITULOS={inicio:'ProEscénica',agenda:'Agenda',evento:'Función',noticias:'Editorial',convocatorias:'Convocatorias',servicios:'Servicios',cotizar:'Cotización',red:'Red',anuncia:'Anuncia',beneficios:'Beneficios',tablon:'Tablón',artistas:'Para artistas',credencial:'Credencial',comunidad:'Comunidad',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
+const TITULOS={inicio:'ProEscénica',agenda:'Agenda',evento:'Función',noticias:'Noticias',convocatorias:'Convocatorias',servicios:'Servicios',cotizar:'Cotización',red:'Red',anuncia:'Anuncia',beneficios:'Beneficios',tablon:'Tablón',artistas:'Para artistas',credencial:'Credencial',comunidad:'Comunidad',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
 const $=id=>document.getElementById(id);
 $('barra').innerHTML=TABS.map(([r,i,t])=>`<a href="#${r}" data-r="${r}">${ico(i)}<span>${t}</span></a>`).join('');
 $('btnMenu').innerHTML=ico('menu');pintarTabPerfil();$('btnAcc').innerHTML=ico('acceso');$('volver').innerHTML=ico('back');
