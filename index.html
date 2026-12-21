@@ -570,18 +570,11 @@ function listaAgendaHTML(){const l=filtrarAgenda(),total=vigentes();
  else vacio='<p class="vacio">No hay funciones con estos filtros.<br>Prueba con otra región, disciplina o fecha.</p>';
  return `<p class="conteo" aria-live="polite">${l.length} ${l.length===1?'función':'funciones'}</p><div class="lista">${l.length?l.map(evento).join(''):vacio}</div>`}
 const urlApp=h=>location.origin+location.pathname+(h||'');
-function fechaICS(s,h){return s.replace(/-/g,'')+(h?'T'+h.replace(':','')+'00':'')}
 function sumaDia(s,n){const d=aFecha(s);d.setDate(d.getDate()+n);return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`}
 function finHora(h){const [a,b]=h.split(':').map(Number);const t=Math.min(a+2,23);return `${String(t).padStart(2,'0')}${String(b).padStart(2,'0')}00`}
 function datosCal(e){const extra=(e.hasta&&e.hora?`Funciones hasta el ${fLarga(e.hasta)}. `:'')+(e.info||'')+(e.u?' '+e.u:'');
- if(e.hora){const ini=fechaICS(e.fecha,e.hora);return {ini,fin:e.fecha.replace(/-/g,'')+'T'+finHora(e.hora),dia:false,extra}}
+ if(e.hora){const ini=e.fecha.replace(/-/g,'')+'T'+e.hora.replace(':','')+'00';return {ini,fin:e.fecha.replace(/-/g,'')+'T'+finHora(e.hora),dia:false,extra}}
  return {ini:e.fecha.replace(/-/g,''),fin:sumaDia(e.hasta||e.fecha,1),dia:true,extra}}
-function icsEvento(e){const c=datosCal(e),x=t=>String(t).replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ProEscenica//App//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT',
-  'UID:'+e.id+'@proescenica.cl','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
-  c.dia?'DTSTART;VALUE=DATE:'+c.ini:'DTSTART;TZID=America/Santiago:'+c.ini,
-  c.dia?'DTEND;VALUE=DATE:'+c.fin:'DTEND;TZID=America/Santiago:'+c.fin,
-  'SUMMARY:'+x(e.t),'LOCATION:'+x(e.lugar),'DESCRIPTION:'+x(c.extra.trim()),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function googleCal(e){const c=datosCal(e);
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.t)+'&dates='+c.ini+'/'+c.fin+(c.dia?'':'&ctz=America/Santiago')+'&location='+encodeURIComponent(e.lugar)+'&details='+encodeURIComponent(c.extra.trim())}
 
@@ -674,9 +667,7 @@ const V={
     ${e.info?`<p class="fev-info">${esc(e.info)}</p>`:''}
     ${e.acc&&e.acc.length?`<h2 class="fev-sub">Accesibilidad</h2>${pictos(e.acc)}`:''}
     ${e.u?`<a class="boton" href="${e.u}" target="_blank" rel="noopener">Entradas e información oficial ${ico('arrow')}</a>`:''}
-    ${pasada?'':`<div class="fev-botones">
-     <button class="boton sec" data-ics="${e.id}">${ico('calendar')} Agregar al calendario</button>
-     <a class="boton sec" href="${googleCal(e)}" target="_blank" rel="noopener">${ico('calendar')} Google Calendar</a></div>`}
+    ${pasada?'':`<a class="boton sec" href="${googleCal(e)}" target="_blank" rel="noopener">${ico('calendar')} Agregar a Google Calendar</a>`}
     <div class="fev-botones">
      <a class="boton sec" href="https://wa.me/?text=${encodeURIComponent(txt+'\n'+url)}" target="_blank" rel="noopener">${ico('chat')} Compartir por WhatsApp</a>
      <button class="boton sec" data-compartir-ev="${e.id}">${ico('share')} Compartir</button></div>
@@ -1025,11 +1016,6 @@ document.addEventListener('click',e=>{
  if(t.closest('[data-accfiltro]')){filtroAg.acc=true;filtroAg.disc='Todas';filtroAg.region='Todas';LS.set('filtroAg',filtroAg)}
  const s=t.closest('[data-pref]');
  if(s){const k=s.dataset.pref;pref[k]=!pref[k];LS.set('acc',pref);aplicarPref();s.setAttribute('aria-checked',pref[k]);return}
- const ic=t.closest('[data-ics]');
- if(ic){const e=D.agenda.find(x=>x.id===ic.dataset.ics);if(!e)return;
-  const blob=new Blob([icsEvento(e)],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=(e.t.normalize('NFD').replace(/[^\w ]/g,'').trim().replace(/\s+/g,'-').slice(0,40)||'funcion')+'.ics';
-  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);aviso('Abriendo tu calendario…');return}
  const ce=t.closest('[data-compartir-ev]');
  if(ce){const e=D.agenda.find(x=>x.id===ce.dataset.compartirEv);if(!e)return;const d={title:e.t,text:`${e.t} · ${rangoTxt(e)} · ${e.lugar}`,url:urlApp('#evento/'+e.id)};
   if(navigator.share)navigator.share(d).catch(()=>{});else{navigator.clipboard?.writeText(d.url);aviso('Enlace copiado')}return}
