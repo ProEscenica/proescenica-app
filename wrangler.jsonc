@@ -2,5 +2,6 @@
   // Configuración de Cloudflare Workers: app estática (sin cambios de comportamiento)
   "name": "proescenica-app",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." }
+  "assets": { "directory": "." },
+  "previews": {}
 }
