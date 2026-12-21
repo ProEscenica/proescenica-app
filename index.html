@@ -755,8 +755,8 @@ $('cajon').innerHTML=`<button class="icono-btn cerrar" id="cerrarMenu" aria-labe
  <a href="mailto:${CONFIG.correo}">${ico('mail')}Contacto</a>`;
 
 function ajustarPantalla(){const el=document.querySelector('.pantalla');if(!el)return;
- const y=scrollY;el.style.height='';
- const arriba=el.getBoundingClientRect().top+y, limite=$('barra').getBoundingClientRect().top+y;
+ el.style.height='';
+ const arriba=el.getBoundingClientRect().top+scrollY, limite=$('barra').getBoundingClientRect().top; // la barra es fija: su posición no depende del scroll
  el.style.height=Math.max(limite-arriba-4,360)+'px'}
 const reajustar=()=>{ajustarPantalla();setTimeout(ajustarPantalla,250);setTimeout(ajustarPantalla,900)};
 addEventListener('load',reajustar);if(document.fonts)document.fonts.ready.then(ajustarPantalla);
