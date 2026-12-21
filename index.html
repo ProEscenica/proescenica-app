@@ -263,6 +263,7 @@ a.boton.chico{display:inline-flex;width:auto}
 .cred-cab img{height:22px}
 .cred-cab span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--etiqueta);font-weight:600}
 .cred-persona{display:flex;align-items:center;gap:14px;margin:20px 0 18px}
+.cred-persona>:first-child{box-shadow:0 0 0 2px rgba(243,239,231,.55);border-radius:50%}
 .cred-nombre{font-family:var(--serif);font-size:calc(24px*var(--escala));line-height:1.15}
 .cred-dato{font-size:calc(12.5px*var(--escala));color:var(--suave)}
 .cred-qr{background:var(--marfil);border-radius:14px;padding:14px;width:min(62vw,220px);margin:0 auto;aspect-ratio:1}
@@ -329,6 +330,12 @@ nav.barra svg{width:24px;height:24px}
 html:has(#bienvenida:not(.fuera)),html.claro:has(#bienvenida:not(.fuera)){background:#151716;color-scheme:dark}
 html:has(#bienvenida:not(.fuera)) body{background:#151716}
 .portada-txt{bottom:30px}
+.portada-fila{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.portada-fila .antetitulo{white-space:nowrap}
+@media (max-width:389px){.portada-fila .antetitulo{letter-spacing:.14em;gap:8px}.portada-fila .antetitulo::before{width:18px}.btn-cartelera{padding:8px 12px}}
+.btn-cartelera{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;margin:0;background:#F3EFE7;color:#151716;text-decoration:none;font-weight:600;font-size:calc(13.5px*var(--escala));padding:8px 14px;border-radius:999px;min-height:40px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.btn-cartelera:focus-visible{outline:2px solid #F3EFE7;outline-offset:3px}
+.credencial{background:radial-gradient(70% 45% at 50% 108%,rgba(227,69,78,.55),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(174,86,146,.22),transparent 70%),linear-gradient(180deg,#270007 0%,#4a0210 42%,#7a0617 78%,#9a0b20 100%);border-color:rgba(243,239,231,.16);--suave:rgba(243,239,231,.8);--etiqueta:#E8CFB2}
 /* ===== Modo claro (marfil del manual) ===== */
 html.claro{--pagina:#F3EFE7;--fondo:#F3EFE7;--superficie:#FFFFFF;--superficie2:#EAE3D6;--borde:#DCD3C4;--texto:#151716;--suave:#5B564F;--acento:#8C2937;
  --tinta:#151716;--tinta-inv:#F3EFE7;--etiqueta:#6E5A43;--barra-fondo:rgba(243,239,231,.97);color-scheme:light}
@@ -395,7 +402,8 @@ const CONFIG={
  eslogan:'Todo un escenario en tu bolsillo.',
  bajada:'Agenda, noticias, convocatorias y red cultural.',
  correo:'contacto@proescenica.cl',
- mostrarEjemplos:false,  // true = muestra las tarjetas de ejemplo (solo para pruebas)
+ mostrarEjemplos:false,
+ respiroPortada:22,   // px que la portada deja libres sobre la barra (asoma lo que sigue)  // true = muestra las tarjetas de ejemplo (solo para pruebas)
  whatsapp:'56920228738',          // ej: '56912345678' (sin + ni espacios). Vacío = no se muestra.
  instagram:'https://www.instagram.com/proescenica/',
  analytics:'33b5cd5481504c23960ce9a6b45e8914',          // token de Cloudflare Web Analytics. Vacío = sin medición.
@@ -644,7 +652,7 @@ const V={
   return `<h1 class="oculto">ProEscénica</h1>
   <div class="pantalla"><section class="portada" aria-label="Portada"><a class="patrocinio" id="patrocinio" hidden target="_blank" rel="noopener"></a>
    <div class="fotos" aria-hidden="true">${FOTOS.map((f,i)=>`<div class="foto${i===fotoActual?' on':''}" data-por="${f[3]?esc(f[3].por):''}" data-src="${f[0]}" style="background-position:${f[1]};transform-origin:${f[1]};transform:scale(${f[2]})"></div>`).join('')}</div>
-      <div class="portada-txt"><p class="antetitulo">${esc(CONFIG.temporada)}</p>
+      <div class="portada-txt"><div class="portada-fila"><p class="antetitulo">${esc(CONFIG.temporada)}</p><a class="btn-cartelera" href="#agenda">Explorar cartelera ${ico('arrow','width="15" height="15"')}</a></div>
    <h2 style="font-family:var(--serif);font-weight:400;font-size:calc(36px*var(--escala));line-height:1.08;margin:10px 0 8px">${esc(CONFIG.eslogan)}</h2>
    <p>${esc(CONFIG.bajada)}</p></div>
   </section>
@@ -870,7 +878,7 @@ $('cajon').innerHTML=`<button class="icono-btn cerrar" id="cerrarMenu" aria-labe
 function ajustarPantalla(){const el=document.querySelector('.pantalla');if(!el)return;
  el.style.height='';
  const arriba=el.getBoundingClientRect().top+scrollY, limite=$('barra').getBoundingClientRect().top; // la barra es fija: su posición no depende del scroll
- el.style.height=Math.max(limite-arriba-4,360)+'px'}
+ el.style.height=Math.max(limite-arriba-4-(innerHeight>=740?CONFIG.respiroPortada:0),360)+'px'}
 const reajustar=()=>{ajustarPantalla();setTimeout(ajustarPantalla,250);setTimeout(ajustarPantalla,900)};
 addEventListener('load',reajustar);if(document.fonts)document.fonts.ready.then(ajustarPantalla);
 let anchoPrev=innerWidth;addEventListener('resize',()=>{if(innerWidth!==anchoPrev){anchoPrev=innerWidth;ajustarPantalla()}});
