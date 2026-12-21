@@ -1040,7 +1040,7 @@ function ir(){
  const [r0,param]=location.hash.slice(1).split('/'),r=V[r0]?r0:'inicio';
  $('vista').innerHTML=V[r](param);
  document.title=r==='inicio'?'ProEscénica':TITULOS[r]+' · ProEscénica';
- const tab=TAB_DE[r]||r,raiz=TABS.some(t=>t[0]===tab)&&r!=='evento';
+ const tab=TAB_DE[r]||r,raiz=r==='inicio'; // la flecha aparece en todas las secciones menos el Inicio
  $('volver').classList.toggle('ver',!raiz);
  document.querySelectorAll('#barra a').forEach(a=>a.dataset.r===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  menu(false);arriba(0);reajustar();carrusel();
@@ -1053,7 +1053,9 @@ document.addEventListener('click',e=>{
  const t=e.target;
  if(t.closest('#btnMenu'))return menu(true);
  if(t.closest('#cerrarMenu')||t===$('velo'))return menu(false);
- if(t.closest('#volver'))return history.length>1?history.back():(location.hash='#inicio');
+ if(t.closest('#volver')){const r0=location.hash.slice(1).split('/')[0];
+  if(TABS.some(x=>x[0]===r0)||r0==='comunidad'||!V[r0])return location.hash='#inicio'; // secciones principales: vuelve al Inicio
+  return history.length>1?history.back():(location.hash='#inicio')}
  const f=t.closest('[data-fav]');
  if(f){const id=f.dataset.fav,on=!favs.includes(id);favs=on?[...favs,id]:favs.filter(x=>x!==id);LS.set('favs',favs);
   f.setAttribute('aria-pressed',on);if(f.dataset.favtxt)f.querySelector('span').textContent=on?'Guardado en favoritos':'Guardar en favoritos';aviso(on?'Guardado en favoritos':'Quitado de favoritos');if(location.hash==='#favoritos')ir();return}
