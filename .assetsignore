@@ -4,3 +4,4 @@ wrangler.jsonc
 .assetsignore
 README.md
 *.jpg.bak
+worker.js

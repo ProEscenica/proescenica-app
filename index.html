@@ -599,9 +599,29 @@ function evento(e){const d=aFecha(e.fecha);
   ${e.u?`<a class="enlace" href="${e.u}" target="_blank" rel="noopener">Entradas e información ${ico('arrow','width="16" height="16"')}</a>`:''}
   </div>${btnFav(e.id,e.t)}</article>`}
 
+/* ===== Editorial: se sincroniza con proescenica.cl (canal RSS oficial de Wix) ===== */
+const fondoNota=img=>`background-image:${img?`url('${img}'),`:''}linear-gradient(135deg,#5a0d1a,#151716)`;
+function notasDesdeWeb(items){const vistos=new Set();
+ return items.filter(x=>x&&x.t&&x.u&&!vistos.has(x.u)&&vistos.add(x.u)).map(x=>({id:x.id,t:x.t,b:x.b||'',img:x.img||'',u:x.u,
+  sec:x.fecha?(()=>{const d=new Date(x.fecha);return `${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]} de ${d.getFullYear()}`})():'Editorial'}))}
+let NOTAS=(()=>{const g=LS.get('editorial',null);return g&&Array.isArray(g.items)&&g.items.length?notasDesdeWeb(g.items):D.noticias})();
+let editorialPedido=0;
+async function cargarEditorial(forzar){
+ if(location.protocol==='file:')return;
+ const g=LS.get('editorial',null);if(!forzar&&g&&Date.now()-g.t<10*60e3)return;
+ if(Date.now()-editorialPedido<15e3)return;editorialPedido=Date.now();
+ try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
+  const r=await fetch('/api/editorial',{signal:ctl.signal});clearTimeout(to);if(!r.ok)return;
+  const j=await r.json();if(!j.ok||!Array.isArray(j.items)||!j.items.length)return;
+  const nuevas=notasDesdeWeb(j.items);if(!nuevas.length)return;
+  const cambio=nuevas.map(n=>n.u).join()!==NOTAS.map(n=>n.u).join();
+  LS.set('editorial',{t:Date.now(),items:j.items});NOTAS=nuevas;
+  const r0=location.hash.slice(1).split('/')[0]||'inicio';
+  if(cambio&&(r0==='noticias'||r0==='inicio'||!V[r0])){const y=scrollY;$('vista').innerHTML=V[V[r0]?r0:'inicio']();window.scrollTo(0,y);reajustar();carrusel()}
+ }catch(e){}}
 function notaFila(n){return `<a class="nota" href="${n.u}" target="_blank" rel="noopener">
  <div><p class="meta">${esc(n.sec)}</p><h3>${esc(n.t)}</h3><p class="firma">Por ProEscénica</p></div>
- <div class="img" style="background-image:url('${n.img}'),linear-gradient(135deg,#5a0d1a,#151716)" role="img" aria-label="Fotografía de la nota"></div></a>`}
+ <div class="img" style="${fondoNota(n.img)}" role="img" aria-label="Fotografía de la nota"></div></a>`}
 
 function estadoConv(c){const n=dias(c.cierre);
  if(n<0)return `<span class="estado cerrada">Cerrada</span>`;
@@ -620,7 +640,7 @@ const chip=(grupo,val,activo,txt)=>`<button class="chip" data-f="${grupo}" data-
 
 /* ===== Vistas ===== */
 const V={
- inicio(){const prox=vigentes().filter(e=>!e.ejemplo).slice(0,3),n=D.noticias[0];
+ inicio(){const prox=vigentes().filter(e=>!e.ejemplo).slice(0,3),n=NOTAS[0];
   return `<h1 class="oculto">ProEscénica</h1>
   <div class="pantalla"><section class="portada" aria-label="Portada"><a class="patrocinio" id="patrocinio" hidden target="_blank" rel="noopener"></a>
    <div class="fotos" aria-hidden="true">${FOTOS.map((f,i)=>`<div class="foto${i===fotoActual?' on':''}" data-por="${f[3]?esc(f[3].por):''}" data-src="${f[0]}" style="background-position:${f[1]};transform-origin:${f[1]};transform:scale(${f[2]})"></div>`).join('')}</div>
@@ -634,7 +654,7 @@ const V={
    ${prox.length?prox.map(evento).join(''):'<p class="vacio">Pronto publicaremos nuevas funciones.</p>'}</section>
   ${LS.get('artista',false)?(()=>{const c=D.convocatorias.filter(x=>dias(x.cierre)>=0).sort((a,b)=>aFecha(a.cierre)-aFecha(b.cierre)).slice(0,2);return c.length?`<section class="bloque"><div class="bloque-cab"><h2>Para artistas</h2><a class="ver-todo" href="#artistas">Ver todo</a></div>${c.map(conv).join('')}</section>`:''})():''}
   <section class="bloque"><div class="bloque-cab"><h2>Editorial</h2><a class="ver-todo" href="#noticias">Ver todo</a></div>
-   <a class="portada-nota" href="${n.u}" target="_blank" rel="noopener"><div class="img" style="background-image:url('${n.img}'),linear-gradient(135deg,#5a0d1a,#151716)" role="img" aria-label="Fotografía de la nota"></div>
+   <a class="portada-nota" href="${n.u}" target="_blank" rel="noopener"><div class="img" style="${fondoNota(n.img)}" role="img" aria-label="Fotografía de la nota"></div>
    <p class="meta">${esc(n.sec)}</p><h2>${esc(n.t)}</h2><p class="bajada">${esc(n.b)}</p></a></section>
   <a class="anuncio-cta" href="#anuncia"><span class="meta">ProEscénica Business</span><b>¿Quieres llegar a esta comunidad?</b><span>Conoce cómo anunciar en la app ${ico('chevron','width="16" height="16"')}</span></a>
   <p class="cita">Todo está por hacerse. Otra vez.</p>
@@ -678,12 +698,12 @@ const V={
     ${e.u?'<p class="nota-fuente">La información oficial y la venta de entradas dependen del organizador.</p>':''}
    </div></article>`},
 
- noticias(){const [p,...r]=D.noticias;
+ noticias(){const [p,...r]=NOTAS;
   return cab('Editorial','El presente está en movimiento.','')+
   `<div class="lista"><a class="portada-nota" href="${p.u}" target="_blank" rel="noopener">
-   <div class="img" style="background-image:url('${p.img}'),linear-gradient(135deg,#5a0d1a,#151716)" role="img" aria-label="Fotografía de la nota"></div>
+   <div class="img" style="${fondoNota(p.img)}" role="img" aria-label="Fotografía de la nota"></div>
    <p class="meta">${esc(p.sec)}</p><h2>${esc(p.t)}</h2><p class="bajada">${esc(p.b)}</p><p class="firma">Por ProEscénica · Leer en proescenica.cl</p></a>
-   ${r.map(notaFila).join('')}
+   ${r.slice(0,11).map(notaFila).join('')}
    <a class="boton sec" href="${CONFIG.web}/noticias" target="_blank" rel="noopener">Ver todo el Editorial ${ico('arrow')}</a></div>`},
 
  convocatorias(){let l=[...D.convocatorias].sort((a,b)=>(!!b.destacado-!!a.destacado)||aFecha(a.cierre)-aFecha(b.cierre));
@@ -1081,7 +1101,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-trato]');i
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('scroll',()=>$('cab').classList.toggle('borde',scrollY>8),{passive:true});
 addEventListener('offline',()=>aviso('Sin conexión: verás lo último guardado'));addEventListener('online',()=>aviso('Conexión recuperada'));
-addEventListener('hashchange',ir);ir();
+addEventListener('hashchange',()=>{ir();if(location.hash.startsWith('#noticias'))cargarEditorial()});ir();
+cargarEditorial();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cargarEditorial()});
 if(CONFIG.analytics){const b=document.createElement('script');b.type='module';b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',JSON.stringify({token:CONFIG.analytics}));document.body.appendChild(b)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

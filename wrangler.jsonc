@@ -1,7 +1,12 @@
 {
-  // Configuración de Cloudflare Workers: app estática (sin cambios de comportamiento)
+  // Cloudflare Workers: archivos de la app + /api/editorial (lee el canal RSS de proescenica.cl)
   "name": "proescenica-app",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
   "previews": {}
 }
