@@ -601,8 +601,8 @@ function evento(e){const d=aFecha(e.fecha);
 
 /* ===== Editorial: se sincroniza con proescenica.cl (canal RSS oficial de Wix) ===== */
 const fondoNota=img=>`background-image:${img?`url('${img}'),`:''}linear-gradient(135deg,#5a0d1a,#151716)`;
-function notasDesdeWeb(items){const vistos=new Set();
- return items.filter(x=>x&&x.t&&x.u&&!vistos.has(x.u)&&vistos.add(x.u)).map(x=>({id:x.id,t:x.t,b:x.b||'',img:x.img||'',u:x.u,
+function notasDesdeWeb(items){const vistos=new Set(),limite=Date.now()-30*864e5;
+ return items.filter(x=>x&&x.t&&x.u&&!vistos.has(x.u)&&vistos.add(x.u)).filter((x,i)=>i<3||(x.fecha&&Date.parse(x.fecha)>=limite)).map(x=>({id:x.id,t:x.t,b:x.b||'',img:x.img||'',u:x.u,
   sec:x.fecha?(()=>{const d=new Date(x.fecha);return `${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]} de ${d.getFullYear()}`})():'Editorial'}))}
 let NOTAS=(()=>{const g=LS.get('editorial',null);return g&&Array.isArray(g.items)&&g.items.length?notasDesdeWeb(g.items):D.noticias})();
 let editorialPedido=0;

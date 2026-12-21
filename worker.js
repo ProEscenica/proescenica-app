@@ -4,6 +4,8 @@
 
 const FEED = 'https://www.proescenica.cl/blog-feed.xml';
 const MINUTOS_CACHE = 10;
+const DIAS_VIGENCIA = 30;   // las notas de más de 30 días salen de la app
+const MINIMO_NOTAS = 3;     // pero siempre quedan al menos las 3 más recientes
 
 export default {
   async fetch(request, env, ctx) {
@@ -71,7 +73,9 @@ function leerRSS(xml) {
     });
   }
   out.sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
-  return out.slice(0, 20);
+  const limite = Date.now() - DIAS_VIGENCIA * 864e5;
+  const vigentes = out.filter((x, i) => i < MINIMO_NOTAS || (x.fecha && Date.parse(x.fecha) >= limite));
+  return vigentes.slice(0, 20);
 }
 
 function tag(s, nombre) {
