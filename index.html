@@ -128,6 +128,9 @@ textarea{min-height:110px;resize:vertical}
 .ev-link:focus-visible{outline:none}.ev-link:focus-visible::after{outline:2px solid var(--rojo);outline-offset:-2px;border-radius:12px}
 .ev-foto{aspect-ratio:16/9;border-radius:12px;background:var(--superficie2) center/cover no-repeat;margin:2px 0 10px}
 .gratis{color:var(--rojo)}
+.evento.con-foto .fav{top:24px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(243,239,231,.92);color:#151716}
+.evento.con-foto .fav svg{width:20px;height:20px}
+.evento.con-foto .fav[aria-pressed="true"]{color:var(--rojo)}
 .fev-foto{aspect-ratio:4/3;background:var(--superficie2) center/cover no-repeat}
 .fev .vista-cab h1{font-size:calc(30px*var(--escala))}
 .fev-datos{margin:4px 0 0;display:grid;gap:14px}
@@ -407,12 +410,12 @@ const CONFIG={
      'ad' audiodescripción · 'cc' subtítulos · 'bucle' bucle magnético
      'relajada' función relajada · 'lectura' lectura fácil
    ejemplo:true = tarjeta de muestra (bórrala cuando tengas datos reales)
-   Agenda (opcionales): gratis:true = entrada liberada · img:'URL' = foto oficial · u:'URL' = enlace oficial
+   Agenda (opcionales): gratis:true = entrada liberada · img:'URL' = foto oficial (imgPos:'x% y%' = encuadre) · u:'URL' = enlace oficial
    ========================================================= */
 const D={
  agenda:[
   {id:'a1',t:'Stanley Jordan',disc:['Música'],region:'Metropolitana',fecha:'2027-01-13',hora:'20:00',lugar:'Teatro CA660, Las Condes',info:'Ciclo Tocatas Mil · Teatro a Mil 2027',acc:[],u:'https://teatroamil.cl'},
-  {id:'a2',t:'Ópera China: Las tres batallas contra el Demonio del Hueso Blanco',disc:['Ópera'],region:'Metropolitana',fecha:'2027-01-15',hasta:'2027-01-17',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027',acc:[],u:'https://teatroamil.cl'},
+  {id:'a2',t:'Ópera China: Las tres batallas contra el Demonio del Hueso Blanco',disc:['Ópera'],img:'evento-a2.webp',imgPos:'45% 62%',region:'Metropolitana',fecha:'2027-01-15',hasta:'2027-01-17',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027',acc:[],u:'https://teatroamil.cl'},
   {id:'a3',t:'31 Minutos: Romeo y Julieta',disc:['Teatro','Títeres'],region:'Metropolitana',fecha:'2027-01-19',hasta:'2027-01-22',hora:'19:00',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027',acc:[],u:'https://teatroamil.cl'},
   {id:'a4',t:'31 Minutos: Don Quijote',disc:['Teatro','Títeres'],region:'Metropolitana',fecha:'2027-01-23',hasta:'2027-01-24',lugar:'Teatro CA660, Las Condes',info:'Teatro a Mil 2027 · doble función el domingo',acc:[],u:'https://teatroamil.cl'},
   {id:'a5',ejemplo:true,destacado:true,t:'Función de ejemplo con accesibilidad',disc:['Danza'],region:'Valparaíso',fecha:'2027-02-05',hora:'19:30',lugar:'Sala de ejemplo, Valparaíso',info:'Así se ve una función con pictogramas de inclusión.',acc:['silla','lsch','ad','cc','bucle','relajada'],u:''}
@@ -586,9 +589,9 @@ const ejemplo=x=>(x.ejemplo?'<span class="sello">Ejemplo · reemplazar</span> ':
 const rangoTxt=e=>e.hasta?`Del ${fLarga(e.fecha)} al ${fLarga(e.hasta)}`:fLarga(e.fecha);
 function evento(e){const d=aFecha(e.fecha);
  const rango=rangoTxt(e);
- return `<article class="evento ${e.ejemplo?'ejemplo':''} ${e.destacado?'dest':''}">
+ return `<article class="evento ${e.ejemplo?'ejemplo':''} ${e.destacado?'dest':''} ${e.img?'con-foto':''}">
   <div class="fecha" aria-hidden="true"><b>${d.getDate()}</b><span>${MES[d.getMonth()]}</span></div>
-  <div>${ejemplo(e)}${e.img?`<div class="ev-foto" style="background-image:url('${e.img}')" role="img" aria-label="Fotografía de ${esc(e.t)}"></div>`:''}<p class="meta">${esc(e.disc.join(' · '))} · ${esc(e.region)}${e.gratis?' · <span class="gratis">Gratis</span>':''}</p>
+  <div>${ejemplo(e)}${e.img?`<div class="ev-foto" style="background-image:url('${e.img}');background-position:${e.imgPos||'center'}" role="img" aria-label="Fotografía de ${esc(e.t)}"></div>`:''}<p class="meta">${esc(e.disc.join(' · '))} · ${esc(e.region)}${e.gratis?' · <span class="gratis">Gratis</span>':''}</p>
   <h3><a class="ev-link" href="#evento/${e.id}">${esc(e.t)}</a></h3>
   <p class="detalle">${rango}${e.hora?' · '+e.hora+' h':''}<br>${esc(e.lugar)}</p>
   ${e.info?`<p class="detalle">${esc(e.info)}</p>`:''}
@@ -655,7 +658,7 @@ const V={
   const pasada=aFecha(e.hasta||e.fecha)<hoy(),url=urlApp('#evento/'+e.id);
   const txt=`${e.t} · ${rangoTxt(e)}${e.hora?' · '+e.hora+' h':''} · ${e.lugar}`;
   return `<article class="fev">
-   ${e.img?`<div class="fev-foto" style="background-image:url('${e.img}')" role="img" aria-label="Fotografía de ${esc(e.t)}"></div>`:''}
+   ${e.img?`<div class="fev-foto" style="background-image:url('${e.img}');background-position:${e.imgPos||'center'}" role="img" aria-label="Fotografía de ${esc(e.t)}"></div>`:''}
    <div class="vista-cab">${ejemplo(e)}<p class="antetitulo">${esc(e.disc.join(' · '))}</p><h1>${esc(e.t)}</h1></div>
    <div class="lista">
     ${pasada?'<p class="aviso-pasada">Esta función ya se realizó.</p>':''}
