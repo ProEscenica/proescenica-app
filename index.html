@@ -276,6 +276,12 @@ a.boton.chico{display:inline-flex;width:auto}
 .sello-pe{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--etiqueta);color:var(--etiqueta);padding:1px 7px;border-radius:4px;font-weight:700;margin-bottom:6px}
 .conv.dest,.evento.dest{border:1px solid rgba(194,88,103,.7);border-radius:14px;padding:16px 14px;background:linear-gradient(160deg,rgba(140,41,55,.18),transparent 60%)}
 .evento.dest .fav{right:4px}
+.biz-cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;padding:4px 20px 6px}
+.biz-cta a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;border-radius:14px;background:var(--superficie);border:1px solid var(--borde);color:var(--tinta);text-decoration:none;font-weight:600;font-size:calc(13.5px*var(--escala))}
+.biz-cta a:first-child{background:var(--rojo);border-color:var(--rojo);color:#F3EFE7}
+.biz-cta svg{width:22px;height:22px}
+.serv-acciones{display:flex;flex-wrap:wrap;gap:4px 18px}
+.cajon-grupo{margin:18px 0 2px;font-size:calc(11px*var(--escala));letter-spacing:.18em;text-transform:uppercase;color:var(--etiqueta);font-weight:600}
 .anuncio-cta{display:flex;flex-direction:column;gap:4px;margin:26px 20px 0;padding:18px;border:1px solid var(--borde);border-radius:16px;text-decoration:none;background:linear-gradient(150deg,rgba(41,76,89,.35),transparent 60%),var(--superficie)}
 .anuncio-cta b{font-family:var(--serif);font-weight:400;font-size:calc(21px*var(--escala))}
 .anuncio-cta span:last-child{color:var(--etiqueta);font-size:calc(13.5px*var(--escala));display:inline-flex;align-items:center;gap:4px}
@@ -402,8 +408,8 @@ const CONFIG={
  eslogan:'Todo un escenario en tu bolsillo.',
  bajada:'Agenda, noticias, convocatorias y red cultural.',
  correo:'contacto@proescenica.cl',
- mostrarEjemplos:false,
- respiroPortada:22,   // px que la portada deja libres sobre la barra (asoma lo que sigue)  // true = muestra las tarjetas de ejemplo (solo para pruebas)
+ mostrarEjemplos:false,   // true = muestra las tarjetas de ejemplo (solo para pruebas)
+ respiroPortada:22,       // px que la portada deja libres sobre la barra (asoma lo que sigue)
  whatsapp:'56920228738',          // ej: '56912345678' (sin + ni espacios). Vacío = no se muestra.
  instagram:'https://www.instagram.com/proescenica/',
  analytics:'33b5cd5481504c23960ce9a6b45e8914',          // token de Cloudflare Web Analytics. Vacío = sin medición.
@@ -450,8 +456,10 @@ const D={
  servicios:[
   {t:'Producción',d:'Diseño, gestión y ejecución de proyectos escénicos y culturales.',inc:['Planificación y presupuesto','Coordinación técnica y de equipos','Gestión de salas, giras y festivales']},
   {t:'Comunicaciones',d:'Estrategias de posicionamiento, prensa y relato cultural.',inc:['Plan de prensa y medios','Relato y contenidos de marca','Gestión de redes sociales']},
+  {t:'Diseño gráfico integral',d:'Identidad y piezas gráficas para cada etapa de tu proyecto.',inc:['Identidad visual del proyecto','Afiches, programas y piezas para redes','Material impreso y digital']},
+  {t:'Registro audiovisual',d:'Registro de funciones, ensayos y actividades, según lo que necesite cada proyecto.',inc:['Registro fotográfico','Registro en video','Material para difusión y archivo']},
   {t:'Desarrollo estratégico',d:'Planificación, financiamiento y modelos de sostenibilidad.',inc:['Postulación a fondos','Modelos de negocio cultural','Alianzas y patrocinios']},
-  {t:'Media & Visibility',d:'Contenidos, coberturas y difusión para audiencias más amplias.',inc:['Cobertura editorial en ProEscénica','Registro audiovisual','Campañas de difusión']}
+  {t:'Media & Visibility',d:'Contenidos, coberturas y difusión para audiencias más amplias.',inc:['Cobertura de noticias en ProEscénica','Espacios destacados en la app','Campañas de difusión']}
  ],
  red:[
   {t:'CEINA',u:'https://ceina.cl/',logo:'https://static.wixstatic.com/media/baa144_b92cb51ac9794547b7805d4c02a3028f~mv2.png/v1/crop/x_0,y_0,w_7485,h_2393/fill/w_264,h_84,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20CEINA%20TXT%20-%20Negro.png'},
@@ -723,14 +731,20 @@ const V={
   <div class="lista">${l.length?l.map(conv).join(''):(D.convocatorias.length?'<p class="vacio">No hay convocatorias con estos filtros.</p>':'<p class="vacio">Pronto publicaremos nuevas convocatorias.<br>¿Tienes una? Difúndela aquí abajo.</p>')}
   <a class="boton sec" href="mailto:${CONFIG.correo}?subject=${encodeURIComponent('Quiero difundir una convocatoria')}">${ico('mega')} Difundir una convocatoria</a></div>`},
 
- servicios(){return cab('ProEscénica Business','Si nadie se entera, ¿realmente sucedió?','Soluciones integrales para el ecosistema de las artes y la cultura en Chile y la región.')+
-  `<div class="cifras"><div><b>4</b><span>áreas de servicio</span></div><div><b>${D.red.length}+</b><span>alianzas culturales</span></div><div><b>2026</b><span>parte de ENAI</span></div></div>
+ servicios(){const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+  return cab('ProEscénica Business','Si nadie se entera, ¿realmente sucedió?','Soluciones integrales para el ecosistema de las artes y la cultura en Chile y la región.')+
+  `<div class="biz-cta" role="group" aria-label="Acciones">
+   <a href="#cotizar">${ico('mail')}<span>Cotizar</span></a>
+   ${CONFIG.whatsapp?`<a href="${wa('Hola ProEscénica, quiero contratar sus servicios para un proyecto.')}" target="_blank" rel="noopener">${ico('chat')}<span>Contratar</span></a>`:''}
+   <a href="#anuncia">${ico('mega')}<span>Anunciar</span></a></div>
+  <div class="cifras"><div><b>${D.servicios.length}</b><span>áreas de servicio</span></div><div><b>${D.red.length}+</b><span>alianzas culturales</span></div><div><b>2026</b><span>parte de ENAI</span></div></div>
   <div class="lista">${D.servicios.map(s=>`<section class="servicio"><p class="meta">Servicio</p><h3>${esc(s.t)}</h3><p class="bajada">${esc(s.d)}</p>
    <ul>${s.inc.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
-   <a class="enlace" href="#cotizar/${encodeURIComponent(s.t)}">Cotizar ${esc(s.t.toLowerCase())} ${ico('chevron','width="16" height="16"')}</a></section>`).join('')}
+   <div class="serv-acciones"><a class="enlace" href="#cotizar/${encodeURIComponent(s.t)}">Cotizar ${ico('chevron','width="16" height="16"')}</a>
+   ${CONFIG.whatsapp?`<a class="enlace" href="${wa('Hola ProEscénica, quiero consultar por el servicio de '+s.t+'.')}" target="_blank" rel="noopener">Consultar por WhatsApp ${ico('arrow','width="16" height="16"')}</a>`:''}</div></section>`).join('')}
   <a class="boton" href="#cotizar">${ico('mail')} Pide una cotización</a>
   <a class="boton sec" href="#anuncia">${ico('mega')} Anuncia en la app</a>
-  ${CONFIG.whatsapp?`<a class="boton sec" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola ProEscénica, quiero conversar sobre un proyecto.')}" target="_blank" rel="noopener">${ico('chat')} Escríbenos por WhatsApp</a>`:''}</div>`},
+  ${CONFIG.whatsapp?`<a class="boton sec" href="${wa('Hola ProEscénica, quiero conversar sobre un proyecto.')}" target="_blank" rel="noopener">${ico('chat')} Escríbenos por WhatsApp</a>`:''}</div>`},
 
  anuncia(){const F=[['Portada patrocinada','Tu estreno o proyecto en el carrusel de la portada, lo primero que se ve al abrir la app, con la etiqueta «Presentado por».'],
    ['Evento destacado','Tu función aparece primero en la Agenda y en el inicio, con un marco y la etiqueta «Destacado».'],
@@ -865,12 +879,15 @@ const V={
 /* ===== Navegación ===== */
 const TABS=[['inicio','home','Inicio'],['agenda','calendar','Agenda'],['beneficios','regalo','Beneficios'],['noticias','news','Noticias'],['perfil','user','Perfil']];
 const TAB_DE={comunidad:'beneficios',evento:'agenda'};
-const TITULOS={inicio:'ProEscénica',agenda:'Agenda',evento:'Función',noticias:'Noticias',convocatorias:'Convocatorias',servicios:'Servicios',cotizar:'Cotización',red:'Red',anuncia:'Anuncia',beneficios:'Beneficios',tablon:'Tablón',artistas:'Para artistas',credencial:'Credencial',comunidad:'Comunidad',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
+const TITULOS={inicio:'ProEscénica',agenda:'Agenda',evento:'Función',noticias:'Noticias',convocatorias:'Convocatorias',servicios:'ProEscénica Business',cotizar:'Cotización',red:'Red',anuncia:'Anuncia',beneficios:'Beneficios',tablon:'Tablón',artistas:'Para artistas',credencial:'Credencial',comunidad:'Comunidad',favoritos:'Favoritos',accesibilidad:'Accesibilidad',perfil:'Perfil'};
 const $=id=>document.getElementById(id);
 $('barra').innerHTML=TABS.map(([r,i,t])=>`<a href="#${r}" data-r="${r}">${ico(i)}<span>${t}</span></a>`).join('');
 $('btnMenu').innerHTML=ico('menu');pintarTabPerfil();$('btnAcc').innerHTML=ico('acceso');$('volver').innerHTML=ico('back');
 $('cajon').innerHTML=`<button class="icono-btn cerrar" id="cerrarMenu" aria-label="Cerrar menú">${ico('close')}</button><h2>Menú</h2>
- ${[['artistas','estrella','Para artistas'],['credencial','credencial','Mi credencial'],['accesibilidad','acceso','Accesibilidad'],['anuncia','mega','Anuncia en ProEscénica']].map(([r,i,t])=>`<a href="#${r}">${ico(i)}${t}</a>`).join('')}
+ ${[['artistas','estrella','Para artistas'],['credencial','credencial','Mi credencial'],['accesibilidad','acceso','Accesibilidad']].map(([r,i,t])=>`<a href="#${r}">${ico(i)}${t}</a>`).join('')}
+ <p class="cajon-grupo">ProEscénica Business</p>
+ ${[['servicios','briefcase','Servicios y cotizaciones'],['anuncia','mega','Anuncia en ProEscénica']].map(([r,i,t])=>`<a href="#${r}">${ico(i)}${t}</a>`).join('')}
+ <p class="cajon-grupo">Enlaces</p>
  <a href="${CONFIG.web}" target="_blank" rel="noopener">${ico('globe')}proescenica.cl</a>
  <a href="${CONFIG.instagram}" target="_blank" rel="noopener">${ico('insta')}Instagram</a>
  <a href="mailto:${CONFIG.correo}">${ico('mail')}Contacto</a>`;
