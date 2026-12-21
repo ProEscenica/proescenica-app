@@ -280,6 +280,11 @@ a.boton.chico{display:inline-flex;width:auto}
 .biz-cta a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;border-radius:14px;background:var(--superficie);border:1px solid var(--borde);color:var(--tinta);text-decoration:none;font-weight:600;font-size:calc(13.5px*var(--escala))}
 .biz-cta a:first-child{background:var(--rojo);border-color:var(--rojo);color:#F3EFE7}
 .biz-cta svg{width:22px;height:22px}
+.sello-marca{display:flex;gap:14px;align-items:flex-start;margin:12px 20px 0;padding:16px;border-radius:16px;border:1px solid rgba(173,141,105,.55);background:linear-gradient(150deg,rgba(173,141,105,.16),transparent 70%),var(--superficie)}
+.sello-marca-ico{flex-shrink:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#AD8D69;color:#151716}
+.sello-marca-ico svg{width:20px;height:20px}
+.sello-marca b{display:block;font-family:var(--serif);font-weight:400;font-size:calc(19px*var(--escala));margin:2px 0 4px}
+.sello-marca span:last-child{display:block;color:var(--suave);font-size:calc(13.5px*var(--escala));line-height:1.5}
 .serv-acciones{display:flex;flex-wrap:wrap;gap:4px 18px}
 .cajon-grupo{margin:18px 0 2px;font-size:calc(11px*var(--escala));letter-spacing:.18em;text-transform:uppercase;color:var(--etiqueta);font-weight:600}
 .anuncio-cta{display:flex;flex-direction:column;gap:4px;margin:26px 20px 0;padding:18px;border:1px solid var(--borde);border-radius:16px;text-decoration:none;background:linear-gradient(150deg,rgba(41,76,89,.35),transparent 60%),var(--superficie)}
@@ -737,7 +742,8 @@ const V={
    <a href="#cotizar">${ico('mail')}<span>Cotizar</span></a>
    ${CONFIG.whatsapp?`<a href="${wa('Hola ProEscénica, quiero contratar sus servicios para un proyecto.')}" target="_blank" rel="noopener">${ico('chat')}<span>Contratar</span></a>`:''}
    <a href="#anuncia">${ico('mega')}<span>Anunciar</span></a></div>
-  <div class="cifras"><div><b>${D.servicios.length}</b><span>áreas de servicio</span></div><div><b>${D.red.length}</b><span>alianzas culturales</span></div><div><b>2026</b><span>parte de ENAI</span></div></div>
+  <div class="cifras"><div><b>20+</b><span>proyectos realizados en 2026</span></div><div><b>${D.servicios.length}</b><span>áreas de servicio</span></div><div><b>${D.red.length}</b><span>alianzas culturales</span></div></div>
+  <div class="sello-marca"><span class="sello-marca-ico">${ico('estrella')}</span><div><p class="meta">Certificación</p><b>Somos parte de Marca Chile</b><span>ProEscénica cuenta con la certificación de Marca Chile: un respaldo de calidad para cada proyecto que difundimos en nuestras plataformas.</span></div></div>
   <div class="lista">${D.servicios.map(s=>`<section class="servicio"><p class="meta">Servicio</p><h3>${esc(s.t)}</h3><p class="bajada">${esc(s.d)}</p>
    <ul>${s.inc.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
    <div class="serv-acciones"><a class="enlace" href="#cotizar/${encodeURIComponent(s.t)}">Cotizar ${ico('chevron','width="16" height="16"')}</a>
