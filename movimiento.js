@@ -5,14 +5,14 @@ const ZONAS={'hero-2027.webp':{
  [[3,[[534,214],[557,212],[557,276],[533,278]]],[3,[[474,250],[496,246],[498,282],[474,286]]],[5,[[430,414],[556,402],[556,424],[430,428]]],[3,[[490,506],[556,494],[556,514],[500,514]]]],
  [[3,[[392,118],[556,92],[558,520],[392,520]]]]],
  glsl:`vec2 p=v*vec2(674.,842.);bool der=p.x>205.;vec2 raiz=der?vec2(235.,192.):vec2(166.,182.);float D=distance(p,raiz);
- float w=z.r*(der?smoothstep(2.,42.,D):.75*smoothstep(4.,30.,D));float raf=.8+.2*sin(t*.7);
- float f1=D*.07-t*2.7,f2=D*.12-t*4.;
- vec2 o=w*raf*(der?vec2(.5*sin(f2),1.8*sin(f1)+.4*sin(f2)):vec2(.6*sin(f1),1.*sin(f1+1.)+.3*sin(f2)));
+ float w=z.r*(der?smoothstep(2.,42.,D):.75*smoothstep(4.,30.,D));float raf=.75+.25*sin(t*.9);
+ float f1=D*.085-t*4.8,f2=D*.15-t*7.;
+ vec2 o=w*raf*(der?vec2(1.2*sin(f2)+.4,4.2*sin(f1)+1.1*sin(f2)-.5):vec2(1.5*sin(f1)-.2,2.3*sin(f1+1.)+.7*sin(f2)));
  vec4 q=texture2D(f,v-o*k/vec2(674.,842.));
  float L=(.62*sin(t*.85)+.28*sin(t*1.9+.7)+.1*sin(t*4.1))*k;L=L>0.?L:L*.22;float lum=dot(q.rgb,vec3(.3,.59,.11));
- q.rgb*=1.+z.g*L*(.16+.5*smoothstep(.15,.75,lum))+z.b*L*.10;
+ q.rgb*=1.+z.g*L*(.24+.72*smoothstep(.15,.75,lum))+z.b*L*.17;
  float halo=exp(-dot((p-vec2(546.,244.))/vec2(46.,62.),(p-vec2(546.,244.))/vec2(46.,62.)));
- q.rgb+=z.b*halo*vec3(1.,.86,.62)*(.10+.13*L)*k;gl_FragColor=q;`},
+ q.rgb+=z.b*halo*vec3(1.,.86,.62)*(.14+.22*L)*k;gl_FragColor=q;`},
 /* r=mar */
 'hero-2.webp':{capas:[
  [[3,[[402,447],[690,445],[690,860],[400,860],[400,826],[550,756],[550,684],[404,662],[394,642],[404,548],[396,520]]],[3,[[-10,584],[112,584],[112,680],[-10,722]]]]],
