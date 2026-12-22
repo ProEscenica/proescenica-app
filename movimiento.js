@@ -90,11 +90,11 @@ const ZONAS={'hero-2027.webp':{
  [[6,[[185,-20],[590,-20],[572,300],[588,450],[598,560],[606,640],[560,676],[480,696],[452,684],[418,615],[386,540],[366,460],[358,412],[342,495],[330,590],[316,650],[313,610],[303,556],[304,512],[284,476],[236,470],[200,494],[172,520],[168,590],[192,618],[196,690],[150,700],[60,686],[72,500],[96,300]]]],[],
  [[3.5,[[244,488],[214,496],[184,526],[178,566],[196,588],[209,582],[222,558],[234,546],[241,526]]]]],
  glsl:`vec2 S=vec2(674.,842.),p=v*S;float w=z.r*smoothstep(-60.,430.,p.y)*(1.-smoothstep(600.,690.,p.y)),lado=p.x>360.?1.:0.;
- float a1=p.x*.045-t*1.35+p.y*.006+lado*1.7,a2=p.x*.085-t*2.1-p.y*.01;
- vec2 o=w*vec2(6.2*sin(a1)+1.8*sin(a2),1.2*sin(a1+1.2));
+ float a1=p.x*.045-t*.65+p.y*.006+lado*1.7,a2=p.x*.085-t*1.-p.y*.01;
+ vec2 o=w*vec2(4.2*sin(a1)+1.*sin(a2),.8*sin(a1+1.2));
  float D=distance(p,vec2(248.,508.)),h=z.b*smoothstep(6.,58.,D)*(.75+.25*sin(t*.7)),f1=D*.07-t*2.6,f2=D*.12-t*3.9;
  o+=h*vec2(.5*sin(f2),1.6*sin(f1)+.4*sin(f2));
- vec4 q=texture2D(f,v-o*k/S);q.rgb*=1.+w*k*smoothstep(.03,.14,q.r-q.b)*(.17*cos(a1)+.06*cos(a2));gl_FragColor=q;`}};
+ vec4 q=texture2D(f,v-o*k/S);q.rgb*=1.+w*k*smoothstep(.03,.14,q.r-q.b)*(.12*cos(a1)+.04*cos(a2));gl_FragColor=q;`}};
 /* Mueve solo la foto visible de la portada. Si algo falla, queda la foto quieta de siempre. */
 let movLento=false;
 function moverFoto(el){
