@@ -5,9 +5,9 @@ const ZONAS={'hero-2027.webp':{
  [[3,[[534,214],[557,212],[557,276],[533,278]]],[3,[[474,250],[496,246],[498,282],[474,286]]],[5,[[430,414],[556,402],[556,424],[430,428]]],[3,[[490,506],[556,494],[556,514],[500,514]]]],
  [[3,[[392,118],[556,92],[558,520],[392,520]]]]],
  glsl:`vec2 p=v*vec2(674.,842.);bool der=p.x>205.;vec2 raiz=der?vec2(235.,192.):vec2(166.,182.);float D=distance(p,raiz);
- float w=z.r*(der?smoothstep(2.,42.,D):.75*smoothstep(4.,30.,D));float raf=.7+.3*sin(t*.9)+.2*sin(t*2.3+1.);
- float f1=D*.1-t*7.5,f2=D*.17-t*11.;
- vec2 o=w*raf*(der?vec2(2.4*sin(f2)+1.6,8.4*sin(f1)+2.6*sin(f2)-2.):vec2(3.*sin(f1)-.8,4.6*sin(f1+1.)+1.6*sin(f2)));
+ float w=z.r*(der?smoothstep(2.,42.,D):.75*smoothstep(4.,30.,D));float raf=.8+.2*sin(t*.7);
+ float f1=D*.07-t*2.7,f2=D*.12-t*4.;
+ vec2 o=w*raf*(der?vec2(.5*sin(f2),1.8*sin(f1)+.4*sin(f2)):vec2(.6*sin(f1),1.*sin(f1+1.)+.3*sin(f2)));
  vec4 q=texture2D(f,v-o*k/vec2(674.,842.));
  float L=(.62*sin(t*.85)+.28*sin(t*1.9+.7)+.1*sin(t*4.1))*k;L=L>0.?L:L*.22;float lum=dot(q.rgb,vec3(.3,.59,.11));
  q.rgb*=1.+z.g*L*(.16+.5*smoothstep(.15,.75,lum))+z.b*L*.10;
@@ -30,8 +30,8 @@ const ZONAS={'hero-2027.webp':{
  float L=pow(.5+.5*sin(t*1.9),1.6)*k;
  vec2 o=(p-c)*.16*L*(1.-smoothstep(7.,15.,D));vec4 q=texture2D(f,v-o/S);
  float n=1.-smoothstep(7.,10.5,D);
- q.rgb=mix(q.rgb,q.rgb*vec3(1.75,1.5,1.35)+vec3(.22,.02,.0),n*L);
- q.rgb+=vec3(.34,.05,.03)*exp(-D*D/520.)*L*(1.-n)*(.35+q.r);
+ q.rgb=mix(q.rgb,q.rgb*vec3(2.15,1.6,1.4)+vec3(.36,.06,.03),n*L);
+ q.rgb+=vec3(.62,.09,.05)*exp(-D*D/900.)*L*(1.-n)*(.35+q.r);
  vec2 g=(p-vec2(400.+130.*sin(t*.55),120.+50.*cos(t*.4)))/vec2(120.,105.);
  q.rgb*=1.+z.r*k*.42*exp(-dot(g,g));gl_FragColor=q;`},
 /* r=cortina roja */
@@ -78,14 +78,9 @@ const ZONAS={'hero-2027.webp':{
  glsl:`vec2 S=vec2(674.,842.),p=v*S;
  float c=z.g*smoothstep(345.,470.,p.y),a1=p.y*.03+p.x*.035-t*2.1;vec2 o=c*vec2(6.*sin(a1)+1.6*sin(a1*1.7+1.),1.6*sin(a1+1.4));
  vec4 q=texture2D(f,v-o*k/S);q.rgb*=1.+c*k*.12*cos(a1);gl_FragColor=q;`},
-/* r=agua; la nieve va en toda la foto */
-'hero-9.webp':{capas:[
- [[2.5,[[-10,496],[232,496],[236,506],[230,526],[150,531],[90,544],[42,560],[28,598],[26,692],[100,702],[280,710],[480,718],[690,718],[690,870],[-10,870]]],[2.5,[[474,497],[690,497],[690,524],[560,518],[474,521]]]],[],[]],
- glsl:`vec2 S=vec2(674.,842.),p=v*S;float s=clamp((p.y-494.)/340.,0.,1.),m1=.22+s;
- float a1=p.y*(.24-.15*s)-t*1.4+.8*sin(p.x*.02),a2=p.x*.034+p.y*.1-t*1.9;
- vec2 o=z.r*m1*vec2(3.*sin(a2),5.2*sin(a1)+1.6*sin(a2+1.)),d=z.r*m1*vec2(-7.,3.);
- float h=fract(t/8.),h2=fract(t/8.+.5);vec4 q=mix(texture2D(f,v-(o+d*(h-.5))*k/S),texture2D(f,v-(o+d*(h2-.5))*k/S),abs(1.-2.*h));
- float lum=dot(q.rgb,vec3(.3,.59,.11));q.rgb*=1.+k*z.r*(.07*sin(a1+.8)+.16*smoothstep(.35,.7,lum)*sin(a1-.6));
+/* solo nieve, en toda la foto */
+'hero-9.webp':{capas:[[],[],[]],
+ glsl:`vec2 S=vec2(674.,842.),p=v*S;vec4 q=texture2D(f,v);
  float n=0.;for(int i=0;i<3;i++){float j=float(i),g=30.+j*21.;vec2 c=vec2(p.x+(9.+5.*j)*sin(t*.35+j*2.+p.y*.006)+t*(5.+3.*j),p.y-t*(24.+15.*j))/g+j*7.3,id=floor(c);
  float r=fract(sin(dot(id,vec2(12.99,78.23)))*43758.5),r2=fract(r*57.3);float D=length(fract(c)-.5-.32*vec2(sin(r*6.3+t*.4),cos(r2*6.3)))*g;
  n+=step(.42,r)*(1.-smoothstep(.4,1.5+.75*j,D))*(.55+.4*r2);}
