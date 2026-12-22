@@ -1090,14 +1090,14 @@ function reflejar(){const k=fotoActual;document.querySelectorAll('.luz i').forEa
 const cargarFoto=el=>{if(el&&!el.style.backgroundImage)el.style.backgroundImage='url('+el.dataset.src+')'};
 function carrusel(){clearInterval(relojFotos);
  const fs=[...document.querySelectorAll('.foto')],ps=[...document.querySelectorAll('.puntos span')];if(!fs.length)return;
- const n=fs.length;cargarFoto(fs[fotoActual]);reflejar();marcarPatrocinio();
+ const n=fs.length;cargarFoto(fs[fotoActual]);if(window.moverFoto)moverFoto(fs[fotoActual]);reflejar();marcarPatrocinio();
  let quieto=document.documentElement.classList.contains('sinmov');try{quieto=quieto||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  if(quieto)return;
  setTimeout(()=>cargarFoto(fs[(fotoActual+1)%n]),3000);
  relojFotos=setInterval(()=>{if(document.hidden)return;
   fs[fotoActual].classList.remove('on');ps[fotoActual]&&ps[fotoActual].classList.remove('on');
   fotoActual=(fotoActual+1)%n;cargarFoto(fs[fotoActual]);
-  fs[fotoActual].classList.add('on');reflejar();marcarPatrocinio();ps[fotoActual]&&ps[fotoActual].classList.add('on');
+  fs[fotoActual].classList.add('on');if(window.moverFoto)moverFoto(fs[fotoActual]);reflejar();marcarPatrocinio();ps[fotoActual]&&ps[fotoActual].classList.add('on');
   cargarFoto(fs[(fotoActual+1)%n])},10000)}
 /* ===== Formularios genéricos (llegan a CONFIG.correo) ===== */
 const FORMS={
@@ -1341,5 +1341,6 @@ cargarEditorial();document.addEventListener('visibilitychange',()=>{if(document.
 if(CONFIG.analytics){const b=document.createElement('script');b.type='module';b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',JSON.stringify({token:CONFIG.analytics}));document.body.appendChild(b)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script defer src="movimiento.js?v=1"></script>
 </body>
 </html>
