@@ -757,7 +757,7 @@ function evento(e){const d=aFecha(e.fecha);
  const rango=rangoTxt(e);
  return `<article class="evento ${e.ejemplo?'ejemplo':''} ${e.destacado?'dest':''} con-foto">
   <div class="fecha ${telaDe(e)}" aria-hidden="true"><b>${d.getDate()}</b><span>${MES[d.getMonth()]}</span></div>
-  <div>${ejemplo(e)}${e.img?`<div class="ev-foto" style="background-image:url('${e.img}');background-position:${e.imgPos||'center'}" role="img" aria-label="Fotografía de ${esc(e.t)}"></div>`:`<div class="telon ${telaDe(e)}"><h3><a class="ev-link" href="#evento/${e.id}">${esc(e.t)}</a></h3></div>`}<p class="meta">${esc(e.disc.join(' · '))} · ${esc(e.region)}${e.gratis?' · <span class="gratis">Gratis</span>':''}</p>
+  <div>${ejemplo(e)}${e.img?`<div class="ev-foto" style="background-image:url('${liviana(e.img)}');background-position:${e.imgPos||'center'}" role="img" aria-label="Fotografía de ${esc(e.t)}"></div>`:`<div class="telon ${telaDe(e)}"><h3><a class="ev-link" href="#evento/${e.id}">${esc(e.t)}</a></h3></div>`}<p class="meta">${esc(e.disc.join(' · '))} · ${esc(e.region)}${e.gratis?' · <span class="gratis">Gratis</span>':''}</p>
   ${e.img?`<h3><a class="ev-link" href="#evento/${e.id}">${esc(e.t)}</a></h3>`:''}
   <p class="detalle">${rango}${e.hora?' · '+e.hora+' h':''}<br>${esc(e.lugar)}</p>
   ${e.info?`<p class="detalle">${esc(e.info)}</p>`:''}
@@ -766,7 +766,9 @@ function evento(e){const d=aFecha(e.fecha);
   </div>${btnFav(e.id,e.t)}</article>`}
 
 /* ===== Editorial: se sincroniza con proescenica.cl (canal RSS oficial de Wix) ===== */
-const fondoNota=img=>`background-image:${img?`url('${img}'),`:''}linear-gradient(135deg,#5a0d1a,#151716)`;
+/* Las fotos de la web se publican en alta calidad; la app pide siempre a Wix una copia liviana (webp) del tamaño justo */
+const liviana=(url,px=1000)=>{const m=/^(https:\/\/static\.wixstatic\.com\/media\/[^\/?#]+\.(?:jpe?g|png|webp|avif))(?:[\/?#]|$)/i.exec(url||'');return m?`${m[1]}/v1/fit/w_${px},h_${px},al_c,q_80/file.webp`:url};
+const fondoNota=(img,px)=>`background-image:${img?`url('${liviana(img,px)}'),`:''}linear-gradient(135deg,#5a0d1a,#151716)`;
 function fechaCerca(f){if(!f)return '';const d=new Date(f);d.setHours(0,0,0,0);const n=Math.round((hoy()-d)/864e5);
  return n<=0?'Hoy':n===1?'Ayer':n<7?'Hace '+n+' días':`${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]}`}
 function notasDesdeWeb(items){const vistos=new Set(),limite=Date.now()-30*864e5;
@@ -789,7 +791,7 @@ async function cargarEditorial(forzar){
  }catch(e){}}
 function notaFila(n,i){return `<a class="nota${i%4===2?' nota-grande':''}" href="${n.u}" target="_blank" rel="noopener">
  <div><p class="meta">${esc(n.cerca||n.sec)}</p><h3>${esc(n.t)}</h3></div>
- <div class="img" style="${fondoNota(n.img)}" role="img" aria-label="Fotografía de la nota"></div></a>`}
+ <div class="img" style="${fondoNota(n.img,i%4===2?1000:480)}" role="img" aria-label="Fotografía de la nota"></div></a>`}
 
 function estadoConv(c){const n=dias(c.cierre);
  if(n<0)return `<span class="estado cerrada">Cerrada</span>`;
@@ -851,7 +853,7 @@ const V={
   const pasada=aFecha(e.hasta||e.fecha)<hoy(),url=urlApp('#evento/'+e.id);
   const txt=`${e.t} · ${rangoTxt(e)}${e.hora?' · '+e.hora+' h':''} · ${e.lugar}`;
   return `<article class="fev">
-   ${e.img?`<div class="fev-foto" style="background-image:url('${e.img}');background-position:${e.imgPos||'center'}" role="img" aria-label="Fotografía de ${esc(e.t)}"></div>`:`<div class="telon fev-telon ${telaDe(e)}" aria-hidden="true"></div>`}
+   ${e.img?`<div class="fev-foto" style="background-image:url('${liviana(e.img)}');background-position:${e.imgPos||'center'}" role="img" aria-label="Fotografía de ${esc(e.t)}"></div>`:`<div class="telon fev-telon ${telaDe(e)}" aria-hidden="true"></div>`}
    <div class="vista-cab">${ejemplo(e)}<p class="antetitulo">${esc(e.disc.join(' · '))}</p><h1>${esc(e.t)}</h1></div>
    <div class="lista">
     ${pasada?'<p class="aviso-pasada">Esta función ya se realizó.</p>':''}
